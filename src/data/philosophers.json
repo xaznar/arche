@@ -1,0 +1,1288 @@
+{
+  "filosofos": [
+    {
+      "id": "tales",
+      "nombre": "Tales de Mileto",
+      "escuela": "Milesios",
+      "floruit_ac": 585,
+      "lugar": "Mileto",
+      "arche": {
+        "principio": "el agua (ὕδωρ)",
+        "descripcion": "Tales postula que el agua (hydor) o la naturaleza húmeda (to hygron) no es simplemente una sustancia, sino el punto de partida y la base permanente de todo ser. Opera un giro radical: abandona la voluntad arbitraria de los dioses y postula que la causa de la naturaleza debe buscarse dentro de la misma naturaleza. Su elección se ancla en la observación de que todas las cosas se nutren de lo húmedo, que el calor vital es húmedo, y en la influencia de las culturas de río donde el agua era fuente de vida primordial. Para Tales, la tierra misma flota sobre el agua como un madero, siendo sostenida por este principio universal.",
+        "analogia_moderna": "Precursor de la biología celular y la astrobiología: la humedad como condición sine qua non para la vida y el metabolismo. Su visión del agua como 'disolvente universal' que cambia de estado (hielo, líquido, vapor) prefigura la comprensión moderna de las fases de la materia gobernadas por una sustancia fundamental."
+      },
+      "problema_central": "El problema de la Unidad en la Diversidad. ¿Cómo puede un mundo tan múltiple y cambiante ser reducido a un principio simple que la razón pueda captar? Tales intenta resolver el caos fenoménico mediante la hipótesis de que 'todo es uno', reduciendo la pluralidad observable a un único sustrato material y racional.",
+      "fragmentos": [
+        {
+          "id": "tales-f1",
+          "texto_griego": "Θαλῆς μὲν ὁ τῆς τοιαύτης ἀρχηγὸς φιλοσοφίας ὕδωρ εἶναί φησιν (διὸ καὶ τὴν γῆν ἐφ' ὕδατος ἀπεφαίνετο εἶναι).",
+          "traduccion_es": "Tales, el fundador de este tipo de filosofía, dice que el principio es el agua (por lo cual también manifestó que la tierra está sobre agua).",
+          "fuente": "DK 11 A 12 — Aristóteles, Metafísica I, 983b6",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "tales-f2",
+          "texto_griego": "τὴν γῆν ἐφ' ὕδατος κεῖσθαι· τοῦτον γὰρ ἀρχαιότατον παρειλήφαμεν τὸν λόγον, ὅν φασι Θαλῆν εἰπεῖν τὸν Μιλήσιον, ὡς διὰ τὸ πλωτὴν εἶναι μένειν ὡς ξύλον.",
+          "traduccion_es": "Que la tierra descansa sobre el agua. Pues este es el argumento más antiguo que hemos recibido, el cual dicen que Tales de Mileto dijo, a saber, que permanece en reposo por el hecho de flotar como un madero.",
+          "fuente": "DK 11 A 14 — Aristóteles, De Caelo 294a28",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "tales-f3",
+          "texto_griego": "ἔοικε δὲ καὶ Θαλῆς... κινητικόν τι τὴν ψυχὴν ὑπολαβεῖν, εἴπερ τὴν λίθον ἔφη ψυχὴν ἔχειν ὅτι τὸν σίδηρον κινεῖ.",
+          "traduccion_es": "Parece que también Tales supuso que el alma era algo cinético, si es que afirmó que la piedra imán posee alma porque mueve al hierro.",
+          "fuente": "DK 11 A 22 — Aristóteles, De Anima 405a19",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "tales-f4",
+          "texto_griego": "καὶ ἐν τῷ ὅλῳ δέ τινες αὐτὴν μεμεῖχθαί φασιν, ὅθεν ἴσως καὶ Θαλῆς ᾠήθη πάντα πλήρη θεῶν εἶναι.",
+          "traduccion_es": "Y algunos afirman que el alma está mezclada en el todo, por lo que tal vez Tales creyó también que todas las cosas están llenas de dioses.",
+          "fuente": "DK 11 A 22 — Aristóteles, De Anima 411a7",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "tales-f5",
+          "texto_griego": "Θαλῆς νοῦν τοῦ κόσμου τὸν θεόν, τὸ δὲ πᾶν ἔμψυχον ἅμα καὶ δαιμόνων πλῆρες.",
+          "traduccion_es": "Tales sostuvo que la inteligencia del cosmos es dios, y que el todo está animado y lleno de divinidades.",
+          "fuente": "DK 11 A 23 — Aecio I.7.11",
+          "tipo": "testimonio"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "anaximandro",
+          "tipo": "influye_en",
+          "descripcion": "Tales fue maestro de Anaximandro en Mileto. Anaximandro heredó el impulso de buscar un principio único y material de la naturaleza, aunque rechazó el agua como demasiado determinada."
+        },
+        {
+          "con": "anaximenes",
+          "tipo": "influye_en",
+          "descripcion": "A través de la escuela milesia, Tales estableció el modelo de investigación física que Anaxímenes continuó eligiendo el aire como sustancia fundamental."
+        }
+      ],
+      "conceptos_clave": [
+        "arché",
+        "agua",
+        "hilozoísmo",
+        "monismo",
+        "naturalismo",
+        "physis"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "La astrónoma y la criada",
+          "relato": "Mientras caminaba mirando el cielo para observar los astros, Tales cayó a un pozo. Una sirvienta tracia, testigo del accidente, se burló de él diciendo que pretendía conocer lo que hay en el cielo sin ver lo que tenía delante de sus pies. El episodio se convirtió en el arquetipo del filósofo distraído, aunque Platón lo usa para defender que el verdadero sabio ha de contemplar realidades más elevadas que las inmediatas.",
+          "fuente": "Platón, Teeteto 174a"
+        },
+        {
+          "titulo": "El monopolio de las aceitunas",
+          "relato": "Cuando la gente le criticaba que la filosofía no servía para nada práctico, Tales demostró lo contrario con un ingenioso negocio. Previendo mediante sus conocimientos astronómicos que la cosecha de aceitunas del siguiente año sería excepcional, alquiló anticipadamente y a bajo precio todas las prensas de aceite de Mileto y Quíos. Cuando llegó la abundante cosecha, las subarrendó obteniendo una gran fortuna. Quiso demostrar así que un filósofo puede enriquecerse si lo desea, pero que sus ambiciones apuntan a algo más elevado.",
+          "fuente": "Aristóteles, Política 1259a"
+        },
+        {
+          "titulo": "El desvío del río Halis",
+          "relato": "Cuando el rey Creso de Lidia marchaba con su ejército y el ancho río Halis bloqueaba el avance de sus tropas, Tales resolvió el problema ingeniosamente: hizo cavar un canal en forma de media luna detrás del campamento, desviando parte del caudal hacia ambos lados. El río quedó dividido en dos brazos menos profundos, por los que el ejército pudo cruzar.",
+          "fuente": "Heródoto, Historias I.75"
+        },
+        {
+          "titulo": "La copa de los sabios",
+          "relato": "Unos pescadores de Mileto sacaron con sus redes un trípode de bronce dorado. El oráculo de Delfos ordenó que fuera entregado «al más sabio». Los ciudadanos lo enviaron a Tales, quien lo rechazó y lo envió a otro sabio. La copa fue pasando por todos los Siete Sabios hasta regresar a Tales, quien finalmente la consagró a Apolo, reconociendo que la sabiduría pertenece a los dioses.",
+          "fuente": "Diógenes Laercio I.27-28"
+        },
+        {
+          "titulo": "Muerte bajo el sol de verano",
+          "relato": "Tales murió de vejez, debilidad y calor mientras asistía como espectador a una competición atlética. La tradición recuerda su epitafio: «Pequeña es esta tumba, pero inmensa la gloria de Tales, que descubrió el cielo con su inteligencia divina».",
+          "fuente": "Diógenes Laercio I.39"
+        }
+      ]
+    },
+    {
+      "id": "anaximandro",
+      "nombre": "Anaximandro de Mileto",
+      "escuela": "Milesios",
+      "floruit_ac": 547,
+      "lugar": "Mileto",
+      "arche": {
+        "principio": "lo Indefinido (τὸ ἄπειρον)",
+        "descripcion": "Anaximandro da un salto hacia la abstracción al postular que el principio no es un elemento determinado, sino el ápeiron: lo ilimitado, indefinido o infinito, tanto en extensión espacial como en duración temporal. Esta sustancia es 'eterna y sin edad', circunda y gobierna todos los mundos. Su argumento es decisivo: si la arché fuera un elemento determinado (agua, fuego), su predominio destruiría a los demás por ser su opuesto; por tanto, el sustrato debe ser neutral respecto a todos los opuestos (caliente/frío, seco/húmedo). El ápeiron es también principio de legalidad cósmica: las cosas se pagan 'retribución por su injusticia según la disposición del tiempo'.",
+        "analogia_moderna": "Evoca el concepto cosmológico de materia primordial o plasma indiferenciado, o el vacío cuántico como estado de energía pura de donde emergen partículas y fuerzas. Su 'retribución por injusticia' prefigura las leyes de conservación de la energía y la entropía: el equilibrio cósmico se mantiene mediante la compensación entre fuerzas opuestas."
+      },
+      "problema_central": "El origen y la dinámica de los opuestos. ¿Cómo puede de una unidad indiferenciada surgir la pluralidad sin que un elemento aniquile al otro? Anaximandro introduce la idea de una legalidad cósmica o 'ordenamiento del tiempo' que regula el conflicto eterno entre los opuestos y garantiza la permanencia del cosmos.",
+      "fragmentos": [
+        {
+          "id": "anaximandro-f1",
+          "texto_griego": "ἐξ ὧν δὲ ἡ γένεσίς ἐστι τοῖς οὖσι, καὶ τὴν φθορὰν εἰς ταῦτα γίνεσθαι κατὰ τὸ χρεών· διδόναι γὰρ αὐτὰ δίκην καὶ τίσιν ἀλλήλοις τῆς ἀδικίας κατὰ τὴν τοῦ χρόνου τάξιν.",
+          "traduccion_es": "De donde los seres tienen su origen, allí mismo encuentran su destrucción según la necesidad; pues se pagan mutuamente pena y retribución por su injusticia según la disposición del tiempo.",
+          "fuente": "DK 12 B 1 — Simplicio, In Phys. 24.13 (único fragmento auténtico)",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaximandro-f2",
+          "texto_griego": "Ἀναξίμανδρος... ἀρχήν τε καὶ στοιχεῖον εἴρηκε τῶν ὄντων τὸ ἄπειρον, πρῶτος τοῦτο τοὔνομα κομίσας τῆς ἀρχῆς.",
+          "traduccion_es": "Anaximandro dijo que el principio y elemento de las cosas existentes era el ápeiron, habiendo sido el primero en introducir este nombre de principio.",
+          "fuente": "DK 12 A 9 — Simplicio, In Phys. 24.15",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "anaximandro-f3",
+          "texto_griego": "φησὶ δὲ τὸ ἐκ τοῦ ἀιδίου γόνιμον θερμοῦ τε καὶ ψυχροῦ κατὰ τὴν γένεσιν τοῦδε τοῦ κόσμου ἀποκριθῆναι.",
+          "traduccion_es": "Dice que lo que es productivo de lo caliente y lo frío desde lo eterno se separó al comienzo de este mundo.",
+          "fuente": "DK 12 A 10 — Ps-Plutarco, Strom. 2",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "anaximandro-f4",
+          "texto_griego": "περιέχειν ἅπαντα καὶ πάντα κυβερνᾶν... καὶ τοῦτ' εἶναι τὸ θεῖον· ἀθάνατον γὰρ καὶ ἀνώλεθρον.",
+          "traduccion_es": "[Lo ilimitado] abarca todas las cosas y a todas gobierna... y esto es lo divino, pues es inmortal e indestructible.",
+          "fuente": "DK 12 A 15 — Aristóteles, Física 203b13",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "anaximandro-f5",
+          "texto_griego": "ἀίδιον εἶναι καὶ ἀγήρω.",
+          "traduccion_es": "[Lo ápeiron] es eterno y sin edad.",
+          "fuente": "DK 12 B 2 — Hipólito, Ref. I.6.1",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "tales",
+          "tipo": "responde_a",
+          "descripcion": "Discípulo y compañero de Tales, Anaximandro rechazó que un elemento determinado como el agua fuera la arché. Si el agua fuera el principio, habría destruido a su opuesto (el fuego) hace tiempo."
+        },
+        {
+          "con": "anaximenes",
+          "tipo": "influye_en",
+          "descripcion": "Anaxímenes heredó de Anaximandro la noción de infinitud del principio, aunque la concretó en una sustancia definida: el aire, resolviendo el mecanismo de cambio que Anaximandro dejó indeterminado."
+        }
+      ],
+      "conceptos_clave": [
+        "ápeiron",
+        "lo indefinido",
+        "lo ilimitado",
+        "injusticia cósmica",
+        "dike",
+        "génesis",
+        "phthora",
+        "pluralidad de mundos"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El primer mapa del mundo",
+          "relato": "Anaximandro fue el primero en trazar un mapa del mundo habitado sobre una tablilla de bronce, representando la tierra como un disco rodeado por el océano. Este mapa fue después corregido y mejorado por Hecateo de Mileto, pero la iniciativa de Anaximandro inauguró la tradición cartográfica griega. Su valentía intelectual consistió en intentar representar una totalidad que ningún griego podía haber recorrido.",
+          "fuente": "Eratóstenes ap. Agatémero I.1; Diógenes Laercio II.2"
+        },
+        {
+          "titulo": "El ecista de Apolonia",
+          "relato": "Anaximandro fue designado «ecista» o fundador oficial de la colonia milesia de Apolonia en el Ponto Euxino (Mar Negro). Este honor, reservado a figuras de gran autoridad moral y política, indica que el filósofo no era un mero teórico sino un ciudadano respetado capaz de dirigir una expedición de colonización a tierras lejanas.",
+          "fuente": "Eliano, Varia Historia III.17"
+        },
+        {
+          "titulo": "La Tierra que flota sin apoyo",
+          "relato": "La propuesta más audaz de Anaximandro escandalizó a sus contemporáneos: afirmó que la Tierra no reposa sobre nada material, sino que permanece suspendida en el centro del cosmos por el equilibrio de fuerzas. Mientras Tales decía que flotaba sobre el agua, Anaximandro eliminó cualquier soporte: la Tierra se mantiene porque está equidistante de todos los extremos del cosmos.",
+          "fuente": "Aristóteles, De Caelo 295b10-16"
+        }
+      ]
+    },
+    {
+      "id": "anaximenes",
+      "nombre": "Anaxímenes de Mileto",
+      "escuela": "Milesios",
+      "floruit_ac": 546,
+      "lugar": "Mileto",
+      "arche": {
+        "principio": "el aire (ἀήρ)",
+        "descripcion": "Anaxímenes sintetiza la determinatividad de Tales (que eligió un elemento concreto) y la infinitud de Anaximandro eligiendo el aire (aer) como principio: una sustancia infinita pero determinada, que rodea todo el cosmos como un aliento vital (pneuma). Su gran aportación es el mecanismo cuantitativo del cambio: la rarefacción (manosis) y la condensación (pyknosis). El aire, al hacerse más sutil, se convierte en fuego; al condensarse progresivamente, se vuelve viento, nube, agua, tierra y finalmente piedra. Este mecanismo convierte el cambio cualitativo en diferencia cuantitativa.",
+        "analogia_moderna": "Precursor de la teoría cinética de los gases y de la comprensión de la densidad como propiedad fundamental de la materia. Su idea de que la diferencia cualitativa (fuego vs. piedra) depende de una diferencia cuantitativa (densidad) es la base de la física atómica y la química moderna."
+      },
+      "problema_central": "El proceso físico de transformación. No basta con decir qué es el principio; hay que explicar cómo se transforma. Busca un proceso natural observable y verificable (el aliento humano que calienta al soplar suavemente y enfría al soplar fuerte) para explicar la génesis del mundo mediante un mecanismo unificado.",
+      "fragmentos": [
+        {
+          "id": "anaximenes-f1",
+          "texto_griego": "οἷον ἡ ψυχὴ ἡ ἡμετέρα ἀὴρ οὖσα συγκρατεῖ ἡμᾶς, καὶ ὅλον τὸν κόσμον πνεῦμα καὶ ἀὴρ περιέχει.",
+          "traduccion_es": "Así como nuestra alma, que es aire, nos mantiene unidos, de la misma manera el viento y el aire envuelven a todo el mundo.",
+          "fuente": "DK 13 B 2 — Aecio I.3.4",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaximenes-f2",
+          "texto_griego": "διαφέρειν δὲ μανότητι καὶ πυκνότητι κατὰ τὰς οὐσίας. καὶ ἀραιούμενον μὲν πῦρ γίνεσθαι, πυκνούμενον δὲ ἄνεμον, εἶτα νέφος...",
+          "traduccion_es": "[El aire] se distingue por rarefacción y condensación según las sustancias. Al hacerse más sutil se convierte en fuego; condensado, en viento, luego en nube, más aún en agua, luego en tierra y finalmente en piedras.",
+          "fuente": "DK 13 A 5 — Simplicio/Teofrasto, In Phys. 24.26",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "anaximenes-f3",
+          "texto_griego": "ἀέρα ἄπειρον ἔφη τὴν ἀρχὴν εἶναι, ἐξ οὗ τὰ γινόμενα καὶ τὰ γεγονότα καὶ τὰ ἐσόμενα καὶ θεοὺς καὶ θεῖα γίνεσθαι.",
+          "traduccion_es": "Dijo que el primer principio era aire infinito, del cual nacen las cosas que están llegando al ser, las ya existentes y las futuras, los dioses y las cosas divinas.",
+          "fuente": "DK 13 A 7 — Hipólito, Ref. I.7.1",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "anaximenes-f4",
+          "texto_griego": "τὸ γὰρ συστελλόμενον αὐτῆς καὶ πυκνούμενον ψυχρόν εἶναί φησι, τὸ δ' ἀραιὸν καὶ τὸ χαλαρόν... θερμόν.",
+          "traduccion_es": "Pues dice que lo que se contrae y se condensa es frío, pero lo que es enrarecido y laxo es caliente.",
+          "fuente": "DK 13 B 1 — Plutarco, De prim. frig. 947f",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaximenes-f5",
+          "texto_griego": "Anaximenes aera deum statuit eumque... semper in motu.",
+          "traduccion_es": "Anaxímenes determinó que el aire es un dios y que está siempre en movimiento.",
+          "fuente": "DK 13 A 10 — Cicerón, De Natura Deorum I.10.26",
+          "tipo": "testimonio"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "anaximandro",
+          "tipo": "responde_a",
+          "descripcion": "Retoma la infinitud del principio de Anaximandro pero contradice su indeterminación: elige el aire, una sustancia definida pero con capacidad de transformación infinita mediante rarefacción y condensación."
+        },
+        {
+          "con": "heraclito",
+          "tipo": "influye_en",
+          "descripcion": "Heráclito extiende y transforma la teoría del cambio milesio de Anaxímenes, aunque identifica el principio con el fuego y el Logos en lugar del aire."
+        }
+      ],
+      "conceptos_clave": [
+        "aire",
+        "rarefacción",
+        "condensación",
+        "pneuma",
+        "manosis",
+        "pyknosis",
+        "continuidad de la materia"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El filósofo de la prosa clara",
+          "relato": "A diferencia de Heráclito, conocido por su oscuridad deliberada, Anaxímenes escribió en un estilo jónico sencillo y accesible. Diógenes Laercio lo describe como claro y directo en su prosa. Esta sobriedad estilística refleja su carácter más sistemático y didáctico: no buscaba impresionar sino explicar con precisión los fenómenos naturales.",
+          "fuente": "Diógenes Laercio II.3"
+        },
+        {
+          "titulo": "El universo que respira",
+          "relato": "Para explicar cómo el aire es el principio de todo, Anaxímenes recurrió a una analogía biológica de gran belleza: así como nuestra alma, que es aire, nos unifica y sostiene, el pneuma (soplo vital) envuelve y sostiene todo el cosmos. Con ello estableció un paralelismo entre el microcosmos humano y el macrocosmos universal que influyó en toda la medicina y filosofía posteriores.",
+          "fuente": "Aecio I.3.4 (DK 13 B 2)"
+        },
+        {
+          "titulo": "La cadena de transformaciones",
+          "relato": "Anaxímenes explicó cómo un único principio, el aire, puede dar lugar a todas las sustancias: cuando el aire se rarefa, se convierte en fuego; cuando se condensa, en viento, luego en nubes, luego en agua, luego en tierra, y finalmente en piedra. Esta cadena de transformaciones fue el primer modelo sistemático de cambio de la materia, anticipando conceptos como los cambios de estado físico.",
+          "fuente": "Teofrasto ap. Simplicio, In Phys. 24.26 (DK 13 A 5)"
+        }
+      ]
+    },
+    {
+      "id": "heraclito",
+      "nombre": "Heráclito de Éfeso",
+      "escuela": "Monismo dinámico",
+      "floruit_ac": 500,
+      "lugar": "Éfeso",
+      "arche": {
+        "principio": "el fuego (πῦρ) y el Logos (λόγος)",
+        "descripcion": "En Heráclito, el principio fundamental tiene dos dimensiones inseparables. El Logos es la ley universal, la proporción o fórmula que gobierna todos los eventos: aunque es 'común' (xynón) a todas las cosas, la mayoría de los hombres viven como si tuvieran una inteligencia privada. El fuego es la encarnación física del Logos: no es una llama literal, sino el vapor invisible o exhalación seca que representa el cambio puro. El fuego es el medio de intercambio universal, como el oro con las mercancías. Todo se cambia por fuego y el fuego por todo. La 'armonía invisible' es más fuerte que la visible, y la guerra (Polemos) es el padre de todas las cosas.",
+        "analogia_moderna": "El Logos heraclíteo anticipa el concepto de ley física o constante universal que subyace a todos los procesos. Su fuego como proceso de 'combustión regulada' evoca la termodinámica: el universo como sistema de energía en transformación constante regida por leyes matemáticas invariables. La 'armonía de tensiones opuestas' prefigura la mecánica cuántica (complementariedad)."
+      },
+      "problema_central": "La unidad dinámica de los contrarios. El mundo muestra un caos aparente de cambios y oposiciones, pero Heráclito busca el orden subyacente (kosmos) que permite que esta pluralidad sea un todo coherente. La identidad de un objeto (el río) depende de la renovación constante de sus partes; la estabilidad es formal, no material.",
+      "fragmentos": [
+        {
+          "id": "heraclito-f1",
+          "texto_griego": "τοῦ δὲ λόγου τοῦδ' ἐόντος ἀεὶ ἀξύνετοι γίνονται ἄνθρωποι... γινομένων γὰρ πάντων κατὰ τὸν λόγον τόνδε...",
+          "traduccion_es": "Pero de este Logos que es siempre, resultan los hombres incapaces de comprensión... pues aunque todo sucede de acuerdo con este Logos, se asemejan a inexpertos.",
+          "fuente": "DK 22 B 1 — Sexto Empírico, Adv. Math. VII.132",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f2",
+          "texto_griego": "διὸ δεῖ ἕπεσθαι τῷ κοινῷ· τοῦ λόγου δ' ἐόντος ξυνοῦ ζώουσιν οἱ πολλοὶ ὡς ἰδίαν ἔχοντες φρόνησιν.",
+          "traduccion_es": "Por lo cual es necesario seguir lo que es común; pero aunque el Logos es común, la mayoría viven como si tuvieran una inteligencia particular.",
+          "fuente": "DK 22 B 2 — Sexto Empírico, Adv. Math. VII.133",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f3",
+          "texto_griego": "οὐκ ἐμοῦ ἀλλὰ τοῦ λόγου ἀκούσαντας ὁμολογεῖν σοφόν ἐστιν ἓν πάντα εἶναι.",
+          "traduccion_es": "Tras haber oído al Logos y no a mí, es sabio convenir en que todas las cosas son una.",
+          "fuente": "DK 22 B 50 — Hipólito, Ref. IX.9.1",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f4",
+          "texto_griego": "κόσμον τόνδε... ἦν ἀεὶ καὶ ἔστιν καὶ ἔσται· πῦρ ἀείζωον, ἁπτόμενον μέτρα καὶ ἀποσβεννύμενον μέτρα.",
+          "traduccion_es": "Este mundo no lo hizo ninguno de los dioses ni de los hombres, sino que siempre fue, es y será: fuego siempre-vivo, que se enciende según medida y se apaga según medida.",
+          "fuente": "DK 22 B 30 — Clemente de Alejandría, Strom. V.104.1",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f5",
+          "texto_griego": "πυρός τε ἀνταμοιβὴ τὰ πάντα καὶ πῦρ ἁπάντων ὅκωσπερ χρυσοῦ χρήματα καὶ χρημάτων χρυσός.",
+          "traduccion_es": "Todas las cosas se cambian recíprocamente con el fuego, como las mercancías con el oro y el oro con las mercancías.",
+          "fuente": "DK 22 B 90 — Plutarco, De E apud Delphos 388e",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f6",
+          "texto_griego": "ποταμοῖσι τοῖσιν αὐτοῖσιν ἐμβαίνουσιν ἕτερα καὶ ἕτερα ὕδατα ἐπιρρεῖ·",
+          "traduccion_es": "Aguas distintas fluyen sobre los que entran en los mismos ríos.",
+          "fuente": "DK 22 B 12 — Ario Dídimo en Eusebio, PE XV.20.2",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f7",
+          "texto_griego": "οὐ ξυνιᾶσιν ὅκως διαφερόμενον ἑωυτῷ ὁμολογέει· παλίντονος ἁρμονίη ὅκωσπερ τόξου καὶ λύρης.",
+          "traduccion_es": "No comprenden cómo lo que diverge converge consigo mismo; una armonía de tensiones opuestas, como la del arco y la lira.",
+          "fuente": "DK 22 B 51 — Hipólito, Ref. IX.9.2",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f8",
+          "texto_griego": "πόλεμος πάντων μὲν πατήρ ἐστι, πάντων δὲ βασιλεύς...",
+          "traduccion_es": "La guerra (Polemos) es el padre y el rey de todas las cosas; a unos los muestra como dioses y a otros como hombres.",
+          "fuente": "DK 22 B 53 — Hipólito, Ref. IX.9.4",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f9",
+          "texto_griego": "εἰδέναι χρὴ τὸν πόλεμον ἐόντα ξυνόν, καὶ δίκην ἔριν...",
+          "traduccion_es": "Conviene saber que la guerra es común y la justicia es discordia, y que todo sucede según discordia y necesidad.",
+          "fuente": "DK 22 B 80 — Orígenes, Contra Celsum VI.42",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "heraclito-f10",
+          "texto_griego": "αὐγὴ ξηρὴ ψυχὴ σοφωτάτη καὶ ἀρίστη.",
+          "traduccion_es": "El alma seca es la más sabia y la mejor.",
+          "fuente": "DK 22 B 118 — Estobeo I.5.7",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "anaximenes",
+          "tipo": "responde_a",
+          "descripcion": "Heráclito extiende la teoría del cambio milesio pero sustituye el aire por el fuego-Logos como principio, añadiendo la dimensión racional y estructural ausente en Anaxímenes."
+        },
+        {
+          "con": "parmenides",
+          "tipo": "contradice",
+          "descripcion": "Parménides alude críticamente a quienes creen que el ser y el no-ser son lo mismo, referencia probable a la 'armonía de contrarios' heraclítea. Son los dos polos opuestos del pensamiento presocrático: cambio perpetuo vs. ser inmutable."
+        }
+      ],
+      "conceptos_clave": [
+        "Logos",
+        "fuego",
+        "panta rhei",
+        "armonía de contrarios",
+        "guerra",
+        "alma seca",
+        "xynon",
+        "devenir",
+        "dialéctica"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El príncipe que renunció al trono",
+          "relato": "Heráclito pertenecía a la familia real de Éfeso y tenía derecho hereditario al título de Basileus (rey-sacerdote), un cargo de gran prestigio religioso y político. Sin embargo, cedió este honor a su hermano menor, manifestando su desprecio por el poder político y su preferencia por la vida filosófica solitaria. Esta renuncia fue interpretada como expresión de su aristocrático desdén por la democracia y las masas.",
+          "fuente": "Diógenes Laercio IX.6"
+        },
+        {
+          "titulo": "El filósofo que juega a los dados",
+          "relato": "Un día, los ciudadanos de Éfeso encontraron a Heráclito jugando a los dados con unos niños en el templo de Ártemis. Cuando le reprocharon esa actitud impropia de un hombre sabio, respondió: «¿Qué os sorprende, miserables? ¿No es esto mejor que gobernar la ciudad con vosotros?» La anécdota ilustra su profundo desdén por la vida pública y su convicción de que la sabiduría verdadera nada tiene que ver con la política.",
+          "fuente": "Diógenes Laercio IX.3"
+        },
+        {
+          "titulo": "El exilio en los montes",
+          "relato": "Hastiado de la estupidez de sus conciudadanos, Heráclito manifestó que los efesios merecían ser ahorcados todos y que la ciudad sería mejor gobernada por niños. Abandonó la ciudad y se retiró a vivir solo en los montes, alimentándose de hierbas silvestres y raíces. Escribió su libro con deliberada oscuridad y lo depositó en el templo de Ártemis.",
+          "fuente": "Diógenes Laercio IX.3"
+        },
+        {
+          "titulo": "La lección del kukeón",
+          "relato": "Para ilustrar la doctrina del Logos que mantiene la unidad mediante la tensión de opuestos, Heráclito señalaba el kukeón, una mezcla ritual de cebada, queso y vino: «El kukeón se descompone si no se agita». Sin movimiento y tensión entre contrarios, la unidad se deshace. El cosmos mismo necesita discordia para mantenerse en armonía.",
+          "fuente": "DK 22 B 125 — Teofrasto, De Vertigine 9"
+        },
+        {
+          "titulo": "La muerte cubierta de estiércol",
+          "relato": "Heráclito contrajo hidropesía (acumulación de líquidos). Fiel a su estilo enigmático, consultó a los médicos con acertijos: «¿Podéis hacer de la lluvia sequía?» Los médicos no entendieron. Decidió curar por sus propios medios: se cubrió de estiércol de buey esperando que el calor del sol evaporaría el exceso de líquido de su cuerpo. Murió así en el lodazal, a unos 60 años.",
+          "fuente": "Diógenes Laercio IX.3-4"
+        }
+      ]
+    },
+    {
+      "id": "jenofanes",
+      "nombre": "Jenófanes de Colofón",
+      "escuela": "Eleáticos",
+      "floruit_ac": 530,
+      "lugar": "Colofón (Jonia) / Elea",
+      "arche": {
+        "principio": "la Tierra / Dios único inmóvil (εἷς θεός)",
+        "descripcion": "Jenófanes opera en dos frentes simultáneos: una teología racional constructiva y una crítica radical del antropomorfismo religioso. Postula un Dios único, eterno, inmutable y esférico que se identifica con la totalidad del universo: 'uno, el mayor entre dioses y hombres, en modo alguno semejante a los mortales ni en el cuerpo ni en el pensamiento'. Este Dios mueve el cosmos desde su inmovilidad perfecta con la sola potencia de su mente. Cosmológicamente, sostiene que la tierra tiene sus raíces en lo infinito hacia abajo y que nació de la mezcla de tierra y agua.",
+        "analogia_moderna": "Su crítica al antropomorfismo anticipa la crítica ilustrada a la proyección humana sobre la divinidad (Feuerbach). Su escepticismo epistemológico ('sobre todas las cosas no existe sino opinión') prefigura el falibilismo científico moderno: el conocimiento humano es siempre provisional y perspectívico."
+      },
+      "problema_central": "La purificación del concepto de Dios y los límites del conocimiento humano. Jenófanes ataca la inmoralidad y el antropomorfismo de los dioses de Homero y Hesíodo como impiedad nacida de la subjetividad humana. Introduce un escepticismo epistemológico pionero: la verdad absoluta pertenece a Dios, los hombres solo poseen 'conjeturas'.",
+      "fragmentos": [
+        {
+          "id": "jenofanes-f1",
+          "texto_griego": "πάντα θεοῖσ' ἀνέθηκαν Ὅμηρός θ' Ἡσίοδός τε, / ὅσσα παρ' ἀνθρώποισιν ὀνείδεα καὶ ψόγος ἐστίν, / κλέπτειν μοιχεύειν τε καὶ ἀλλήλους ἀπατεύειν.",
+          "traduccion_es": "Homero y Hesíodo han atribuido a los dioses todas las acciones que entre los hombres son objeto de reproche y deshonra: el robo, el adulterio y el engaño mutuo.",
+          "fuente": "DK 21 B 11 — Sexto Empírico, Adv. Math. IX.193",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "jenofanes-f2",
+          "texto_griego": "ἀλλ' οἱ βροτοὶ δοκέουσι γεννᾶσθαι θεοὺς / τὴν σφετέρην δ' ἐσθῆτα ἔχειν φωνήν τε δέμας τε.",
+          "traduccion_es": "Los hombres suponen que los dioses nacen, y que tienen vestidos y voz y forma como ellos.",
+          "fuente": "DK 21 B 14 — Clemente de Alejandría, Strom. V.109",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "jenofanes-f3",
+          "texto_griego": "ἀλλ' εἰ χεῖρας ἔχον βόες... ἵπποι μέν θ' ἵπποισι βόες δέ τε βουσὶν ὁμοίας / καί κε θεῶν ἰδέας ἔγραφον καὶ σώματ' ἐποίουν.",
+          "traduccion_es": "Pero si los bueyes, los caballos y los leones tuvieran manos y pudieran pintar... los caballos pintarían a los dioses con forma de caballo y los bueyes como bueyes.",
+          "fuente": "DK 21 B 15 — Clemente de Alejandría, Strom. V.110",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "jenofanes-f4",
+          "texto_griego": "εἷς θεός, ἔν τε θεοῖσι καὶ ἀνθρώποισι μέγιστος, / οὔτι δέμας θνητοῖσιν ὁμοίιος οὐδὲ νόημα.",
+          "traduccion_es": "Un único dios, el más grande entre los dioses y los hombres, en modo alguno semejante a los mortales ni en el cuerpo ni en el pensamiento.",
+          "fuente": "DK 21 B 23 — Clemente de Alejandría, Strom. V.109",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "jenofanes-f5",
+          "texto_griego": "καὶ τὸ μὲν οὖν σαφὲς οὔτις ἀνὴρ ἴδεν οὐδέ τις ἔσται... δόκος δ' ἐπὶ πᾶσι τέτυκται.",
+          "traduccion_es": "Ningún hombre ha conocido ni conocerá la verdad evidente... sobre todas las cosas no existe sino opinión.",
+          "fuente": "DK 21 B 34 — Sexto Empírico, Adv. Math. VII.49",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "influye_en",
+          "descripcion": "La tradición hace a Jenófanes precursor de Parménides. Su intuición de la Unidad de lo real y la forma esférica de la divinidad prefiguran el Ser parmenídeo: uno, eterno, inmutable."
+        },
+        {
+          "con": "heraclito",
+          "tipo": "contradice",
+          "descripcion": "Heráclito atacó a Jenófanes explícitamente (DK 22 B 40) por tener mucha erudición sin verdadera comprensión (noûs). Para Heráclito, el cambio es fundamental; para Jenófanes, la divinidad es inmóvil."
+        }
+      ],
+      "conceptos_clave": [
+        "monoteísmo",
+        "dios único",
+        "antropomorfismo",
+        "escepticismo",
+        "doxa",
+        "teología racional",
+        "kritik de la religión"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "Noventa y dos años de exilio y poesía",
+          "relato": "Jenófanes fue expulsado de su ciudad natal Colofón por la invasión persa cuando tenía aproximadamente 25 años. Pasó el resto de su vida viajando por el mundo griego: vivió en Sicilia, Catania y Zancle, recitando sus poemas filosóficos en banquetes. Llegó a vivir más de 92 años conservando su agudeza intelectual hasta el final. Él mismo escribió: «Ya son 67 los años que llevan mi pensamiento errante por la tierra griega, y desde mi nacimiento pasaron 25 más».",
+          "fuente": "DK 21 B 8; Diógenes Laercio IX.18-19"
+        },
+        {
+          "titulo": "La burla de la metempsicosis",
+          "relato": "Jenófanes ridiculizó con un poema satírico la doctrina pitagórica de la transmigración de las almas: «Dicen que un día, viendo maltratar a un cachorro, te compadeciste y dijiste: ‹Para, no le pegues más, pues reconozco en sus lamentos la voz de un amigo›». Este poema muestra el escepticismo racional de Jenófanes frente a las doctrinas religiosas de sus contemporáneos.",
+          "fuente": "DK 21 B 7; Diógenes Laercio VIII.36"
+        },
+        {
+          "titulo": "Los dioses con forma de buey",
+          "relato": "Para demostrar que los dioses son creaciones antropomórficas, Jenófanes desarrolló un argumento de asombrosa modernidad: «Los etíopes dicen que sus dioses son chatos y negros; los tracios los hacen de ojos azules y cabellos rojizos. Pero si los bueyes y los leones tuvieran manos y pudieran dibujar, los bueyes dibujarían dioses con figura de bueyes y los leones con figura de leones». Este argumento inauguró la crítica antropológica de la religión.",
+          "fuente": "DK 21 B 15-16"
+        }
+      ]
+    },
+    {
+      "id": "parmenides",
+      "nombre": "Parménides de Elea",
+      "escuela": "Eleáticos",
+      "floruit_ac": 500,
+      "lugar": "Elea (Magna Grecia)",
+      "arche": {
+        "principio": "el Ser (τὸ ἐόν)",
+        "descripcion": "Parménides marca el punto de inflexión ontológico de la filosofía occidental. Su tesis fundamental: 'el Ser es y el No-ser no es'. A partir de esta premisa existencial, deduce mediante la razón (logos) las propiedades necesarias de lo real: (1) Ingénito e imperecedero: si el Ser hubiera nacido, vendría del no-ser, lo cual es imposible. (2) Indivisible y continuo: no existen vacíos (no-ser) que puedan separarlo; es un plenum compacto. (3) Inmóvil e inmutable: no hay espacio hacia donde moverse ni posibilidad de ser algo distinto. (4) Esférico y perfecto: lo compara con una esfera bien redonda, símbolo de completud. El mundo sensible (la Doxa o apariencia) es descrito como un sistema engañoso que solo parece existir.",
+        "analogia_moderna": "Parménides anticipa la lógica formal y el principio de no-contradicción. Su distinción Aletheia/Doxa prefigura la diferencia moderna entre realidad física (verificable) y apariencia subjetiva. En física cuántica, el debate sobre si la onda de probabilidad es 'real' o solo matemática recoge el problema parmenídeo del ser y el aparecer."
+      },
+      "problema_central": "La validez lógica de la investigación sobre la realidad. Reacciona contra la tradición jonia que aceptaba el cambio como dato. Si el pensamiento ha de ser fidedigno, debe seguir leyes lógicas necesarias: el cambio implica pasar del ser al no-ser, lo cual es lógicamente imposible. El resultado es un monismo radical donde la realidad es una unidad absoluta, eterna e inmóvil.",
+      "fragmentos": [
+        {
+          "id": "parmenides-f1",
+          "texto_griego": "ἵπποι ταί με φέρουσιν, ὅσον τ' ἐπὶ θυμὸς ἱκάνοι... χρεὼ δέ σε πάντα πυθέσθαι ἡμὲν Ἀληθείης εὐκυκλέος ἀτρεμὲς ἦτορ ἠδὲ βροτῶν δόξας, ταῖς οὐκ ἔνι πίστις ἀληθής.",
+          "traduccion_es": "Las yeguas que me transportan me llevaron tan lejos cuanto mi ánimo podría desear... Es necesario que te enteres de todo: por un lado, el corazón inestremecible de la verdad bien redonda; por otro, las opiniones de los mortales, para las cuales no hay fe verdadera.",
+          "fuente": "DK 28 B 1, 1-3 y 28-30 — Simplicio, In Phys. 144.25",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "parmenides-f2",
+          "texto_griego": "ἡ μὲν ὅπως ἔστιν τε καὶ ὡς οὐκ ἔστι μὴ εἶναι, Πειθοῦς ἐστι κέλευθος (Ἀληθείῃ γὰρ ὀπηδεῖ), ἡ δ' ὡς οὐκ ἔστιν τε καὶ ὡς χρεών ἐστι μὴ εἶναι...",
+          "traduccion_es": "La una, que es y que no es posible no ser, es el camino de la persuasión (acompaña, en efecto, a la Verdad); la otra, que no es y que es necesario no ser, un sendero por completo inescrutable.",
+          "fuente": "DK 28 B 2, 3-5 — Proclo, In Tim. I.345.18",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "parmenides-f3",
+          "texto_griego": "τὸ γὰρ αὐτὸ νοεῖν ἐστίν τε καὶ εἶναι.",
+          "traduccion_es": "Pues lo mismo es ser pensado y ser.",
+          "fuente": "DK 28 B 3 — Clemente de Alejandría, Strom. VI.23",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "parmenides-f4",
+          "texto_griego": "βροτοὶ εἰδότες οὐδὲν πλάττονται, δίκρανοι· ἀμηχανίη γὰρ ἐν αὐτῶν στήθεσιν ἰθύνει πλακτὸν νόον· οἱ δὲ φοροῦνται κωφοὶ ὁμῶς τυφλοί τε...",
+          "traduccion_es": "Los mortales que nada saben deambulan, bicéfalos; pues la incapacidad guía en sus pechos a la turbada inteligencia. Son llevados como ciegos y sordos, estupefactos, gente que no sabe juzgar.",
+          "fuente": "DK 28 B 6, 4-9 — Simplicio, In Phys. 117.4",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "parmenides-f5",
+          "texto_griego": "ὡς ἀγένητον ἐὸν καὶ ἀνώλεθρόν ἐστιν, οὖλον μουνογενές τε καὶ ἀτρεμὲς ἠδὲ τέλειον· οὐδέ ποτ' ἦν οὐδ' ἔσται, ἐπεὶ νῦν ἔστιν ὁμοῦ πᾶν...",
+          "traduccion_es": "En tanto existe, es inengendrado e imperecedero; íntegro, único en su género, inestremecible y realizado plenamente; nunca fue ni será, puesto que es ahora, todo a la vez, uno, continuo.",
+          "fuente": "DK 28 B 8, 3-6 — Simplicio, In Phys. 145.1",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "parmenides-f6",
+          "texto_griego": "ἐν τῷ σοι παύω πιστὸν λόγον ἠδὲ νόημα ἀμφὶς ἀληθείης· δόξας δ' ἀπὸ τοῦδε βροτείας μάνθανε κόσμον ἐμῶν ἐπέων ἀπατηλὸν ἀκούων...",
+          "traduccion_es": "Con esto termino el discurso fidedigno y el pensamiento acerca de la Verdad; a partir de aquí, aprende las opiniones de los mortales, escuchando el engañoso orden de mis palabras.",
+          "fuente": "DK 28 B 8, 51-54 — Simplicio, In Phys. 38.28",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "jenofanes",
+          "tipo": "responde_a",
+          "descripcion": "La tradición lo hace discípulo de Jenófanes, heredando la intuición de la Unidad de lo real y la forma esférica de la divinidad, aunque Parménides la formula con rigor lógico deductivo."
+        },
+        {
+          "con": "heraclito",
+          "tipo": "contradice",
+          "descripcion": "Parménides alude críticamente a quienes creen que el ser y el no-ser son lo mismo, referencia directa a la armonía heraclítea de contrarios. El cambio perpetuo de Heráclito es para Parménides una ilusión irracional."
+        },
+        {
+          "con": "zenon",
+          "tipo": "influye_en",
+          "descripcion": "Zenón es el alumno directo de Parménides y elaboró sus paradojas para defender dialécticamente el monismo parmenídeo contra los pluralistas."
+        },
+        {
+          "con": "empedocles",
+          "tipo": "influye_en",
+          "descripcion": "Empédocles acepta el principio parmenídeo de que nada nace del no-ser, pero lo reformula para salvar el mundo fenomenico mediante las cuatro raíces eternas."
+        },
+        {
+          "con": "anaxagoras",
+          "tipo": "influye_en",
+          "descripcion": "Anaxágoras responde a Parménides afirmando que nada nace ni perece, sino que hay mezcla y separación de semillas eternas."
+        },
+        {
+          "con": "leucipo",
+          "tipo": "influye_en",
+          "descripcion": "Los atomistas adoptan la lógica parmenídea (el ser es sólido e indivisible) pero la multiplican en infinitos átomos para salvar el movimiento."
+        }
+      ],
+      "conceptos_clave": [
+        "Ser",
+        "to eon",
+        "Aletheia",
+        "Doxa",
+        "vía de la verdad",
+        "vía de la apariencia",
+        "monismo",
+        "principio de no-contradicción",
+        "identidad del pensamiento y ser"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El anciano y el joven Sócrates",
+          "relato": "Según el diálogo Parménides de Platón, el anciano Parménides visitó Atenas cuando tenía unos 65 años, acompañado de su discípulo Zenón de unos 40. En las Grandes Panateneas conoció al joven Sócrates, de apenas 20 años, quien intentó refutar con entusiasmo la filosofía eleática. Parménides respondió con paciencia y rigor, sometiéndole a un riguroso ejercicio dialéctico que fue decisivo para el desarrollo del pensamiento platónico.",
+          "fuente": "Platón, Parménides 127a-128e"
+        },
+        {
+          "titulo": "El legislador de Elea",
+          "relato": "Parménides fue tan admirado en Elea que los magistrados gobernaban bajo las leyes que él había establecido, y cada año los ciudadanos juraban solemnemente mantener esas leyes. Esta práctica se mantuvo durante generaciones después de su muerte, convirtiendo al filósofo en una figura casi sagrada para su comunidad.",
+          "fuente": "Plutarco, Contra Colotes 1126a; Espusipo ap. Diógenes Laercio IX.23"
+        },
+        {
+          "titulo": "El homenaje a Aminias",
+          "relato": "Parménides fue iniciado en la filosofía contemplativa por un pitagórico llamado Aminias, hombre de vida pobre pero de noble carácter. Cuando Aminias murió, Parménides le erigió a sus expensas un heroón (santuario funerario), tributo reservado normalmente a los héroes y semidioses. Esta historia revela la deuda espiritual de Parménides hacia el pitagorismo y la influencia de la tradición itálica en su pensamiento.",
+          "fuente": "Diógenes Laercio IX.21"
+        }
+      ]
+    },
+    {
+      "id": "zenon",
+      "nombre": "Zenón de Elea",
+      "escuela": "Eleáticos",
+      "floruit_ac": 450,
+      "lugar": "Elea (Magna Grecia)",
+      "arche": {
+        "principio": "defensor del monismo: la pluralidad y el movimiento son imposibles",
+        "descripcion": "Zenón no establece una doctrina propia sino que actúa como el escudo dialéctico de Parménides. Su método es la reductio ad absurdum: extraer consecuencias contradictorias o ridículas de las premisas de sus oponentes (pluralistas y quienes defienden el movimiento). Sus cuatro paradojas del movimiento demuestran que, si existe el movimiento, se llega a absurdos mayores que los del monismo eleático: Aquiles nunca alcanza a la tortuga, la flecha en vuelo está en reposo en cada instante, el estadio revela que la mitad del tiempo es igual al doble. Aristóteles lo consideró el inventor de la dialéctica.",
+        "analogia_moderna": "Las paradojas de Zenón siguen siendo filosófica y matemáticamente relevantes. El debate sobre si los números reales son suficientes para 'resolver' la paradoja de Aquiles (mediante series convergentes) no elimina el problema filosófico subyacente sobre la continuidad y la divisibilidad infinita. En física, el problema del movimiento cuántico discreto vs. continuo es heredero directo de Zenón."
+      },
+      "problema_central": "La imposibilidad lógica de la pluralidad y el movimiento. Si aceptamos que existen muchas cosas, se llega a que son simultáneamente finitas e infinitas en número, grandes e infinitamente pequeñas. Si aceptamos el movimiento, resulta que el más rápido nunca alcanza al más lento y que lo inmóvil se mueve. Estas contradicciones demuestran que solo el Uno inmóvil de Parménides es racionalmente coherente.",
+      "fragmentos": [
+        {
+          "id": "zenon-f1",
+          "texto_griego": "εἰ πολλά ἐστιν, ἀνάγκη τοσαῦτα εἶναι ὅσα ἔστι καὶ οὔτε πλείονα αὐτῶν οὔτε ἐλάττονα. εἰ δὲ τοσαῦτά ἐστιν ὅσα ἐστί, πεπερασμένα ἂν εἴη.",
+          "traduccion_es": "Si hay muchas cosas, es necesario que sean tantas cuantas son, ni más ni menos. Pero si son tantas cuantas son, serían limitadas.",
+          "fuente": "DK 29 B 3 — Simplicio, In Phys. 140.34 (paradoja de la pluralidad)",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "zenon-f2",
+          "texto_griego": "οὕτως εἰ πολλά ἐστιν, ἀνάγκη αὐτὰ μικρά τε εἶναι καὶ μεγάλα· μικρὰ μὲν ὥστε μὴ ἔχειν μέγεθος, μεγάλα δὲ ὥστε ἄπειρα εἶναι.",
+          "traduccion_es": "Así, si hay muchas cosas, es necesario que sean pequeñas y grandes; tan pequeñas que no tengan magnitud y tan grandes que sean infinitas.",
+          "fuente": "DK 29 B 1 — Simplicio, In Phys. 141.2",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "zenon-f3",
+          "texto_griego": "δεύτερος δ' ὁ καλούμενος Ἀχιλλεύς. ἔστι δ' οὗτος ὅτι τὸ βραδύτατον οὐδέποτε καταληφθήσεται θέον ὑπὸ τοῦ ταχίστου...",
+          "traduccion_es": "El segundo es el llamado Aquiles. Consiste en que el corredor más lento nunca será alcanzado por el más rápido, pues el perseguidor debe primero llegar al punto de donde partió el perseguido, de modo que el más lento siempre lleva ventaja.",
+          "fuente": "DK 29 A 26 — Aristóteles, Física 239b14",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "zenon-f4",
+          "texto_griego": "ὅτι ἡ ὀιστὸς φερομένη ἕστηκεν. συμβαίνει δὲ παρὰ τὸ λαμβάνειν τὸν χρόνον συγκεῖσθαι ἐκ τῶν νῦν...",
+          "traduccion_es": "Que la flecha en movimiento está en reposo; ello se debe a que supone que el tiempo consta de 'ahoras': en cada ahora la flecha ocupa un espacio igual a sí misma, y ocupar un espacio igual a sí misma es estar inmóvil.",
+          "fuente": "DK 29 A 27 — Aristóteles, Física 239b30",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "zenon-f5",
+          "texto_griego": "τέταρτος δ' ὁ περὶ τῶν σταδίῳ κινουμένων ἐξ ἐναντίας ἴσων ὄγκων παρ' ἴσους...",
+          "traduccion_es": "El cuarto es el relativo a filas de masas iguales que se mueven en el estadio en sentidos opuestos pasando junto a masas iguales: concluye que la mitad del tiempo es igual al doble.",
+          "fuente": "DK 29 A 28 — Aristóteles, Física 239b33",
+          "tipo": "testimonio"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Zenón elaboró sus paradojas para defender dialécticamente el monismo de su maestro Parménides contra los pluralistas y quienes ridiculizaban la negación del movimiento."
+        },
+        {
+          "con": "leucipo",
+          "tipo": "contradice",
+          "descripcion": "Los atomistas responden a Zenón postulando un límite físico a la divisibilidad (el átomo), rechazando la divisibilidad infinita en la que se basan sus paradojas."
+        }
+      ],
+      "conceptos_clave": [
+        "paradojas",
+        "reductio ad absurdum",
+        "infinito",
+        "divisibilidad",
+        "movimiento",
+        "pluralidad",
+        "dialéctica",
+        "Aquiles y la tortuga",
+        "la flecha"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El favorito intelectual de Parménides",
+          "relato": "Platón describe a Zenón como alto, de apariencia noble y atractiva, y como el discípulo predilecto de Parménides en su juventud. Llevaba consigo un libro de paradojas que había compuesto en secreto y que un copista sacó sin su permiso, por lo que la publicación fue prematura e involuntaria, según él mismo explicó a Sócrates.",
+          "fuente": "Platón, Parménides 127b-128a"
+        },
+        {
+          "titulo": "La lengua escupida al tirano",
+          "relato": "Zenón participó en una conspiración para derrocar al tirano Nearco de Elea. Arrestado y sometido a tortura para que revelara a sus cómplices, resistió heroicamente. Según la versión más dramática, se mordió la propia lengua hasta arrancársela y la escupió al rostro del tirano, negándose a delatar a nadie. Aristóteles lo llamó «el inventor de la dialéctica».",
+          "fuente": "Diógenes Laercio IX.26-27; Plutarco, Contra Colotes"
+        },
+        {
+          "titulo": "Las paradojas como armas filosóficas",
+          "relato": "Las famosas paradojas de Zenón —Aquiles y la tortuga, la flecha inmóvil, la dicotomía— no eran juegos matemáticos sino instrumentos filosóficos diseñados para reducir al absurdo la hipótesis del movimiento y la pluralidad. Si existen muchas cosas, se siguen contradicciones. Si hay movimiento, se siguen contradicciones. Por tanto, la posición de Parménides es la única lógicamente coherente.",
+          "fuente": "Aristóteles, Fr. 65 ap. Diógenes Laercio IX.25"
+        }
+      ]
+    },
+    {
+      "id": "meliso",
+      "nombre": "Meliso de Samos",
+      "escuela": "Eleáticos",
+      "floruit_ac": 441,
+      "lugar": "Samos",
+      "arche": {
+        "principio": "el Ser eterno e infinito (espacialmente ilimitado)",
+        "descripcion": "Meliso defiende el monismo eleático pero lo corrige en un punto crucial: mientras Parménides describía el Ser como limitado y esférico (lo que implica un 'afuera' delimitante), Meliso argumenta que el Ser debe ser espacialmente infinito (ápeiron). Si el Ser tuviera límites, tendría que limitarse con el vacío (el no-ser), lo cual es imposible. Lleva además el monismo a su conclusión más extrema: el Ser no solo no tiene movimiento ni cambio, sino que tampoco tiene cuerpo ni solidez, pues si tuviera espesor tendría partes y ya no sería uno.",
+        "analogia_moderna": "Su argumento de que la unicidad implica la infinitud espacial anticipa las discusiones cosmológicas sobre un universo único e infinito. Su 'Ser incorporal' puede compararse con los conceptos de campo electromagnético o espacio-tiempo como entidades reales pero no corpóreas."
+      },
+      "problema_central": "Dar una base más rigurosa y sistemática al monismo eleático que la de Parménides, respondiendo a los pluralistas (Empédocles, Anaxágoras) que intentaban salvar el movimiento. Corrige la tensión interna del sistema de Parménides: si el Ser es esférico y finito, ¿qué hay más allá de sus límites?",
+      "fragmentos": [
+        {
+          "id": "meliso-f1",
+          "texto_griego": "ἀεὶ ἦν ὅ τι ἦν καὶ ἀεὶ ἔσται. εἰ γὰρ ἐγένετο, ἀναγκαῖόν ἐστι πρὶν γενέσθαι εἶναι μηδέν...",
+          "traduccion_es": "Siempre era lo que era y siempre lo será; pues si llegó a ser, necesario es que, antes de llegar a ser, no fuera nada.",
+          "fuente": "DK 30 B 1 — Simplicio, In Phys. 162.23",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "meliso-f2",
+          "texto_griego": "ὅτε τοίνυν οὐκ ἐγένετο, ἔστι δέ, ἀεὶ ἦν καὶ ἀεὶ ἔσται καὶ ἀρχὴν οὐκ ἔχει οὐδὲ τελευτήν, ἀλλ' ἄπειρόν ἐστιν.",
+          "traduccion_es": "Puesto que no se ha generado, es y siempre fue y siempre será, y no tiene ni principio ni fin, sino que es infinito.",
+          "fuente": "DK 30 B 2 — Simplicio, In Phys. 29.22",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "meliso-f3",
+          "texto_griego": "ἀλλ' ὥσπερ ἔστιν ἀεί, οὕτω καὶ τὸ μέγεθος ἄπειρον ἀεὶ χρὴ εἶναι.",
+          "traduccion_es": "Pero, así como es siempre, así también debe ser siempre ilimitado en magnitud.",
+          "fuente": "DK 30 B 3 — Simplicio, In Phys. 109.20",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "meliso-f4",
+          "texto_griego": "εἰ γὰρ ἄπειρον εἴη, ἓν εἴη ἄν· εἰ γὰρ δύο εἴη, οὐκ ἂν δύναιτο ἄπειρα εἶναι, ἀλλ' ἔχοι ἂν πείρατα πρὸς ἄλληλα.",
+          "traduccion_es": "Pues, si lo fuera infinito, sería uno; porque, si fueran dos, los dos no podrían ser infinitos, sino que se limitarían mutuamente.",
+          "fuente": "DK 30 B 6 — Simplicio, In Phys. 111.18",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "meliso-f5",
+          "texto_griego": "εἰ μὲν οὖν εἴη, δεῖ αὐτὸ ἓν εἶναι· ἓν δ' ἐὸν δεῖ αὐτὸ σῶμα μὴ ἔχειν. εἰ δὲ ἔχοι πάχος, ἔχοι ἂν μόρια, καὶ οὐκέτι ἓν εἴη.",
+          "traduccion_es": "Pues si fuera, debe ser uno; y, al ser uno, no debe tener cuerpo. Pero, si tuviera solidez, tendría partes y ya no sería uno.",
+          "fuente": "DK 30 B 9 — Simplicio, In Phys. 109.29",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Meliso revisa y sistematiza el monismo de Parménides, corrigiendo la tensión de que el Ser sea finito (esférico) postulando un Ser infinito en extensión."
+        },
+        {
+          "con": "empedocles",
+          "tipo": "contradice",
+          "descripcion": "Meliso atacó directamente los argumentos pluralistas de Empédocles sobre la realidad del cambio y la pluralidad de elementos."
+        }
+      ],
+      "conceptos_clave": [
+        "Ser infinito",
+        "ápeiron eleático",
+        "unicidad",
+        "eternidad",
+        "incorporeidad",
+        "monismo sistemático"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El almirante filósofo",
+          "relato": "Meliso de Samos fue algo excepcional entre los presocráticos: un hombre de acción tanto como de pensamiento. Como almirante de la flota samia, derrotó a la poderosa flota ateniense comandada por el propio Pericles en el año 441 a.C., durante la guerra entre Atenas y Samos. La paradoja de que el filósofo del Uno inmóvil fuese un guerrero activo no pasó desapercibida en la Antigüedad.",
+          "fuente": "Plutarco, Vida de Pericles 26; Diógenes Laercio IX.24"
+        },
+        {
+          "titulo": "El Ser infinito: la herejía eleática",
+          "relato": "Aunque Meliso era fiel discípulo de Parménides, introdujo una modificación radical que su maestro no habría aprobado: argumentó que el Ser debe ser espacialmente infinito (no finito como Parménides decía). Su razonamiento: si el Ser tuviese límites, habría algo fuera de él, pero el no-ser no puede ser, luego el Ser es ilimitado en todas las direcciones. Aristóteles se burló de este argumento como demasiado apresurado.",
+          "fuente": "Aristóteles, De Caelo 286a; DK 30 B 3-4"
+        }
+      ]
+    },
+    {
+      "id": "pitagoras",
+      "nombre": "Pitágoras de Samos",
+      "escuela": "Pitagóricos",
+      "floruit_ac": 530,
+      "lugar": "Samos / Crotona (Magna Grecia)",
+      "arche": {
+        "principio": "el Número (ἀριθμός) y la Armonía",
+        "descripcion": "La tesis revolucionaria pitagórica es que 'las cosas son números' (arithmoí). El número no es una abstracción mental, sino la estructura constitutiva y formal de la realidad. El universo es un Kosmos (orden) gobernado por proporciones matemáticas y musicales. Los principios fundamentales son el Límite (peras) y lo Ilimitado (apeiron): la realidad emerge del 'ajuste' (harmonia) entre estos dos opuestos. La Tetraktys (1+2+3+4=10) es la figura sagrada que representa la perfección numérica. La Armonía de las Esferas: los cuerpos celestes, al moverse según proporciones matemáticas, emiten un sonido armonioso que el hombre común no oye por costumbre.",
+        "analogia_moderna": "La matematización de la naturaleza que fundamenta la física moderna: las leyes de la naturaleza son ecuaciones matemáticas. La música como base de la física (vibración de cuerdas, teoría de cuerdas en física de partículas). La numerología pitagórica anticipa la idea de que el universo es, en su nivel más profundo, información matemática."
+      },
+      "problema_central": "La salvación del alma a través del conocimiento del orden matemático del cosmos. La comunidad pitagórica buscaba un modo de vida (bios) que permitiera la purificación y liberación del alma del ciclo de reencarnaciones mediante el conocimiento de la armonía universal. La matemática no era solo teórica sino una práctica espiritual.",
+      "fragmentos": [
+        {
+          "id": "pitagoras-f1",
+          "texto_griego": "οἱ καλούμενοι Πυθαγόρειοι τῶν μαθημάτων ἁψάμενοι... τὰ τῶν ἀριθμῶν στοιχεῖα τῶν ὄντων στοιχεῖα πάντων ὑπέλαβον εἶναι.",
+          "traduccion_es": "Los así llamados Pitagóricos, al haberse dedicado a las matemáticas, creyeron que los principios de las matemáticas eran los principios de todas las cosas existentes.",
+          "fuente": "DK 58 B 4-5 — Aristóteles, Metafísica 985b24",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "pitagoras-f2",
+          "texto_griego": "τί ἐστι τὸ ἐν Δελφοῖς μαντεῖον; τετρακτύς· ὅπερ ἐστὶν ἡ ἁρμονία, ἐν ᾗ αἱ Σειρῆνες.",
+          "traduccion_es": "¿Qué es el oráculo de Delfos?: la tetractys, que es la armonía en la que cantan las Sirenas.",
+          "fuente": "DK 58 C 4 — Acúsmata pitagóricos, Jámblico, VP 82",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "pitagoras-f3",
+          "texto_griego": "ἁ φύσις δ' ἐν τῷ κόσμῳ ἁρμόχθη ἐξ ἀπείρων τε καὶ περαινόντων.",
+          "traduccion_es": "La naturaleza en el cosmos fue ajustada a partir de factores ilimitados y limitantes.",
+          "fuente": "DK 44 B 1 — Filolao, Fr. 1 (Estobeo I.21.7a)",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "pitagoras-f4",
+          "texto_griego": "τῆς μὲν ὑγιείας εἶναι συνεκτικὴν τὴν ἰσονομίαν τῶν δυνάμεων... τὴν δ' ἐν αὐτοῖς μοναρχίαν νόσου ποιητικήν.",
+          "traduccion_es": "El mantenimiento de la salud se debe al equilibrio (isonomia) de las fuerzas; pero el predominio (monarchia) de una sola de ellas es causa de enfermedad.",
+          "fuente": "DK 24 B 4 — Alcmeón (Aecio V.30.1)",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "pitagoras-f5",
+          "texto_griego": "τοὺς ἀνθρώπους διὰ τοῦτο ἀπόλλυσθαι, ὅτι οὐ δύνανται τὴν ἀρχὴν τῷ τέλει προσάψαι.",
+          "traduccion_es": "Los hombres mueren porque no pueden anudar el principio con el fin (alusión a la falta del movimiento circular perfecto en el cuerpo humano).",
+          "fuente": "DK 24 B 2 — Alcmeón (Aristóteles, Probl. 916a33)",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "influye_en",
+          "descripcion": "Parménides fue originalmente de influencia pitagórica y fue convertido a la vida contemplativa por el pitagórico Aminias, aunque luego desarrolló su propio camino divergente."
+        },
+        {
+          "con": "empedocles",
+          "tipo": "influye_en",
+          "descripcion": "Empédocles adoptó la doctrina pitagórica de la transmigración del alma (metempsicosis) y la integró en su cosmología de las Purificaciones."
+        },
+        {
+          "con": "jenofanes",
+          "tipo": "contradice",
+          "descripcion": "Heráclito atacó simultáneamente a Pitágoras y a Jenófanes como ejemplos de 'polimatía' sin comprensión verdadera del Logos."
+        }
+      ],
+      "conceptos_clave": [
+        "número",
+        "armonía",
+        "tetraktys",
+        "límite",
+        "ilimitado",
+        "metempsicosis",
+        "kosmos",
+        "armonía de las esferas",
+        "bios pitagórico"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El recuerdo de las vidas anteriores",
+          "relato": "Pitágoras afirmaba recordar con claridad sus encarnaciones anteriores: había sido el guerrero troyano Euforbo, muerto por Menelao en Troya; luego Hermotimo de Clazomene; después un pescador; y finalmente Pitágoras. Como prueba, reconoció de inmediato el escudo de Euforbo colgado en un templo de Hera en Argos, y pudo describir su inscripción sin haberlo visto nunca en esa vida.",
+          "fuente": "Diógenes Laercio VIII.4-5; Heráclides del Ponto"
+        },
+        {
+          "titulo": "La prohibición de las habas",
+          "relato": "Entre las reglas más célebres de la comunidad pitagórica estaba la prohibición absoluta de comer o tocar habas. Las explicaciones eran múltiples: las habas tienen forma de partes genitales; su flor tiene manchas que recuerdan a un feto; producen flatulencias que nublan la claridad mental. La prohibición llegó al extremo: se dice que cuando Pitágoras era perseguido por sus enemigos, prefirió morir antes que atravesar un campo de habas.",
+          "fuente": "Diógenes Laercio VIII.19, 33-34; Aristóteles Fr. 195"
+        },
+        {
+          "titulo": "El muslo de oro y los poderes divinos",
+          "relato": "Se decía que Pitágoras tenía uno de sus muslos hecho de oro, lo cual mostraba discretamente a los iniciados como señal de su naturaleza semidivina. Se le atribuían además poderes sobrenaturales: podía estar en dos ciudades distintas en el mismo día, recordar todas sus vidas pasadas, predecir terremotos y comunicarse con los animales.",
+          "fuente": "Diógenes Laercio VIII.11; Jámblico, Vida de Pitágoras 60-62"
+        },
+        {
+          "titulo": "La reforma moral de Crotona",
+          "relato": "Cuando Pitágoras llegó a Crotona, sus primeros discursos causaron una revolución moral en la ciudad. Convenció a los jóvenes de abandonar la vida licenciosa; a las mujeres, de deponer el lujo excesivo; a los ciudadanos, de respetar a sus padres. Reunió en torno suyo unos 300 discípulos que formaron una fraternidad secreta. Esta comunidad llegó a ejercer influencia política directa en las ciudades del sur de Italia.",
+          "fuente": "Diógenes Laercio VIII.14-15; Jámblico, Vida de Pitágoras 30-33"
+        }
+      ]
+    },
+    {
+      "id": "empedocles",
+      "nombre": "Empédocles de Acragas",
+      "escuela": "Pluralistas",
+      "floruit_ac": 450,
+      "lugar": "Acragas (Sicilia)",
+      "arche": {
+        "principio": "las Cuatro Raíces (τέσσαρα ῥιζώματα) + Amor y Discordia",
+        "descripcion": "Empédocles postula cuatro sustancias fundamentales eternas e irreducibles: Fuego, Aire, Tierra y Agua (que nombra mitológicamente como Zeus, Hera, Hades y Nestis). Lo que llamamos 'nacimiento' y 'muerte' no es más que la mezcla y separación de estas raíces eternas. Para explicar el movimiento introduce dos fuerzas externas: el Amor (Philotes), fuerza de atracción que une elementos desemejantes creando compuestos y vida; y la Discordia (Neikos), fuerza de repulsión que separa lo mezclado. El ciclo cósmico alterna entre una Esfera perfecta (dominio total del Amor, unidad absoluta) y la dispersión máxima (dominio total de la Discordia). El mundo actual es una fase intermedia de este ciclo eterno.",
+        "analogia_moderna": "Las cuatro raíces anticipan la química elemental moderna: elementos que en sí mismos no cambian pero cuyas combinaciones crean toda la variedad material. El Amor/Discordia anticipa las fuerzas de atracción y repulsión (gravitación, electromagnetismo). Su teoría de la visión mediante el fuego interior del ojo anticipa la óptica física."
+      },
+      "problema_central": "Reconciliar el Ser inmutable de Parménides con la realidad observable del cambio. Acepta que nada nace del no-ser ni perece en el no-ser, pero propone que el cambio aparente es reordenamiento de sustancias eternas. Su sistema integra además una dimensión religiosa: el alma es un daimon caído en exilio cósmico que busca retornar a la unidad primordial.",
+      "fragmentos": [
+        {
+          "id": "empedocles-f1",
+          "texto_griego": "τέσσαρα γὰρ πάντων ῥιζώματα πρῶτον ἄκουε· / Ζεὺς ἀργὴς Ἥρη τε φερέσβιος ἠδ' Ἀιδωνεὺς / Νῆστίς θ' ἣ δακρύοις τέγγει κρούνωμα βρότειον.",
+          "traduccion_es": "Escucha primero las cuatro raíces de todas las cosas: Zeus resplandeciente, Hera dadora de vida, Edoneo y Nestis, que con sus lágrimas empapa las fuentes de los mortales.",
+          "fuente": "DK 31 B 6 — Aecio I.3.20",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "empedocles-f2",
+          "texto_griego": "δίπλ' ἐρέω· τοτὲ μὲν γὰρ ἓν ηὐξήθη μόνον εἶναι / ἐκ πλεόνων, τοτὲ δ' αὖ διέφυ πλέον' ἐξ ἑνὸς εἶναι. / δοιὴ δὲ θνητῶν γένεσις, δοιὴ δ' ἀπόλειψις·",
+          "traduccion_es": "Un doble relato te voy a contar: en un tiempo ellas llegaron a ser solo uno a partir de una pluralidad y, en otro, pasaron a ser plurales a partir de ser uno; dúplice es la génesis de los seres mortales y doble su destrucción.",
+          "fuente": "DK 31 B 17, 1-5 — Simplicio, In Phys. 158.1",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "empedocles-f3",
+          "texto_griego": "οὐ γὰρ ἀπὸ νώτοιο δύο κλάδοι ἀίσσονται, / οὐ πόδες, οὐ θοὰ γοῦν', οὐ μήδεα γεννήεντα / ἀλλὰ σφαῖρος ἔην καὶ ἶσος ἐστὶν αὑτῷ.",
+          "traduccion_es": "No surgen dos ramas gemelas de su espalda, no tiene pies ni ágiles rodillas, ni órganos de reproducción, sino que era una Esfera y en todas direcciones igual a sí misma.",
+          "fuente": "DK 31 B 29 — Simplicio, In Phys. 1124.9",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "empedocles-f4",
+          "texto_griego": "ὡς δ' ὅτε τις πρὸ ὁδὸν νοέων ὡπλίσσατο λύχνον... ὣς δὲ τότ' ἐν μήνιγξιν ἐελμένον ὠγύγιον πῦρ...",
+          "traduccion_es": "Como cuando alguien que planea un viaje prepara una lámpara... así también dio a luz a la redonda pupila, fuego primigenio envuelto en membranas, que retiene las aguas pero deja pasar el fuego más sutil.",
+          "fuente": "DK 31 B 84 — Aristóteles, De Sensu 437b27",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "empedocles-f5",
+          "texto_griego": "γαίῃ μὲν γὰρ γαϊαν ὀπώπαμεν, ὕδατι δ' ὕδωρ, / αἰθέρι δ' αἰθέρα δῖον, ἀτὰρ πυρὶ πῦρ ἀίδηλον, / στοργὴν δὲ στοργῇ, νεῖκος δέ τε νείκεϊ λυγρῷ.",
+          "traduccion_es": "Pues con la tierra vemos la tierra, con el agua el agua, con el éter el éter brillante y con el fuego el fuego destructor; con el Amor vemos al Amor y a la Discordia con la funesta Discordia.",
+          "fuente": "DK 31 B 109 — Aristóteles, De Anima 404b13",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "empedocles-f6",
+          "texto_griego": "ἔστιν τι Ἀνάγκης χρῆμα, θεῶν ψήφισμα παλαιόν... τῶν καὶ ἐγὼ νῦν εἰμι, φυγὰς θεόθεν καὶ ἀλήτης, / Νείκεϊ μαινομένῳ πίσυνος.",
+          "traduccion_es": "Hay un oráculo de la Necesidad, antiguo decreto de los dioses... de los cuales yo soy ahora uno, exiliado de los dioses y errante, por haber confiado en la furiosa Discordia.",
+          "fuente": "DK 31 B 115 — Hipólito, Ref. VII.29",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Acepta el principio parmenídeo de que nada nace del no-ser ni perece en el no-ser, pero salva el cambio fenomenico como mezcla y separación de cuatro raíces eternas."
+        },
+        {
+          "con": "pitagoras",
+          "tipo": "responde_a",
+          "descripcion": "Empédocles adopta la doctrina pitagórica de la transmigración del alma (metempsicosis) y la integra en su cosmología: el alma-daimon caído en exilio busca retornar a la unidad divina."
+        },
+        {
+          "con": "anaxagoras",
+          "tipo": "contradice",
+          "descripcion": "Anaxágoras y Empédocles son dos respuestas pluralistas paralelas al problema parmenídeo: mientras Empédocles postula cuatro raíces y fuerzas cualitativas, Anaxágoras postula infinitas semillas y un Nous inteligente impersonal."
+        }
+      ],
+      "conceptos_clave": [
+        "cuatro raíces",
+        "rhizomata",
+        "Amor",
+        "Discordia",
+        "Philotes",
+        "Neikos",
+        "ciclo cósmico",
+        "Esfera",
+        "daimon",
+        "metempsicosis",
+        "lo semejante conoce lo semejante"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El filósofo-dios en manto púrpura",
+          "relato": "Empédocles recorría las ciudades de Sicilia acompañado de hasta 300 seguidores, vestido con un manto de color púrpura real (reservado a los reyes), calzando sandalias de bronce dorado y coronado de guirnaldas de laurel. Se presentaba como un dios inmortal que había abandonado temporalmente el Olimpo para enseñar a los mortales. Los ciudadanos le pedían oráculos, curaciones e interpretación de sueños.",
+          "fuente": "Diógenes Laercio VIII.66, 73"
+        },
+        {
+          "titulo": "El salto al volcán",
+          "relato": "La leyenda más famosa relata que Empédocles se lanzó al cráter del Etna para demostrar su inmortalidad divina y desaparecer misteriosamente. Sin embargo, el volcán escupió una de sus características sandalias de bronce, delatando la naturaleza mortal de su fin. La historia, satirizada por Horacio, puede ser una invención posterior, pero refleja perfectamente la imagen grandiosa que el propio Empédocles cultivó en vida.",
+          "fuente": "Diógenes Laercio VIII.67-69; Horacio, Ars Poetica 463-466"
+        },
+        {
+          "titulo": "El médico que detuvo el viento",
+          "relato": "A Empédocles se le atribuyeron varios milagros: detuvo los vientos del sur que asolaban los campos de Akragas haciendo colgar pieles de asno en las bocas de un desfiladero; devolvió la vida a una mujer que llevaba 30 días sin dar señales vitales; purificó la ciudad de Selinunte de una plaga mejorando el drenaje de dos ríos pestilentes. Sus contemporáneos le veneraron como curandero y hacedor de milagros.",
+          "fuente": "Diógenes Laercio VIII.60-61, 67-70"
+        }
+      ]
+    },
+    {
+      "id": "anaxagoras",
+      "nombre": "Anaxágoras de Clazomene",
+      "escuela": "Pluralistas",
+      "floruit_ac": 460,
+      "lugar": "Clazomene (Jonia) / Atenas",
+      "arche": {
+        "principio": "las Semillas infinitas (σπέρματα / ὁμοιομερῆ) + el Nous (νοῦς)",
+        "descripcion": "Anaxágoras postula que la materia es infinitamente divisible; no existe ninguna partícula mínima. Su axioma fundamental: 'todo está en todo', es decir, en cada cosa hay una porción de todas las demás cosas. Lo que identificamos como 'carne' o 'hueso' es la sustancia que predomina cuantitativamente en una mezcla de todas las semillas. Nada nace ni perece: todo cambio es redistribución de proporciones. El Nous (Intelecto) es el principio motor: infinito, autónomo y, sobre todo, no mezclado con nada (única excepción al principio de mezcla universal). Su función es triple: posee el conocimiento total, ejerce el control sobre lo vivo, e inicia el movimiento rotatorio primordial que separó los elementos de la mezcla caótica original.",
+        "analogia_moderna": "La genética y el ADN: cada célula contiene la información completa del organismo pero expresa solo ciertas funciones. También evoca la mecánica cuántica: el campo cuántico contiene todas las posibilidades, y la 'medida' es la actualización de una configuración. El Nous, como único principio no-mezclado, anticipa el concepto de mente o conciencia como algo cualitativamente distinto de la materia."
+      },
+      "problema_central": "Explicar el cambio cualitativo sin recurrir a la generación ex nihilo. Si el cabello o la carne no pueden nacer de lo que no es cabello o carne (Parménides), entonces el cambio debe ser una reconfiguración de lo que ya existe. La divisibilidad infinita y la mezcla universal permiten que cada cosa contenga en potencia todas las demás.",
+      "fragmentos": [
+        {
+          "id": "anaxagoras-f1",
+          "texto_griego": "ὁμοῦ πάντα χρήματα ἦν, ἄπειρα καὶ πλῆθος καὶ σμικρότητα.",
+          "traduccion_es": "Todas las cosas estaban juntas, infinitas tanto en número como en pequeñez.",
+          "fuente": "DK 59 B 1 — Simplicio, In Phys. 155.26",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaxagoras-f2",
+          "texto_griego": "δεῖ δὲ δοκεῖν ἐνεῖναι πολλά τε καὶ παντοῖα ἐν πᾶσι τοῖς συγκρινομένοις, σπέρματα πάντων χρημάτων ποικίλα...",
+          "traduccion_es": "Debemos suponer que hay muchas cosas de todo tipo en cada cosa que se está uniendo, semillas de todas las cosas bajo toda clase de formas, colores y sabores.",
+          "fuente": "DK 59 B 4 — Simplicio, In Phys. 34.21",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaxagoras-f3",
+          "texto_griego": "ἐν παντὶ παντὸς μοῖρα ἔνεστι πλὴν νοῦ, ἔστιν οἷσι δὲ καὶ νοῦς ἔνι.",
+          "traduccion_es": "En todo hay una porción de todo, excepto del Intelecto; pero en algunas cosas está también el Intelecto.",
+          "fuente": "DK 59 B 11 — Simplicio, In Phys. 164.23",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaxagoras-f4",
+          "texto_griego": "νοῦς δέ ἐστιν ἄπειρον καὶ αὐτοκρατὲς καὶ μέμεικται οὐδενὶ χρήματι, ἀλλὰ μόνος αὐτὸς ἐφ' ἑωυτοῦ ἐστιν... λεπτότατόν τε πάντων χρημάτων καὶ καθαρώτατον.",
+          "traduccion_es": "El Intelecto es infinito e independiente, y no está mezclado con cosa alguna, sino que existe solo y por sí mismo... es la más sutil y pura de todas las cosas.",
+          "fuente": "DK 59 B 12 — Simplicio, In Phys. 164.24",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaxagoras-f5",
+          "texto_griego": "καὶ ἐπεὶ ἤρξατο ὁ νοῦς κινεῖν, ἀπὸ τοῦ κινουμένου παντὸς ἀπεκρίνετο...",
+          "traduccion_es": "Cuando el Intelecto comenzó a mover las cosas, se produjo una separación a partir de la multitud que estaba siendo movida.",
+          "fuente": "DK 59 B 13 — Simplicio, In Phys. 300.31",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "anaxagoras-f6",
+          "texto_griego": "τὸ δὲ γίνεσθαι καὶ ἀπόλλυσθαι οὐκ ὀρθῶς νομίζουσιν οἱ Ἕλληνες· οὐδὲν γὰρ χρῆμα γίνεται οὐδὲ ἀπόλλυται, ἀλλὰ ἀπὸ ἐόντων χρημάτων συμμίσγεταί τε καὶ διακρίνεται.",
+          "traduccion_es": "Los griegos no tienen razón al creer que hay generación y destrucción; pues ninguna cosa nace ni perece, sino que hay mezcla y separación de las cosas que existen.",
+          "fuente": "DK 59 B 17 — Simplicio, In Phys. 163.20",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Anaxágoras acepta la negación parmenídea de la generación ex nihilo pero reformula la realidad como mezcla y separación de semillas eternas ya presentes en la mezcla primordial."
+        },
+        {
+          "con": "empedocles",
+          "tipo": "contradice",
+          "descripcion": "Frente a las cuatro raíces discretas de Empédocles, Anaxágoras postula infinitas semillas cualitativamente distintas y un Nous incorpóreo en lugar de fuerzas personificadas."
+        },
+        {
+          "con": "democrito",
+          "tipo": "contradice",
+          "descripcion": "Los atomistas rechazan la divisibilidad infinita de Anaxágoras postulando partículas indivisibles (átomos). También difieren en el principio motor: Nous cualitativo vs. movimiento mecánico."
+        }
+      ],
+      "conceptos_clave": [
+        "Nous",
+        "homeomerías",
+        "spermata",
+        "todo en todo",
+        "mezcla",
+        "separación",
+        "divisibilidad infinita",
+        "inteligencia cósmica",
+        "movimiento rotatorio"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "La profecía del meteorito",
+          "relato": "Anaxágoras predijo que caería del cielo una enorme piedra en la región del río Egospótamos. En efecto, hacia el año 467 a.C. cayó allí un meteorito del tamaño de «un carro de guerra». La predicción confirmaba su tesis de que el sol es una masa de roca ardiente, no un dios. Los habitantes de la región veneraron la piedra durante siglos. Plinio el Viejo la vio y la describió.",
+          "fuente": "Diógenes Laercio II.10; Plinio, Naturalis Historia II.149"
+        },
+        {
+          "titulo": "El proceso por impiedad en Atenas",
+          "relato": "Anaxágoras vivió 30 años en Atenas como amigo íntimo de Pericles. Sus enemigos políticos le acusaron de impiedad por afirmar que el sol y la luna no eran dioses sino masas de materia. Pericles intervino para salvarle de la condena capital, pero Anaxágoras fue exiliado. Recibió la noticia con olimpiana indiferencia: «La naturaleza me ha condenado al exilio desde siempre».",
+          "fuente": "Diógenes Laercio II.12-13; Plutarco, Vida de Pericles 32"
+        },
+        {
+          "titulo": "Mi patria es el cielo",
+          "relato": "Cuando alguien le preguntó si no le preocupaba morir lejos de su patria, Anaxágoras señaló el cielo con el dedo y respondió: «Mi patria me importa mucho». Con este gesto indicó que su verdadera patria era el cosmos ordenado por el Nous (Inteligencia), accesible desde cualquier lugar del mundo.",
+          "fuente": "Diógenes Laercio II.7"
+        },
+        {
+          "titulo": "La cabeza del carnero monocéfalo",
+          "relato": "Cuando trajeron a Pericles un carnero con un único cuerno en el centro de la frente, el adivino Lampon lo interpretó como presagio político. Anaxágoras, sin embargo, diseccionó el cerebro del animal y demostró que una malformación anatómica del cráneo había desplazado el cuerno al centro. Ambos acertaron de distinta manera: Pericles ganó el poder, y el cráneo tenía una causa natural.",
+          "fuente": "Plutarco, Vida de Pericles 6"
+        }
+      ]
+    },
+    {
+      "id": "leucipo",
+      "nombre": "Leucipo",
+      "escuela": "Atomistas",
+      "floruit_ac": 440,
+      "lugar": "Mileto / Elea (incierto)",
+      "arche": {
+        "principio": "los Átomos y el Vacío (ἄτομα καὶ κενόν)",
+        "descripcion": "Leucipo funda el atomismo como respuesta al monismo eleático. Para salvar el movimiento y la multiplicidad (negados por Parménides y Zenón), acepta que el Ser es sólido e indivisible, pero postula que no es uno sino infinito en número. Los átomos son unidades de materia sólidas, invisibles, indivisibles por naturaleza compacta, que carecen de cualidades sensibles: solo difieren por forma, orden y posición. Para permitir su movimiento introduce el vacío (kenon): el no-ser que existe con tanta realidad como los cuerpos. El mundo es resultado mecánico de colisiones que generan torbellinos y mundos: 'Nada sucede en vano, sino que todo sucede por una razón y por necesidad'.",
+        "analogia_moderna": "Antecedente directo de la física atómica de Dalton y la mecánica clásica newtoniana. El universo como máquina donde procesos complejos se reducen a interacciones de componentes simples e inmutables. La distinción átomo/vacío prefigura la distinción materia/espacio-tiempo en la física moderna."
+      },
+      "problema_central": "Salvar el movimiento y la multiplicidad respetando la lógica parmenídea. Si el Ser es sólido e indivisible (como Parménides exige), pero existe en número infinito y el vacío es real (contra Parménides), entonces el movimiento es posible sin contradicción lógica. El atomismo es el pluralismo llevado a su conclusión mecanicista.",
+      "fragmentos": [
+        {
+          "id": "leucipo-f1",
+          "texto_griego": "μηδὲν χρῆμα μάτην γίνεσθαι, ἀλλὰ πάντα ἐκ λόγου τε καὶ ὑπ' ἀνάγκης.",
+          "traduccion_es": "Nada sucede en vano, sino que todo sucede por una razón y por necesidad.",
+          "fuente": "DK 67 B 2 — Estobeo I.4.7c",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "leucipo-f2",
+          "texto_griego": "στοιχεῖα τὸ πλῆρες καὶ τὸ κενόν, ὧν τὸ μὲν ὂν τὸ δὲ μὴ ὂν καλεῖ.",
+          "traduccion_es": "Los elementos son lo lleno y lo vacío, a los cuales llama ser y no-ser respectivamente.",
+          "fuente": "DK 67 A 6 — Aristóteles, Metafísica 985b4",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "leucipo-f3",
+          "texto_griego": "ἄπειρα τε εἶναι τὰ στοιχεῖα καὶ ἀεὶ κινούμενα... τῶν δὲ σχημάτων ἄπειρον εἶναι τὸ πλῆθος.",
+          "traduccion_es": "Los elementos son infinitos y están siempre en movimiento... el número de sus formas era infinito.",
+          "fuente": "DK 67 A 9 — Simplicio, In Phys. 28.4",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "leucipo-f4",
+          "texto_griego": "ἐκ τοῦ ἀληθῶς ἑνὸς οὐκ ἂν γένοιτο πλῆθος, οὐδ' ἐκ τοῦ ἀληθῶς πολλῶν ἕν.",
+          "traduccion_es": "De lo que es verdaderamente uno no podría nacer una multiplicidad, ni de la multiplicidad una unidad.",
+          "fuente": "DK 67 A 12 — Aristóteles, De Gen. et Corr. 325a3",
+          "tipo": "testimonio"
+        },
+        {
+          "id": "leucipo-f5",
+          "texto_griego": "ἀδιαίρετα διὰ στερρότητα καὶ ἀπάθειαν... τὸ δὲ κενὸν ὁμοίως τοῖς σώμασι πεπληρωκέναι τὸν ὅλον τόπον.",
+          "traduccion_es": "Los primeros principios son átomos indivisibles e impasibles por su naturaleza compacta... el vacío llena igualmente junto a los cuerpos todo el espacio.",
+          "fuente": "DK 67 A 14 — Simplicio, In Phys. 28.15",
+          "tipo": "testimonio"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Los atomistas adoptan la lógica parmenídea del Ser como sólido e indivisible, pero lo multiplican en infinitos átomos y añaden el vacío real para permitir el movimiento."
+        },
+        {
+          "con": "zenon",
+          "tipo": "contradice",
+          "descripcion": "Responden a las paradojas de Zenón postulando un límite físico absoluto a la divisibilidad (el átomo), rechazando la divisibilidad infinita en la que se basan las paradojas."
+        },
+        {
+          "con": "democrito",
+          "tipo": "influye_en",
+          "descripcion": "Leucipo fundó el atomismo que Demócrito desarrolló y sistematizó en su totalidad, incluyendo la ética y la teoría del conocimiento."
+        }
+      ],
+      "conceptos_clave": [
+        "átomo",
+        "vacío",
+        "kenon",
+        "indivisible",
+        "forma",
+        "orden",
+        "posición",
+        "necesidad",
+        "mecanicismo",
+        "pluralismo"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El filósofo cuya existencia se puso en duda",
+          "relato": "Leucipo es el único filósofo presocrático cuya existencia histórica fue puesta en entredicho en la propia Antigüedad. Epicuro afirmó explícitamente: «Nunca hubo ningún filósofo llamado Leucipo». A pesar de ello, Aristóteles y Teofrasto le citan sistemáticamente como co-fundador del atomismo junto a Demócrito, distinguiendo sus aportaciones específicas. La mayoría de los historiadores acepta hoy su historicidad, aunque su figura permanece en la sombra de Demócrito.",
+          "fuente": "Epicuro ap. Diógenes Laercio X.13; Aristóteles, De Generatione et Corruptione 325a23"
+        },
+        {
+          "titulo": "El postulado más audaz: el vacío existe",
+          "relato": "El gran aporte de Leucipo fue filosóficamente escandaloso: se atrevió a afirmar que el vacío existe, que el no-ser tiene realidad. Esto contradecía el dogma eleático de Parménides («el no-ser no es»). Al conceder realidad ontológica al vacío, Leucipo abrió la puerta al movimiento, a la pluralidad y a la diversidad del mundo. Sin vacío, los átomos no podrían moverse ni separarse.",
+          "fuente": "DK 67 B 2; Aristóteles, De Generatione et Corruptione I.8"
+        }
+      ]
+    },
+    {
+      "id": "democrito",
+      "nombre": "Demócrito de Abdera",
+      "escuela": "Atomistas",
+      "floruit_ac": 420,
+      "lugar": "Abdera (Tracia)",
+      "arche": {
+        "principio": "los Átomos y el Vacío — desarrollado hasta la ética y el conocimiento",
+        "descripcion": "Demócrito sistematiza y extiende el atomismo de Leucipo a todos los dominios del saber. Los átomos difieren solo en forma (ρυσμός, como la A y la N), posición (τάξις, como AN y NA) y orientación (θέσις, como N y Z): de estas tres diferencias puramente geométricas nace toda la cualidad del mundo. Las cualidades sensibles (color, sabor, temperatura) son 'por convención' (nomos), producto de la interacción de átomos con nuestros órganos perceptivos. 'En realidad, solo existen átomos y vacío'. Extiende el atomismo a la psicología: el alma está compuesta de átomos esféricos y lisos (como los del fuego), los más aptos para el movimiento. Su ética del 'bienestar' (euthymia) derivó consecuencias morales del mecanicismo.",
+        "analogia_moderna": "La física de partículas y la química molecular: toda la variedad química emerge de combinaciones de partículas elementales con propiedades puramente estructurales. La distinción cualidades primarias/secundarias anticipa directamente a Galileo, Descartes y Locke. Su determinismo absoluto prefigura el determinismo laplaciano."
+      },
+      "problema_central": "Explicar completamente la realidad —incluyendo la vida, el alma y el conocimiento— mediante principios puramente mecánicos y cuantitativos, sin recurrir a ninguna inteligencia ordenadora (como el Nous de Anaxágoras). El mecanicismo radical: si los átomos y el vacío son suficientes para explicar el mundo físico, son suficientes para explicarlo todo.",
+      "fragmentos": [
+        {
+          "id": "democrito-f1",
+          "texto_griego": "νόμῳ γλυκύ, νόμῳ πικρόν, νόμῳ θερμόν, νόμῳ ψυχρόν, νόμῳ χροιή· ἐτεῇ δὲ ἄτομα καὶ κενόν.",
+          "traduccion_es": "Por convención el dulce, por convención el amargo, por convención lo caliente, por convención lo frío, por convención el color; pero en realidad, átomos y vacío.",
+          "fuente": "DK 68 B 9 — Sexto Empírico, Adv. Math. VII.135",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "democrito-f2",
+          "texto_griego": "ἐτεῇ δὲ οὐδὲν ἴδμεν· ἐν βυθῷ γὰρ ἡ ἀλήθεια.",
+          "traduccion_es": "En realidad no sabemos nada, pues la verdad está en lo profundo.",
+          "fuente": "DK 68 B 117 — Diógenes Laercio IX.72",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "democrito-f3",
+          "texto_griego": "τάλαινα φρήν, παρ' ἡμέων λαβοῦσα τὰς πίστεις ἡμέας καταβάλλεις; πτῶμά τοι τὸ κατάβλημα.",
+          "traduccion_es": "¡Pobre mente! Tomas de nosotros (los sentidos) tus pruebas y ¿con ellas intentas derribarnos? Tu victoria sería tu propia caída.",
+          "fuente": "DK 68 B 125 — Galenus, De med. emp. 1259",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "democrito-f4",
+          "texto_griego": "ἀρχὴ δὲ τούτων πάντων ψυχή.",
+          "traduccion_es": "El principio de todas estas cosas es el alma.",
+          "fuente": "DK 68 B 30 — Estobeo I.49.27",
+          "tipo": "fragmento"
+        },
+        {
+          "id": "democrito-f5",
+          "texto_griego": "εὐθυμίη γίνεται μετριότητι τέρψιος καὶ βίου συμμετρίᾳ.",
+          "traduccion_es": "El bienestar (euthymia) surge de la moderación del placer y la proporcionalidad de vida.",
+          "fuente": "DK 68 B 191 — Estobeo III.1.210",
+          "tipo": "fragmento"
+        }
+      ],
+      "relaciones": [
+        {
+          "con": "leucipo",
+          "tipo": "responde_a",
+          "descripcion": "Demócrito desarrolló y sistematizó el atomismo fundado por Leucipo, extendiéndolo a la psicología, la epistemología y la ética."
+        },
+        {
+          "con": "anaxagoras",
+          "tipo": "contradice",
+          "descripcion": "Rechaza el Nous de Anaxágoras como principio explicativo: todo puede explicarse mecánicamente. Las diferencias cualitativas son secundarias y subjetivas, no objetivas como en Anaxágoras."
+        },
+        {
+          "con": "parmenides",
+          "tipo": "responde_a",
+          "descripcion": "Acepta que el Ser verdadero (el átomo) es sólido, indivisible e inmutable como exigía Parménides, pero lo multiplica en número infinito y acepta la realidad del no-ser (vacío)."
+        }
+      ],
+      "conceptos_clave": [
+        "átomo",
+        "vacío",
+        "cualidades primarias",
+        "cualidades secundarias",
+        "nomos",
+        "eteon",
+        "euthymia",
+        "determinismo",
+        "mecanicismo",
+        "conocimiento oscuro/legítimo"
+      ],
+      "anecdotas": [
+        {
+          "titulo": "El filósofo risueño",
+          "relato": "Demócrito era conocido en la Antigüedad como el «filósofo risueño» porque reía de todo: de la estupidez humana, de las vanas ambiciones, del miedo a la muerte. Sus conciudadanos de Abdera llegaron a enviar por Hipócrates creyendo que su risa incesante era síntoma de locura. Hipócrates le encontró bajo un árbol rodeado de libros y animales diseccionados. Tras conversar con él, el médico declaró que era el hombre más cuerdo y equilibrado que había conocido.",
+          "fuente": "Pseudo-Hipócrates, Cartas 10-23; Diógenes Laercio IX.36"
+        },
+        {
+          "titulo": "Los viajes al fin del mundo conocido",
+          "relato": "Demócrito afirmó haber viajado más que cualquier hombre de su época, gastando toda la herencia paterna en financiar sus expediciones: fue a Egipto para estudiar geometría con los sacerdotes; a Persia para aprender de los magos caldeos; a Babilonia; posiblemente a la India. «He viajado por más países que ningún hombre de mi tiempo», afirmaba sin falsa modestia.",
+          "fuente": "Diógenes Laercio IX.35; DK 68 B 299"
+        },
+        {
+          "titulo": "La muerte aplazada por el pan caliente",
+          "relato": "Demócrito vivió más de cien años. Cuando ya era muy anciano y estaba próximo a morir, las fiestas de las Tesmoforias (festividad sagrada femenina) estaban a punto de comenzar. Su hermana le rogó que no muriese durante los días sagrados. Demócrito pidió que le trajeran cada día panes recién horneados, cuyo vapor caliente inhalaba para mantenerse vivo. Logró así sobrevivir hasta que pasaron las fiestas, y murió apaciblemente al poco tiempo.",
+          "fuente": "Diógenes Laercio IX.43; Ateneo II.46"
+        }
+      ]
+    }
+  ]
+}

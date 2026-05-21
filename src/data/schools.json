@@ -1,0 +1,95 @@
+{
+  "escuelas": [
+    {
+      "id": "milesios",
+      "nombre": "Escuela de Mileto",
+      "nombre_alt": "Escuela Jónica",
+      "periodo": "s. VI a.C. (625–530 a.C.)",
+      "lugar": "Mileto, Jonia (actual Turquía)",
+      "color": "#4A90D9",
+      "filosofos": [
+        "tales",
+        "anaximandro",
+        "anaximenes"
+      ],
+      "descripcion_corta": "Primera escuela filosófica del mundo occidental, surgida en la próspera ciudad portuaria de Mileto. Sus tres grandes representantes —Tales, Anaximandro y Anaxímenes— intentaron explicar la totalidad de la naturaleza a partir de un único principio material.",
+      "contexto_historico": "Mileto era en el siglo VI a.C. una de las ciudades más prósperas del mundo griego, con amplias conexiones comerciales desde Egipto hasta el Mar Negro. Su posición en la encrucijada entre Oriente y Occidente propició una cultura abierta, humanista y materialista, con acceso a los conocimientos astronómicos babilónicos y matemáticos egipcios. Esta fertilidad intelectual y económica fue el caldo de cultivo del primer pensamiento filosófico.",
+      "doctrina_central": "Monismo material: el cosmos entero surge y está constituido por una única sustancia primordial (arché). Tales eligió el agua, Anaximandro lo Indefinido (ápeiron) y Anaxímenes el aire. Compartían la convicción de que la razón humana puede descubrir la unidad oculta tras la diversidad de los fenómenos, sin recurrir a los dioses.",
+      "aportacion_historica": "Realizaron el tránsito del mythos al logos: abandonaron las explicaciones mitológicas de Hesíodo y Homero y buscaron causas naturales dentro de la misma naturaleza. Inauguraron la ciencia especulativa, la cosmología racional y la geografía descriptiva (Anaximandro trazó el primer mapa del mundo).",
+      "legacy": "Establecieron el modelo de investigación física que seguirían todos los filósofos posteriores. La pregunta que plantearon —¿de qué está hecho todo?— es la misma que responde hoy la física de partículas. Su naturalismo radical influyó en Heráclito, en los pluralistas y, a través de ellos, en toda la tradición científica occidental.",
+      "concepto_clave": "Arché — el principio o sustancia primordial"
+    },
+    {
+      "id": "eleáticos",
+      "nombre": "Escuela Eleática",
+      "nombre_alt": "Los Eleáticos",
+      "periodo": "s. VI-V a.C. (540–450 a.C.)",
+      "lugar": "Elea, Magna Grecia (sur de Italia)",
+      "color": "#9B59B6",
+      "filosofos": [
+        "jenofanes",
+        "parmenides",
+        "zenon"
+      ],
+      "descripcion_corta": "Fundada en Elea (sur de la actual Italia), esta escuela representó un giro ontológico radical: frente al cambio y la pluralidad que observaban los Milesios, los Eleáticos afirmaron que la realidad verdadera es una, inmutable e indivisible, y que el cambio es una ilusión de los sentidos.",
+      "contexto_historico": "Elea fue una colonia griega fundada por foceenses que huían de la expansión persa. Jenófanes llegó allí tras un largo exilio, y Parménides la convirtió en centro intelectual de primer orden. La ciudad era suficientemente pequeña e independiente para que sus filósofos pudieran ejercer influencia política directa: Parménides estableció sus propias leyes para la ciudad.",
+      "doctrina_central": "El Ser es Uno, eterno, inmóvil, indivisible, homogéneo y limitado. El no-ser no es y no puede ser pensado ni dicho. Por tanto, el movimiento, la pluralidad y el cambio son lógicamente imposibles: son meras apariencias que los sentidos engañosos nos presentan. Solo la razón pura, siguiendo la Vía de la Aletheia (verdad), puede acceder a la realidad. Zenón añadió paradojas para demostrar que el movimiento y la pluralidad llevan a absurdos lógicos.",
+      "aportacion_historica": "Fundaron la ontología (estudio del ser como tal) y la lógica deductiva en sentido riguroso. Forzaron a todos los filósofos posteriores a justificar racionalmente la realidad del cambio y la pluralidad. La distinción Aletheia/Doxa (verdad/opinión) estableció la diferencia entre conocimiento científico y creencia vulgar.",
+      "legacy": "Su influencia fue decisiva en Platón, que adoptó la distinción entre mundo inteligible (verdadero) y mundo sensible (apariencia). La ontología aristotélica y la metafísica occidental son inconcebibles sin el reto eleático. Las paradojas de Zenón siguen siendo objeto de investigación matemática y filosófica.",
+      "concepto_clave": "Aletheia — la verdad del Ser frente a la Doxa de los sentidos"
+    },
+    {
+      "id": "pitagóricos",
+      "nombre": "Escuela Pitagórica",
+      "nombre_alt": "La Hermandad Pitagórica",
+      "periodo": "s. VI-V a.C. (530–400 a.C.)",
+      "lugar": "Crotona y sur de Italia (Magna Grecia)",
+      "color": "#27AE60",
+      "filosofos": [
+        "pitagoras"
+      ],
+      "descripcion_corta": "Fundada por Pitágoras de Samos en Crotona (sur de Italia), esta escuela transformó la filosofía en una búsqueda del orden matemático del cosmos y una forma de vida ascética orientada a la purificación del alma. Su tesis central: las cosas son números.",
+      "contexto_historico": "Pitágoras emigró de la isla de Samos —bajo la tiranía de Polícrates— a Crotona hacia el 530 a.C. En Magna Grecia, lejos de las restricciones jónicas, fundó una comunidad filosófica, política y religiosa que llegó a tener influencia directa en el gobierno de varias ciudades del sur de Italia. La hermandad combinaba investigación matemática y musical con prácticas religiosas de purificación.",
+      "doctrina_central": "Las cosas son números: la estructura del cosmos es esencialmente matemática y musical. El universo es un Kosmos (orden) cuya armonía puede expresarse mediante proporciones numéricas. El alma (psyché) es inmortal y se reencarna sucesivamente (metempsicosis) hasta alcanzar la purificación. La filosofía y las matemáticas son el camino de esa purificación. Los sólidos regulares (poliedros platónicos) expresan las formas fundamentales de la naturaleza.",
+      "aportacion_historica": "Fundaron las matemáticas griegas como disciplina independiente. Descubrieron la relación entre los intervalos musicales y las proporciones numéricas. Desarrollaron la geometría esférica y los primeros modelos heliocéntricos del cosmos. Introdujeron la noción de cosmos como totalidad ordenada y matemáticamente inteligible.",
+      "legacy": "Fueron la influencia más determinante sobre el pensamiento de Platón: el mundo de las Ideas platónicas es una generalización de los números pitagóricos. La astronomía de Copérnico, Kepler y Newton —que buscan leyes matemáticas en la naturaleza— es heredera directa del programa pitagórico.",
+      "concepto_clave": "Número — la estructura matemática que subyace a toda la realidad"
+    },
+    {
+      "id": "pluralistas",
+      "nombre": "Pluralistas",
+      "nombre_alt": "Filósofos de los Muchos Principios",
+      "periodo": "s. V a.C. (490–430 a.C.)",
+      "lugar": "Sicilia, Akragas; Atenas; Clazomene",
+      "color": "#E67E22",
+      "filosofos": [
+        "empedocles",
+        "anaxagoras"
+      ],
+      "descripcion_corta": "Empédocles y Anaxágoras intentaron conciliar la lógica inmutable de Parménides con la realidad empírica del cambio. Su solución: abandonar el monismo y postular una pluralidad de principios eternos cuya mezcla y separación explica el devenir.",
+      "contexto_historico": "Tras el desafío eleático, ningún pensador podía ignorar el argumento de Parménides: si el ser es inmutable, ¿cómo explicar el cambio? Los pluralistas respondieron multiplicando los principios: aceptaron que los elementos básicos son eternos e inmutables (satisfaciendo a Parménides), pero que son múltiples, y que su mezcla y separación producen la aparente diversidad del mundo.",
+      "doctrina_central": "Empédocles: cuatro raíces eternas e inmutables —tierra, agua, fuego, aire— movidas por dos fuerzas opuestas: el Amor (Philotes, que une) y la Discordia (Neikos, que separa). Los ciclos cósmicos alternan entre la fusión total y la separación total. Anaxágoras: materia compuesta de infinitas «semillas» o homeomerías (cada parte contiene proporciones de todo). El Nous (Inteligencia) es el principio motor trascendente que inició el movimiento rotatorio del cosmos: puro, separado de la materia y omnisciente.",
+      "aportacion_historica": "Empédocles estableció los cuatro elementos clásicos que dominaron la física y la medicina hasta el Renacimiento. Anaxágoras introdujo el concepto de Nous como causa trascendente, abriendo la puerta al dualismo materia-espíritu. Ambos desarrollaron las primeras teorías detalladas de percepción sensorial y de la evolución de los organismos vivos.",
+      "legacy": "Los cuatro elementos de Empédocles estructuraron la medicina de Hipócrates (los cuatro humores). El Nous de Anaxágoras influyó directamente en Platón (el Demiurgo del Timeo) y Aristóteles (la Causa Final). La física cualitativa aristotélica es una síntesis de ambos sistemas pluralistas.",
+      "concepto_clave": "Mezcla y separación — el cambio como recombinación de elementos eternos"
+    },
+    {
+      "id": "atomistas",
+      "nombre": "Escuela Atomista",
+      "nombre_alt": "Los Atomistas de Abdera",
+      "periodo": "s. V a.C. (450–370 a.C.)",
+      "lugar": "Abdera, Tracia",
+      "color": "#E74C3C",
+      "filosofos": [
+        "leucipo",
+        "democrito"
+      ],
+      "descripcion_corta": "Leucipo y Demócrito llevaron el materialismo presocrático a su conclusión más radical y brillante: la realidad consiste en partículas indivisibles (átomos) que se mueven en el vacío, combinándose y separándose para producir todos los fenómenos del cosmos mediante puras causas mecánicas, sin ninguna intervención divina ni teleológica.",
+      "contexto_historico": "Abdera era una ciudad periférica del mundo griego, pero intelectualmente activa. Demócrito fue el pensador más viajado de su época, habiendo visitado Egipto, Persia y posiblemente la India. El atomismo fue la respuesta más sofisticada al reto eleático: aceptó la inmutabilidad del ser individual (el átomo) pero multiplicó los seres en número infinito y concedió realidad al vacío (el no-ser), permitiendo el movimiento.",
+      "doctrina_central": "La realidad consiste en un número infinito de unidades indivisibles, impenetrables y eternas —los átomos— que se mueven en el vacío (kenón). Los átomos difieren solo en forma, tamaño y posición, no en cualidades. Los mundos se forman por colisiones mecánicas y torbellinos necesarios (ananke), sin inteligencia ni propósito. Las cualidades sensibles (color, sabor, calor) son convenciones subjetivas: «por convención el dulce, por convención el amargo; por convención el frío, por convención el calor; por convención el color. En realidad, solo los átomos y el vacío» (DK 68 B 9).",
+      "aportacion_historica": "Establecieron el primer modelo mecanicista completo del universo. Desarrollaron una epistemología que distingue entre conocimiento oscuro (sensorial) y conocimiento legítimo (racional). Extendieron el atomismo a la psicología (el alma es un conjunto de átomos esféricos y móviles) y a la ética (la eudaimonía como estado interno de equilibrio).",
+      "legacy": "El atomismo antiguo es el antecedente más directo de la física moderna de partículas: el átomo de Rutherford y Bohr, la mecánica cuántica y el modelo estándar son herederos del programa intelectual de Leucipo y Demócrito. Influyeron decisivamente en Epicuro y Lucrecio, y a través de ellos en el materialismo filosófico de la Modernidad (Gassendi, Newton, Locke).",
+      "concepto_clave": "Átomo y Vacío — ser y no-ser como fundamentos de la realidad"
+    }
+  ]
+}

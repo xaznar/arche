@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arché — Filosofía Presocrática</title>
+  <meta name="description" content="Aplicación educativa universitaria sobre los filósofos presocráticos" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* ===== TOKENS ===== */
+    :root {
+      --color-terra: #C0622F;
+      --color-terra-light: #E8956D;
+      --color-gold: #B8963E;
+      --color-gold-light: #D4B065;
+      --color-navy: #1A2744;
+      --color-navy-mid: #2C3F6B;
+      --color-navy-light: #3D5490;
+      --color-cream: #F5EDD6;
+      --color-cream-muted: #D4C9A8;
+      --color-text-on-dark: #EDE4D0;
+      --color-text-on-dark-muted: #B8AD96;
+      --bg-primary: #1A2744;
+      --bg-secondary: #2C3F6B;
+      --bg-surface: #223058;
+      --bg-card: #1E2E55;
+      --border-color: rgba(184,150,62,0.22);
+      --border-color-strong: rgba(184,150,62,0.5);
+      --text-primary: #EDE4D0;
+      --text-secondary: #B8AD96;
+      --text-accent: #D4B065;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+      --font-greek: 'Noto Serif', 'Times New Roman', serif;
+      --nav-width: 260px;
+      --transition: 250ms ease;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 18px;
+      --radius-full: 9999px;
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.55);
+      --shadow-lg: 0 8px 28px rgba(0,0,0,0.65);
+      --school-milesios: #4A90D9;
+      --school-eleáticos: #9B59B6;
+      --school-pitagóricos: #27AE60;
+      --school-pluralistas: #E67E22;
+      --school-atomistas: #E74C3C;
+      --school-monismo-dinámico: #F39C12;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color-strong); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+    :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 3px; }
+    h1,h2,h3,h4,h5,h6 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; color: var(--color-cream); }
+    a { color: var(--color-terra-light); text-decoration: none; }
+    a:hover { color: var(--color-gold-light); }
+    ::selection { background: rgba(192,98,47,0.35); color: var(--color-cream); }
+
+    /* ===== LAYOUT ===== */
+    #app { display: flex; min-height: 100vh; }
+
+    /* ===== NAV ===== */
+    .nav {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: var(--nav-width);
+      background: linear-gradient(180deg, #111d38 0%, #1A2744 60%, #0f1928 100%);
+      border-right: 1px solid var(--border-color);
+      display: flex; flex-direction: column;
+      z-index: 100; overflow-y: auto;
+    }
+    .nav-logo {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-logo-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo-sub {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-logo-symbol {
+      font-size: 0.9rem;
+      color: var(--color-gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .nav-section { padding: 16px 12px 8px; }
+    .nav-section-label {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0 12px;
+      margin-bottom: 6px;
+    }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none; background: none; width: 100%;
+      text-align: left;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.06); color: var(--text-primary); }
+    .nav-link.active { background: rgba(192,98,47,0.18); color: var(--color-terra-light); }
+    .nav-link-icon { font-size: 1.1rem; width: 22px; text-align: center; flex-shrink: 0; }
+    .nav-philosophers {
+      flex: 1;
+      padding: 0 12px 20px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 8px;
+      overflow-y: auto;
+    }
+    .nav-phil-label {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 14px 12px 6px;
+    }
+    .nav-phil-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none; background: none; width: 100%; text-align: left;
+    }
+    .nav-phil-item:hover { background: rgba(255,255,255,0.05); }
+    .nav-phil-item.active { background: rgba(184,150,62,0.12); }
+    .nav-phil-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nav-phil-name { font-size: 0.8rem; color: var(--text-secondary); }
+    .nav-phil-item.active .nav-phil-name { color: var(--color-gold-light); }
+    .nav-phil-date { font-size: 0.68rem; color: var(--text-secondary); margin-left: auto; opacity: 0.6; }
+
+    /* ===== MAIN ===== */
+    .main {
+      margin-left: var(--nav-width);
+      flex: 1;
+      padding: 40px 40px;
+      min-height: 100vh;
+    }
+
+    /* ===== HOME ===== */
+    .home-hero {
+      text-align: center;
+      padding: 60px 20px 50px;
+      position: relative;
+    }
+    .home-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(192,98,47,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .home-hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 20px;
+    }
+    .home-hero h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--color-cream) 30%, var(--color-gold-light) 70%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 12px;
+    }
+    .home-hero-subtitle {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 48px;
+    }
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .home-module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .home-module-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .home-module-card:hover {
+      border-color: var(--border-color-strong);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .home-module-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .home-module-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--color-cream);
+      margin-bottom: 8px;
+    }
+    .home-module-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.55; }
+    .home-module-badge {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(184,150,62,0.15);
+      color: var(--color-gold-light);
+      border: 1px solid rgba(184,150,62,0.3);
+    }
+    .home-schools {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+    .school-pill {
+      display: flex; align-items: center; gap: 7px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .school-pill:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .school-pill-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ===== PHILOSOPHER CARD ===== */
+    .phil-header {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .phil-header::after {
+      content: attr(data-initial);
+      position: absolute;
+      right: 30px; top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display);
+      font-size: 9rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .phil-school-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .phil-name { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 8px; }
+    .phil-meta {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 20px;
+    }
+    .phil-meta-item { display: flex; align-items: center; gap: 6px; }
+    .phil-arche-preview {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--color-gold-light);
+      border-left: 2px solid var(--color-gold);
+      padding-left: 16px;
+    }
+    .phil-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .phil-tag {
+      padding: 3px 10px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* Tab content */
+    .tab-bar {
+      display: flex; gap: 4px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 28px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none; background: transparent;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      white-space: nowrap;
+      transition: all var(--transition);
+      letter-spacing: 0.03em;
+    }
+    .tab-btn:hover { color: var(--text-primary); }
+    .tab-btn.active { color: var(--color-gold-light); border-bottom-color: var(--color-gold); }
+
+    /* Arché tab */
+    .arche-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 20px;
+    }
+    .arche-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-gold);
+      margin-bottom: 8px;
+    }
+    .arche-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-cream);
+      margin-bottom: 16px;
+    }
+    .arche-desc { color: var(--text-secondary); line-height: 1.75; font-size: 0.95rem; }
+    .arche-analogy {
+      background: rgba(184,150,62,0.08);
+      border: 1px solid rgba(184,150,62,0.2);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .arche-analogy-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-gold);
+      margin-bottom: 8px;
+    }
+    .arche-analogy-text { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.65; }
+    .problem-box {
+      background: rgba(192,98,47,0.08);
+      border: 1px solid rgba(192,98,47,0.2);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .problem-box h3 { font-size: 1.1rem; color: var(--color-terra-light); margin-bottom: 12px; }
+    .problem-box p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+
+    /* Fragments */
+    .fragment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+      transition: all var(--transition);
+    }
+    .fragment-card:hover { border-color: var(--border-color-strong); box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+    .fragment-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; gap: 10px; flex-wrap: wrap;
+    }
+    .fragment-source {
+      font-size: 0.72rem;
+      color: var(--color-gold);
+      letter-spacing: 0.04em;
+    }
+    .fragment-type {
+      font-size: 0.68rem;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+    .fragment-type.fragmento { background: rgba(192,98,47,0.18); color: var(--color-terra-light); border: 1px solid rgba(192,98,47,0.3); }
+    .fragment-type.testimonio { background: rgba(184,150,62,0.12); color: var(--color-gold-light); border: 1px solid rgba(184,150,62,0.25); }
+    .fragment-greek {
+      font-family: var(--font-greek);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--color-cream);
+      line-height: 1.85;
+      margin-bottom: 14px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--color-terra);
+    }
+    .fragment-translation {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-style: italic;
+    }
+    .fragment-translation::before { content: '"'; color: var(--color-gold); }
+    .fragment-translation::after { content: '"'; color: var(--color-gold); }
+    .fragment-actions { margin-top: 12px; display: flex; gap: 8px; }
+    .memorize-btn {
+      padding: 5px 14px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .memorize-btn:hover { border-color: var(--color-gold); color: var(--color-gold-light); }
+    .memorize-btn.memorized { background: rgba(184,150,62,0.15); border-color: var(--color-gold); color: var(--color-gold-light); }
+
+    /* Relations */
+    .relation-card {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .relation-card:hover { border-color: var(--border-color-strong); transform: translateX(3px); }
+    .relation-arrow {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .relation-arrow.influye_en { background: rgba(39,174,96,0.15); color: #4ECC7C; }
+    .relation-arrow.responde_a { background: rgba(74,144,217,0.15); color: #74B4E8; }
+    .relation-arrow.contradice { background: rgba(231,76,60,0.15); color: #E87D6C; }
+    .relation-content { flex: 1; }
+    .relation-tipo {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .relation-tipo.influye_en { color: #4ECC7C; }
+    .relation-tipo.responde_a { color: #74B4E8; }
+    .relation-tipo.contradice { color: #E87D6C; }
+    .relation-name { font-family: var(--font-display); font-size: 1rem; color: var(--color-cream); margin-bottom: 6px; }
+    .relation-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* ===== RELATIONSHIP GRAPH ===== */
+    .graph-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+    }
+    .graph-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px; flex-wrap: wrap;
+    }
+    .graph-toolbar-title { font-family: var(--font-display); font-size: 1rem; color: var(--color-cream); }
+    .graph-controls { display: flex; gap: 8px; }
+    .graph-ctrl-btn {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .graph-ctrl-btn:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .graph-legend {
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .graph-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary); }
+    .graph-legend-line { width: 24px; height: 2px; border-radius: 1px; }
+    .graph-svg-wrapper { position: relative; overflow: hidden; }
+    #graph-svg { display: block; cursor: grab; }
+    #graph-svg:active { cursor: grabbing; }
+    .graph-side-panel {
+      position: absolute;
+      top: 60px; right: 0;
+      width: 280px;
+      background: rgba(26,39,68,0.97);
+      border-left: 1px solid var(--border-color);
+      height: calc(100% - 60px);
+      padding: 24px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform var(--transition);
+    }
+    .graph-side-panel.open { transform: translateX(0); }
+    .graph-side-close {
+      position: absolute; top: 12px; right: 12px;
+      background: none; border: none; color: var(--text-secondary);
+      cursor: pointer; font-size: 1.2rem; line-height: 1;
+    }
+    .graph-school-filters {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .graph-filter-btn {
+      display: flex; align-items: center; gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+    }
+    .graph-filter-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
+    .graph-filter-btn.active { background: rgba(255,255,255,0.1); color: var(--text-primary); border-color: var(--border-color-strong); }
+    .graph-filter-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* ===== TIMELINE ===== */
+    .timeline-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .timeline-header {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .timeline-header h2 { font-size: 1.3rem; }
+    .timeline-instructions { font-size: 0.8rem; color: var(--text-secondary); }
+    .timeline-svg-wrap { overflow-x: auto; padding: 20px 0; }
+    #timeline-svg { display: block; }
+    .timeline-tooltip {
+      position: fixed;
+      background: rgba(17,26,50,0.97);
+      border: 1px solid var(--border-color-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      pointer-events: none;
+      z-index: 300;
+      min-width: 220px;
+      max-width: 260px;
+      box-shadow: var(--shadow-lg);
+      transition: opacity 0.15s;
+      word-wrap: break-word;
+    }
+    .timeline-tooltip-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--color-cream);
+      margin-bottom: 4px;
+    }
+    .timeline-tooltip-school { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 4px; }
+    .timeline-tooltip-dates { font-size: 0.78rem; color: var(--color-gold-light); }
+
+    /* ===== QUIZ ===== */
+    .quiz-container { max-width: 760px; margin: 0 auto; }
+    .quiz-progress { margin-bottom: 28px; }
+    .quiz-progress-bar-wrap {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .quiz-progress-bar {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(to right, var(--color-terra), var(--color-gold));
+      transition: width 0.4s ease;
+    }
+    .quiz-progress-text { font-size: 0.78rem; color: var(--text-secondary); }
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      animation: fadeIn 0.3s ease;
+    }
+    .quiz-type-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gold);
+      margin-bottom: 16px;
+    }
+    .quiz-question {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--color-cream);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .quiz-context { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 28px; font-style: italic; }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option {
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: left;
+      font-family: var(--font-body);
+      line-height: 1.45;
+    }
+    .quiz-option:hover:not(:disabled) { background: rgba(255,255,255,0.07); border-color: var(--border-color-strong); }
+    .quiz-option.correct { background: rgba(39,174,96,0.15); border-color: rgba(39,174,96,0.5); color: #6DD698; }
+    .quiz-option.wrong { background: rgba(231,76,60,0.15); border-color: rgba(231,76,60,0.4); color: #E87D6C; }
+    .quiz-option.selected-wrong { background: rgba(231,76,60,0.12); border-color: rgba(231,76,60,0.4); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-feedback {
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      animation: fadeIn 0.25s ease;
+    }
+    .quiz-feedback.correct { background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.25); color: #6DD698; }
+    .quiz-feedback.wrong { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.25); color: var(--text-secondary); }
+    .quiz-feedback strong { color: var(--color-cream); }
+    .quiz-next-btn {
+      margin-top: 20px;
+      padding: 12px 28px;
+      background: var(--color-terra);
+      border: none; border-radius: var(--radius-md);
+      color: var(--color-cream);
+      font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .quiz-next-btn:hover { background: var(--color-terra-light); }
+    .quiz-result {
+      text-align: center;
+      padding: 60px 40px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+    }
+    .quiz-result-score {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .quiz-result-label { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 32px; }
+    .quiz-result-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .quiz-fill-blank .quiz-blank {
+      display: inline-block;
+      border-bottom: 2px solid var(--color-gold);
+      min-width: 120px;
+      color: var(--color-gold-light);
+      font-style: italic;
+      font-family: var(--font-greek);
+    }
+    .quiz-stats {
+      display: flex; gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .quiz-stat { display: flex; flex-direction: column; gap: 2px; }
+    .quiz-stat-value { font-family: var(--font-display); font-size: 1.6rem; color: var(--color-cream); }
+    .quiz-stat-label { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ===== CONCEPT SEARCH ===== */
+    .search-container { max-width: 860px; }
+    .search-bar-wrap { position: relative; margin-bottom: 24px; }
+    .search-input {
+      width: 100%;
+      padding: 16px 20px 16px 50px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-primary);
+      transition: all var(--transition);
+    }
+    .search-input::placeholder { color: var(--text-secondary); }
+    .search-input:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(184,150,62,0.12); }
+    .search-icon {
+      position: absolute; left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary); font-size: 1.2rem;
+      pointer-events: none;
+    }
+    .search-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .search-filter-btn {
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .search-filter-btn:hover { color: var(--text-primary); border-color: var(--border-color-strong); }
+    .search-filter-btn.active { background: rgba(192,98,47,0.18); color: var(--color-terra-light); border-color: rgba(192,98,47,0.4); }
+    .search-result {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .search-result:hover { border-color: var(--border-color-strong); transform: translateX(3px); }
+    .search-result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .search-result-name { font-family: var(--font-display); font-size: 1rem; color: var(--color-cream); }
+    .search-result-school { font-size: 0.72rem; color: var(--text-secondary); }
+    .search-result-text {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .search-result-text mark {
+      background: rgba(192,98,47,0.28);
+      color: var(--color-terra-light);
+      border-radius: 2px;
+      padding: 0 2px;
+    }
+    .search-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+    }
+    .search-empty-icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.5; }
+    .search-empty-text { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-secondary); }
+    .search-suggestions {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 16px;
+    }
+    .search-suggestion {
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .search-suggestion:hover { color: var(--text-primary); border-color: var(--border-color-strong); }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--color-cream);
+      margin-bottom: 6px;
+    }
+    .section-desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 32px; }
+
+    /* ===== GRID CARDS ===== */
+    .phil-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .phil-grid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .phil-grid-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    }
+    .phil-grid-card:hover {
+      border-color: var(--border-color-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .phil-grid-name { font-family: var(--font-display); font-size: 1.15rem; color: var(--color-cream); margin-bottom: 4px; }
+    .phil-grid-school { font-size: 0.72rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .phil-grid-arche { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .phil-grid-arche strong { color: var(--color-gold-light); }
+    .phil-grid-date {
+      position: absolute; top: 18px; right: 18px;
+      font-size: 0.72rem; color: var(--text-secondary);
+    }
+
+    /* ===== MEMORIZE STORAGE ===== */
+    .memorized-section {
+      background: rgba(184,150,62,0.08);
+      border: 1px solid rgba(184,150,62,0.2);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .memorized-section h4 { font-size: 0.85rem; color: var(--color-gold-light); margin-bottom: 6px; }
+    .memorized-count { font-family: var(--font-display); font-size: 1.8rem; color: var(--color-gold-light); }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    .anim-fade { animation: fadeIn 0.35s ease both; }
+    .anim-slide { animation: slideIn 0.3s ease both; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .main { margin-left: 0; padding: 20px 16px; }
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border-color), transparent);
+      margin: 28px 0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* ===== ANECDOTES ===== */
+    .anecdote-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .anecdote-card:hover { border-color: var(--border-color-strong); }
+    .anecdote-card::before {
+      content: '"';
+      position: absolute; top: 14px; left: 20px;
+      font-family: var(--font-display); font-size: 3.5rem; line-height: 1;
+      color: var(--color-terra); opacity: 0.3; pointer-events: none;
+    }
+    .anecdote-title {
+      font-family: var(--font-display); font-size: 1.05rem;
+      color: var(--color-cream); margin-bottom: 10px; padding-left: 28px;
+    }
+    .anecdote-text {
+      font-size: 0.9rem; line-height: 1.75; color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .anecdote-source {
+      font-size: 0.75rem; color: var(--text-secondary);
+      font-style: italic; letter-spacing: 0.02em;
+    }
+
+    /* ===== SCHOOLS ===== */
+    .schools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .school-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .school-card:hover { border-color: var(--border-color-strong); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .school-card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .school-card-name {
+      font-family: var(--font-display); font-size: 1.3rem;
+      color: var(--color-cream); margin-bottom: 4px;
+    }
+    .school-card-periodo {
+      font-size: 0.75rem; color: var(--text-secondary);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .school-card-body { padding: 20px 24px; }
+    .school-card-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+    .school-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .school-detail-header {
+      padding: 32px 36px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .school-detail-name {
+      font-family: var(--font-display); font-size: 2rem;
+      color: var(--color-cream); margin-bottom: 6px;
+    }
+    .school-detail-meta {
+      display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+      font-size: 0.82rem; color: var(--text-secondary);
+    }
+    .school-detail-body { padding: 32px 36px; }
+    .school-section-title {
+      font-family: var(--font-display); font-size: 1rem;
+      color: var(--color-gold-light); margin-bottom: 10px; margin-top: 24px;
+      text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem;
+    }
+    .school-section-title:first-child { margin-top: 0; }
+    .school-section-text { font-size: 0.88rem; line-height: 1.75; color: var(--text-primary); margin-bottom: 4px; }
+    .school-phil-chips {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .school-phil-chip {
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .school-phil-chip:hover { opacity: 0.8; transform: scale(1.03); }
+
+    /* ===== GLOSSARY ===== */
+    .glossary-search-wrap {
+      position: relative; margin-bottom: 28px;
+    }
+    .glossary-search-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      font-size: 1rem; color: var(--text-secondary); pointer-events: none;
+    }
+    .glossary-search-input {
+      width: 100%; padding: 12px 16px 12px 42px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); color: var(--text-primary);
+      font-family: var(--font-body); font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+    .glossary-search-input:focus { outline: none; border-color: var(--border-color-strong); }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .glossary-term-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .glossary-term-card:hover { border-color: var(--border-color-strong); box-shadow: var(--shadow-md); }
+    .glossary-term-card.expanded { grid-column: 1 / -1; }
+    .glossary-greek {
+      font-family: var(--font-greek); font-size: 1.6rem;
+      color: var(--color-cream); font-style: italic; margin-bottom: 2px;
+    }
+    .glossary-term-name {
+      font-family: var(--font-display); font-size: 1.1rem;
+      color: var(--color-gold-light); margin-bottom: 4px;
+    }
+    .glossary-transliter {
+      font-size: 0.75rem; color: var(--text-secondary);
+      font-style: italic; margin-bottom: 10px;
+    }
+    .glossary-literal {
+      font-size: 0.78rem; color: var(--color-terra-light);
+      margin-bottom: 10px; font-style: italic;
+    }
+    .glossary-definition {
+      font-size: 0.86rem; line-height: 1.75; color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .glossary-importance {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7;
+      border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 10px;
+    }
+    .glossary-phil-tags {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+    }
+    .glossary-phil-tag {
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.72rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .glossary-phil-tag:hover { color: var(--text-primary); border-color: var(--border-color-strong); }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+// ===== LOAD JSON DATA =====
+async function loadData() {
+  const [philRes, relRes, schoolsRes, glossaryRes] = await Promise.all([
+    fetch('src/data/philosophers.json'),
+    fetch('src/data/relationships.json'),
+    fetch('src/data/schools.json'),
+    fetch('src/data/glossary.json'),
+  ]);
+  return {
+    philosophers: await philRes.json(),
+    relationships: await relRes.json(),
+    schools: await schoolsRes.json(),
+    glossary: await glossaryRes.json(),
+  };
+}
+
+// ===== UTILS =====
+const SCHOOL_COLORS = {
+  'Milesios': '#4A90D9',
+  'Eleáticos': '#9B59B6',
+  'Pitagóricos': '#27AE60',
+  'Pluralistas': '#E67E22',
+  'Atomistas': '#E74C3C',
+  'Monismo dinámico': '#F39C12',
+};
+
+const RELATION_ICONS = {
+  'influye_en': '→',
+  'responde_a': '↔',
+  'contradice': '✕',
+};
+
+function getSchoolColor(school) {
+  return SCHOOL_COLORS[school] || '#888';
+}
+
+function highlight(text, query) {
+  if (!query || query.length < 2) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = text.split(new RegExp(`(${escaped})`, 'gi'));
+  return parts.map((part, i) =>
+    part.toLowerCase() === query.toLowerCase()
+      ? `<mark key="${i}">${part}</mark>`
+      : part
+  ).join('');
+}
+
+// ===== NAVIGATION COMPONENT =====
+function Navigation({ view, setView, selectedPhil, setSelectedPhil, philosophers }) {
+  const navLinks = [
+    { id: 'home', icon: '⊙', label: 'Inicio' },
+    { id: 'graph', icon: '◎', label: 'Grafo de Relaciones' },
+    { id: 'timeline', icon: '≈', label: 'Línea de Tiempo' },
+    { id: 'quiz', icon: '◈', label: 'Quiz Socrático' },
+    { id: 'search', icon: '⊛', label: 'Búsqueda Conceptual' },
+    { id: 'schools', icon: '◉', label: 'Escuelas' },
+    { id: 'glossary', icon: '◐', label: 'Glosario' },
+  ];
+
+  return (
+    <nav className="nav" role="navigation" aria-label="Navegación principal">
+      <div className="nav-logo">
+        <span className="nav-logo-symbol">α ρ χ</span>
+        <div className="nav-logo-title">Arché</div>
+        <div className="nav-logo-sub">Filosofía Presocrática</div>
+      </div>
+
+      <div className="nav-section">
+        {navLinks.map(link => (
+          <button
+            key={link.id}
+            className={`nav-link ${view === link.id && !selectedPhil ? 'active' : ''}`}
+            onClick={() => { setView(link.id); setSelectedPhil(null); }}
+            aria-current={view === link.id && !selectedPhil ? 'page' : undefined}
+          >
+            <span className="nav-link-icon" aria-hidden="true">{link.icon}</span>
+            {link.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="nav-philosophers">
+        <div className="nav-phil-label">Filósofos</div>
+        {philosophers.map(p => (
+          <button
+            key={p.id}
+            className={`nav-phil-item ${selectedPhil?.id === p.id ? 'active' : ''}`}
+            onClick={() => { setSelectedPhil(p); setView('philosopher'); }}
+            title={`${p.nombre} — ${p.escuela}`}
+          >
+            <span
+              className="nav-phil-dot"
+              style={{ background: getSchoolColor(p.escuela) }}
+              aria-hidden="true"
+            />
+            <span className="nav-phil-name">{p.nombre.split(' ')[0]}</span>
+            <span className="nav-phil-date">{p.floruit_ac} a.C.</span>
+          </button>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+// ===== HOME COMPONENT =====
+function Home({ setView, setSelectedPhil, philosophers }) {
+  const schools = [...new Set(philosophers.map(p => p.escuela))];
+  const modules = [
+    { id: 'graph', icon: '◎', title: 'Grafo de Relaciones', desc: 'Visualiza las conexiones intelectuales entre filósofos: influencias, respuestas y contradicciones en un grafo interactivo D3.', badge: 'D3.js Interactivo' },
+    { id: 'timeline', icon: '≈', title: 'Línea de Tiempo', desc: 'Sitúa a cada pensador en su contexto histórico (650–370 a.C.), agrupado por escuela, con zoom y tooltips detallados.', badge: '650–370 a.C.' },
+    { id: 'quiz', icon: '◈', title: 'Quiz Socrático', desc: '4 tipos de preguntas: identificación, comparativa, clasificación y completar fragmento. Con retroalimentación inmediata y modo Repaso.', badge: '4 tipos de pregunta' },
+    { id: 'search', icon: '⊛', title: 'Buscador de Conceptos', desc: 'Encuentra fragmentos y testimonios por concepto (arché, logos, apeiron…), con resaltado de texto y filtros por escuela.', badge: 'Búsqueda semántica' },
+    { id: 'schools', icon: '◉', title: 'Escuelas Filosóficas', desc: 'Descubre el contexto histórico, la doctrina central y el legacy de cada escuela: Milesios, Eleáticos, Pitagóricos, Pluralistas y Atomistas.', badge: '5 escuelas' },
+    { id: 'glossary', icon: '◐', title: 'Glosario de Conceptos', desc: 'Explora los 15 términos filosóficos griegos fundamentales: ἀρχή, ἄπειρον, λόγος, νοῦς, ἄτομον y más.', badge: '15 términos griegos' },
+  ];
+
+  return (
+    <div className="anim-fade">
+      <div className="home-hero">
+        <div className="home-hero-eyebrow">ἀρχή · Principio · Origen</div>
+        <h1>ARCHÉ</h1>
+        <p className="home-hero-subtitle">
+          Una aproximación universitaria a los fundamentos del pensamiento occidental
+        </p>
+        <div className="home-schools">
+          {schools.map(s => (
+            <button
+              key={s}
+              className="school-pill"
+              onClick={() => setView('home')}
+              title={`Ver filósofos de la escuela ${s}`}
+            >
+              <span className="school-pill-dot" style={{ background: getSchoolColor(s) }} />
+              {s}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 40 }}>
+        <p className="section-desc" style={{ textAlign: 'center', marginBottom: 24 }}>
+          {philosophers.length} filósofos — 10 fuentes académicas primarias — Diels-Kranz · Guthrie · Copleston · McKirahan · Gredos
+        </p>
+        <div className="phil-grid">
+          {philosophers.map((p, i) => (
+            <button
+              key={p.id}
+              className="phil-grid-card"
+              onClick={() => { setSelectedPhil(p); setView('philosopher'); }}
+              style={{ '--card-delay': `${i * 40}ms`, animationDelay: `${i * 40}ms` }}
+            >
+              <div
+                className="phil-grid-card-bar"
+                style={{
+                  position: 'absolute', top: 0, left: 0, right: 0, height: 3,
+                  background: getSchoolColor(p.escuela),
+                  borderRadius: '18px 18px 0 0'
+                }}
+              />
+              <div className="phil-grid-date">{p.floruit_ac} a.C.</div>
+              <div className="phil-grid-name">{p.nombre}</div>
+              <div className="phil-grid-school">{p.escuela}</div>
+              <div className="phil-grid-arche">
+                Arché: <strong>{p.arche.principio}</strong>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 8 }}>
+                {p.conceptos_clave.slice(0, 3).map(c => (
+                  <span key={c} style={{
+                    padding: '2px 8px',
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 'var(--radius-full)',
+                    fontSize: '0.68rem',
+                    color: 'var(--text-secondary)'
+                  }}>{c}</span>
+                ))}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="divider" />
+
+      <div>
+        <h2 className="section-title" style={{ marginBottom: 8 }}>Módulos de Aprendizaje</h2>
+        <p className="section-desc">Seis perspectivas complementarias para una comprensión profunda</p>
+        <div className="home-grid">
+          {modules.map(m => (
+            <div key={m.id} className="home-module-card" onClick={() => setView(m.id)}>
+              <div className="home-module-icon">{m.icon}</div>
+              <div className="home-module-title">{m.title}</div>
+              <div className="home-module-desc">{m.desc}</div>
+              <span className="home-module-badge">{m.badge}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== PHILOSOPHER CARD COMPONENT =====
+function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized, toggleMemorize }) {
+  const [activeTab, setActiveTab] = useState('arche');
+  const anecdotasCount = (philosopher.anecdotas || []).length;
+  const tabs = [
+    { id: 'arche', label: 'Arché' },
+    { id: 'fragmentos', label: `Fragmentos (${philosopher.fragmentos.length})` },
+    { id: 'problema', label: 'Problema Central' },
+    { id: 'relaciones', label: `Relaciones (${philosopher.relaciones.length})` },
+    ...(anecdotasCount > 0 ? [{ id: 'anecdotas', label: `Anécdotas (${anecdotasCount})` }] : []),
+  ];
+
+  const schoolColor = getSchoolColor(philosopher.escuela);
+  const memCount = philosopher.fragmentos.filter(f => memorized.has(f.id)).length;
+
+  return (
+    <div className="anim-fade">
+      <div className="phil-header" data-initial={philosopher.nombre[0]}>
+        <div
+          className="phil-school-badge"
+          style={{
+            background: `${schoolColor}22`,
+            color: schoolColor,
+            border: `1px solid ${schoolColor}55`
+          }}
+        >
+          <span style={{ width: 6, height: 6, borderRadius: '50%', background: schoolColor, display: 'inline-block' }} />
+          {philosopher.escuela}
+        </div>
+
+        <h1 className="phil-name">{philosopher.nombre}</h1>
+
+        <div className="phil-meta">
+          <span className="phil-meta-item">
+            <span style={{ color: 'var(--color-gold)' }}>⊙</span>
+            fl. {philosopher.floruit_ac} a.C.
+          </span>
+          <span className="phil-meta-item">
+            <span style={{ color: 'var(--color-gold)' }}>◎</span>
+            {philosopher.lugar}
+          </span>
+          {memCount > 0 && (
+            <span className="phil-meta-item">
+              <span style={{ color: 'var(--color-gold)' }}>★</span>
+              {memCount} fragmento{memCount !== 1 ? 's' : ''} memorizado{memCount !== 1 ? 's' : ''}
+            </span>
+          )}
+        </div>
+
+        <div className="phil-arche-preview">{philosopher.arche.principio}</div>
+
+        <div className="phil-tags">
+          {philosopher.conceptos_clave.map(c => (
+            <span key={c} className="phil-tag">{c}</span>
+          ))}
+        </div>
+      </div>
+
+      <div className="tab-bar">
+        {tabs.map(t => (
+          <button
+            key={t.id}
+            className={`tab-btn ${activeTab === t.id ? 'active' : ''}`}
+            onClick={() => setActiveTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {activeTab === 'arche' && (
+        <div className="anim-fade">
+          <div className="arche-section">
+            <div className="arche-label">Principio Fundamental</div>
+            <div className="arche-title">{philosopher.arche.principio}</div>
+            <p className="arche-desc">{philosopher.arche.descripcion}</p>
+            <div className="arche-analogy">
+              <div className="arche-analogy-label">Analogía Contemporánea</div>
+              <p className="arche-analogy-text">{philosopher.arche.analogia_moderna}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'fragmentos' && (
+        <div className="anim-fade">
+          {memCount > 0 && (
+            <div className="memorized-section">
+              <h4>Fragmentos memorizados</h4>
+              <div className="memorized-count">{memCount} / {philosopher.fragmentos.length}</div>
+            </div>
+          )}
+          {philosopher.fragmentos.map((f, i) => (
+            <div key={f.id} className="fragment-card" style={{ animationDelay: `${i * 60}ms` }}>
+              <div className="fragment-meta">
+                <span className="fragment-source">{f.fuente}</span>
+                <span className={`fragment-type ${f.tipo}`}>{f.tipo}</span>
+              </div>
+              <div className="fragment-greek">{f.texto_griego}</div>
+              <div className="fragment-translation">{f.traduccion_es}</div>
+              <div className="fragment-actions">
+                <button
+                  className={`memorize-btn ${memorized.has(f.id) ? 'memorized' : ''}`}
+                  onClick={() => toggleMemorize(f.id)}
+                  aria-pressed={memorized.has(f.id)}
+                >
+                  {memorized.has(f.id) ? '★ Memorizado' : '☆ Memorizar'}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'problema' && (
+        <div className="anim-fade">
+          <div className="problem-box">
+            <h3>El problema central de {philosopher.nombre.split(' ')[0]}</h3>
+            <p>{philosopher.problema_central}</p>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'relaciones' && (
+        <div className="anim-fade">
+          {philosopher.relaciones.length === 0 ? (
+            <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>No hay relaciones documentadas en este conjunto de fuentes.</p>
+          ) : (
+            philosopher.relaciones.map(r => {
+              const target = philosophers.find(p => p.id === r.con);
+              return (
+                <div
+                  key={r.con + r.tipo}
+                  className="relation-card"
+                  onClick={() => target && setSelectedPhil(target)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={e => e.key === 'Enter' && target && setSelectedPhil(target)}
+                >
+                  <div className={`relation-arrow ${r.tipo}`}>
+                    {RELATION_ICONS[r.tipo]}
+                  </div>
+                  <div className="relation-content">
+                    <div className={`relation-tipo ${r.tipo}`}>{r.tipo.replace(/_/g, ' ')}</div>
+                    <div className="relation-name">{target?.nombre || r.con}</div>
+                    <div className="relation-desc">{r.descripcion}</div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      )}
+
+      {activeTab === 'anecdotas' && (
+        <div className="anim-fade">
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: 24, fontStyle: 'italic' }}>
+            Anécdotas y curiosidades históricas transmitidas por Diógenes Laercio, Plutarco, Platón y otros testimonios de la Antigüedad.
+          </p>
+          {(philosopher.anecdotas || []).map((a, i) => (
+            <div key={i} className="anecdote-card">
+              <div className="anecdote-title">{a.titulo}</div>
+              <p className="anecdote-text">{a.relato}</p>
+              <div className="anecdote-source">Fuente: {a.fuente}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ===== RELATIONSHIP GRAPH COMPONENT =====
+function RelationshipGraph({ data, philosophers, setSelectedPhil, setView }) {
+  const svgRef = useRef(null);
+  const simulationRef = useRef(null);
+  const [activeFilters, setActiveFilters] = useState(new Set(Object.keys(SCHOOL_COLORS)));
+  const [selectedNode, setSelectedNode] = useState(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [dimensions, setDimensions] = useState({ width: 900, height: 600 });
+
+  const schools = [...new Set(data.nodes.map(n => n.escuela))];
+
+  useEffect(() => {
+    const update = () => {
+      const container = svgRef.current?.parentElement;
+      if (container) {
+        setDimensions({ width: container.clientWidth, height: Math.min(600, window.innerHeight - 250) });
+      }
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  useEffect(() => {
+    if (!svgRef.current || !data) return;
+
+    const { width, height } = dimensions;
+    const svg = d3.select(svgRef.current);
+    svg.selectAll('*').remove();
+
+    const filteredNodes = data.nodes.filter(n => activeFilters.has(n.escuela));
+    const nodeIds = new Set(filteredNodes.map(n => n.id));
+    const filteredLinks = data.links.filter(l =>
+      nodeIds.has(l.source.id || l.source) && nodeIds.has(l.target.id || l.target)
+    );
+
+    const nodes = filteredNodes.map(d => ({ ...d }));
+    const links = filteredLinks.map(d => ({ ...d }));
+
+    svg.attr('width', width).attr('height', height);
+
+    const defs = svg.append('defs');
+    const linkColors = { influye_en: '#4ECC7C', responde_a: '#74B4E8', contradice: '#E87D6C' };
+
+    Object.entries(linkColors).forEach(([tipo, color]) => {
+      defs.append('marker')
+        .attr('id', `arrow-${tipo}`)
+        .attr('viewBox', '0 -5 10 10')
+        .attr('refX', 22).attr('refY', 0)
+        .attr('markerWidth', 6).attr('markerHeight', 6)
+        .attr('orient', 'auto')
+        .append('path')
+        .attr('d', 'M0,-5L10,0L0,5')
+        .attr('fill', color).attr('opacity', 0.7);
+    });
+
+    const bg = svg.append('rect')
+      .attr('width', width).attr('height', height)
+      .attr('fill', 'transparent');
+
+    const g = svg.append('g');
+
+    const zoom = d3.zoom()
+      .scaleExtent([0.3, 3])
+      .on('zoom', e => g.attr('transform', e.transform));
+
+    svg.call(zoom);
+
+    const simulation = d3.forceSimulation(nodes)
+      .force('link', d3.forceLink(links).id(d => d.id).distance(130).strength(0.5))
+      .force('charge', d3.forceManyBody().strength(-380))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collision', d3.forceCollide(38));
+
+    simulationRef.current = simulation;
+
+    const link = g.append('g').selectAll('line')
+      .data(links).join('line')
+      .attr('stroke', d => linkColors[d.tipo] || '#888')
+      .attr('stroke-opacity', 0.55)
+      .attr('stroke-width', 1.5)
+      .attr('marker-end', d => `url(#arrow-${d.tipo})`);
+
+    const nodeGroup = g.append('g').selectAll('g')
+      .data(nodes).join('g')
+      .attr('cursor', 'pointer')
+      .call(d3.drag()
+        .on('start', (e, d) => {
+          if (!e.active) simulation.alphaTarget(0.3).restart();
+          d.fx = d.x; d.fy = d.y;
+        })
+        .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+        .on('end', (e, d) => {
+          if (!e.active) simulation.alphaTarget(0);
+          d.fx = null; d.fy = null;
+        })
+      )
+      .on('click', (e, d) => {
+        e.stopPropagation();
+        const phil = philosophers.find(p => p.id === d.id);
+        setSelectedNode({ ...d, philosopher: phil });
+        setPanelOpen(true);
+      });
+
+    nodeGroup.append('circle')
+      .attr('r', 20)
+      .attr('fill', d => `${getSchoolColor(d.escuela)}33`)
+      .attr('stroke', d => getSchoolColor(d.escuela))
+      .attr('stroke-width', 2.5);
+
+    nodeGroup.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', '0.35em')
+      .attr('font-family', "'DM Sans', sans-serif")
+      .attr('font-size', '8.5px')
+      .attr('font-weight', '600')
+      .attr('fill', '#EDE4D0')
+      .text(d => d.nombre.split(' ')[0]);
+
+    nodeGroup.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', '33px')
+      .attr('font-family', "'DM Sans', sans-serif")
+      .attr('font-size', '7.5px')
+      .attr('fill', '#B8AD96')
+      .text(d => d.escuela.substring(0, 12));
+
+    simulation.on('tick', () => {
+      link
+        .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      nodeGroup.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+
+    svg.on('click', () => {
+      setPanelOpen(false);
+      setSelectedNode(null);
+    });
+
+    return () => simulation.stop();
+  }, [data, activeFilters, dimensions, philosophers]);
+
+  function toggleFilter(school) {
+    setActiveFilters(prev => {
+      const next = new Set(prev);
+      if (next.has(school)) { if (next.size > 1) next.delete(school); }
+      else next.add(school);
+      return next;
+    });
+  }
+
+  function resetZoom() {
+    if (svgRef.current) {
+      const svg = d3.select(svgRef.current);
+      svg.transition().duration(500).call(
+        d3.zoom().transform, d3.zoomIdentity
+      );
+    }
+  }
+
+  const linkInfo = [
+    { tipo: 'influye_en', color: '#4ECC7C', label: 'Influye en' },
+    { tipo: 'responde_a', color: '#74B4E8', label: 'Responde a' },
+    { tipo: 'contradice', color: '#E87D6C', label: 'Contradice' },
+  ];
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Grafo de Relaciones</h2>
+      <p className="section-desc">Haz clic en un nodo para ver la ficha del filósofo. Arrastra para reposicionar. Rueda del ratón para zoom.</p>
+
+      <div className="graph-container">
+        <div className="graph-toolbar">
+          <span className="graph-toolbar-title">Red filosófica interactiva</span>
+          <div className="graph-controls">
+            <button className="graph-ctrl-btn" onClick={resetZoom}>Centrar</button>
+          </div>
+          <div className="graph-legend">
+            {linkInfo.map(l => (
+              <div key={l.tipo} className="graph-legend-item">
+                <div className="graph-legend-line" style={{ background: l.color }} />
+                {l.label}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="graph-school-filters">
+          {schools.map(s => (
+            <button
+              key={s}
+              className={`graph-filter-btn ${activeFilters.has(s) ? 'active' : ''}`}
+              onClick={() => toggleFilter(s)}
+              aria-pressed={activeFilters.has(s)}
+            >
+              <span className="graph-filter-dot" style={{ background: getSchoolColor(s) }} />
+              {s}
+            </button>
+          ))}
+        </div>
+
+        <div className="graph-svg-wrapper" style={{ position: 'relative' }}>
+          <svg ref={svgRef} id="graph-svg" />
+
+          <div className={`graph-side-panel ${panelOpen ? 'open' : ''}`}>
+            <button className="graph-side-close" onClick={() => setPanelOpen(false)} aria-label="Cerrar panel">×</button>
+            {selectedNode && selectedNode.philosopher && (
+              <div>
+                <div
+                  className="phil-school-badge"
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: 6,
+                    padding: '3px 10px', borderRadius: 'var(--radius-full)',
+                    fontSize: '0.7rem', fontWeight: 500, letterSpacing: '0.06em',
+                    textTransform: 'uppercase', marginBottom: 12,
+                    background: `${getSchoolColor(selectedNode.escuela)}22`,
+                    color: getSchoolColor(selectedNode.escuela),
+                    border: `1px solid ${getSchoolColor(selectedNode.escuela)}55`
+                  }}
+                >
+                  {selectedNode.escuela}
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', marginBottom: 6 }}>
+                  {selectedNode.philosopher.nombre}
+                </h3>
+                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: 14 }}>
+                  fl. {selectedNode.philosopher.floruit_ac} a.C. — {selectedNode.philosopher.lugar}
+                </p>
+                <p style={{ fontSize: '0.82rem', color: 'var(--color-gold-light)', fontStyle: 'italic', marginBottom: 14 }}>
+                  {selectedNode.philosopher.arche.principio}
+                </p>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 16 }}>
+                  {selectedNode.philosopher.problema_central.substring(0, 200)}…
+                </p>
+                <button
+                  className="quiz-next-btn"
+                  style={{ width: '100%', padding: '10px' }}
+                  onClick={() => {
+                    setSelectedPhil(selectedNode.philosopher);
+                    setView('philosopher');
+                    setPanelOpen(false);
+                  }}
+                >
+                  Ver ficha completa →
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== TOOLTIP POSITION HELPER =====
+// Returns a CSS style object using left/right and top/bottom so the
+// browser clamps naturally using the tooltip's actual rendered width.
+function clampTooltip(cx, cy) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const GAP = 14;
+  // Flip to left when cursor is in the right 40% of the screen
+  const flipX = cx > vw * 0.6;
+  // Flip upward when cursor is in the bottom 30% of the screen
+  const flipY = cy > vh * 0.7;
+  return {
+    ...(flipX ? { right: vw - cx + GAP } : { left: cx + GAP }),
+    ...(flipY ? { bottom: vh - cy + GAP } : { top: cy - 10 }),
+  };
+}
+
+// ===== TIMELINE COMPONENT =====
+function Timeline({ philosophers, setSelectedPhil, setView }) {
+  const svgRef = useRef(null);
+  const [tooltipData, setTooltipData] = useState(null);
+  const [tooltipPos, setTooltipPos] = useState({});
+
+  useEffect(() => {
+    if (!svgRef.current) return;
+
+    const schools = [...new Set(philosophers.map(p => p.escuela))];
+    const schoolIndex = {};
+    schools.forEach((s, i) => schoolIndex[s] = i);
+
+    const margin = { top: 40, right: 40, bottom: 50, left: 160 };
+    const rowH = 56;
+    const height = schools.length * rowH + margin.top + margin.bottom;
+    const width = Math.max(900, svgRef.current.parentElement.clientWidth - 40);
+
+    const svg = d3.select(svgRef.current);
+    svg.selectAll('*').remove();
+    svg.attr('width', width).attr('height', height);
+
+    const x = d3.scaleLinear().domain([660, 360]).range([margin.left, width - margin.right]);
+
+    const g = svg.append('g');
+
+    const zoom = d3.zoom()
+      .scaleExtent([0.5, 4])
+      .translateExtent([[0, 0], [width, height]])
+      .on('zoom', e => {
+        xAxis.attr('transform', `translate(0,${height - margin.bottom})`);
+        const newX = e.transform.rescaleX(x);
+        xAxis.call(d3.axisBottom(newX)
+          .tickFormat(d => `${Math.abs(d)} a.C.`)
+          .ticks(8)
+        );
+        circles.attr('cx', d => newX(d.floruit_ac));
+        labels.attr('x', d => newX(d.floruit_ac));
+        lines.attr('x1', d => newX(d.floruit_ac)).attr('x2', d => newX(d.floruit_ac));
+        bands.attr('x', d => newX(d.start)).attr('width', d => newX(d.end) - newX(d.start));
+      });
+
+    svg.call(zoom);
+
+    // School bands
+    const schoolRanges = schools.map(s => {
+      const phils = philosophers.filter(p => p.escuela === s);
+      return {
+        school: s,
+        y: schoolIndex[s] * rowH + margin.top,
+        start: Math.min(...phils.map(p => p.floruit_ac)) + 30,
+        end: Math.max(...phils.map(p => p.floruit_ac)) - 30,
+      };
+    });
+
+    const bands = g.selectAll('.school-band').data(schoolRanges).join('rect')
+      .attr('class', 'school-band')
+      .attr('x', d => x(d.start))
+      .attr('y', d => d.y - rowH / 2 + 4)
+      .attr('width', d => Math.max(0, x(d.end) - x(d.start)))
+      .attr('height', rowH - 8)
+      .attr('rx', 4)
+      .attr('fill', d => `${getSchoolColor(d.school)}11`)
+      .attr('stroke', d => `${getSchoolColor(d.school)}22`)
+      .attr('stroke-width', 1);
+
+    // School labels
+    g.selectAll('.school-label').data(schools).join('text')
+      .attr('class', 'school-label')
+      .attr('x', margin.left - 12)
+      .attr('y', d => schoolIndex[d] * rowH + margin.top + 5)
+      .attr('text-anchor', 'end')
+      .attr('font-family', "'DM Sans', sans-serif")
+      .attr('font-size', '11px')
+      .attr('fill', d => getSchoolColor(d))
+      .attr('font-weight', '500')
+      .text(d => d);
+
+    // Philosopher lines (vertical)
+    const lines = g.selectAll('.phil-line').data(philosophers).join('line')
+      .attr('class', 'phil-line')
+      .attr('x1', d => x(d.floruit_ac))
+      .attr('x2', d => x(d.floruit_ac))
+      .attr('y1', d => schoolIndex[d.escuela] * rowH + margin.top - 16)
+      .attr('y2', d => schoolIndex[d.escuela] * rowH + margin.top + 16)
+      .attr('stroke', d => `${getSchoolColor(d.escuela)}40`)
+      .attr('stroke-width', 1);
+
+    // Philosopher circles
+    const circles = g.selectAll('.phil-circle').data(philosophers).join('circle')
+      .attr('class', 'phil-circle')
+      .attr('cx', d => x(d.floruit_ac))
+      .attr('cy', d => schoolIndex[d.escuela] * rowH + margin.top)
+      .attr('r', 9)
+      .attr('fill', d => `${getSchoolColor(d.escuela)}33`)
+      .attr('stroke', d => getSchoolColor(d.escuela))
+      .attr('stroke-width', 2)
+      .attr('cursor', 'pointer')
+      .on('mouseenter', (e, d) => {
+        d3.select(e.currentTarget).attr('r', 13);
+        setTooltipData(d);
+        setTooltipPos(clampTooltip(e.clientX, e.clientY));
+      })
+      .on('mousemove', e => {
+        setTooltipPos(clampTooltip(e.clientX, e.clientY));
+      })
+      .on('mouseleave', e => {
+        d3.select(e.currentTarget).attr('r', 9);
+        setTooltipData(null);
+      })
+      .on('click', (e, d) => {
+        setSelectedPhil(d);
+        setView('philosopher');
+      });
+
+    // Philosopher name labels
+    const labels = g.selectAll('.phil-name-label').data(philosophers).join('text')
+      .attr('class', 'phil-name-label')
+      .attr('x', d => x(d.floruit_ac))
+      .attr('y', d => schoolIndex[d.escuela] * rowH + margin.top - 14)
+      .attr('text-anchor', 'middle')
+      .attr('font-family', "'DM Sans', sans-serif")
+      .attr('font-size', '8.5px')
+      .attr('fill', '#EDE4D0')
+      .attr('pointer-events', 'none')
+      .text(d => d.nombre.split(' ')[0]);
+
+    // Axis
+    const xAxis = svg.append('g')
+      .attr('transform', `translate(0,${height - margin.bottom})`)
+      .call(d3.axisBottom(x)
+        .tickFormat(d => `${Math.abs(d)} a.C.`)
+        .ticks(8)
+      );
+    xAxis.selectAll('text')
+      .attr('font-family', "'DM Sans', sans-serif")
+      .attr('font-size', '10px')
+      .attr('fill', '#B8AD96');
+    xAxis.selectAll('line').attr('stroke', 'rgba(184,150,62,0.2)');
+    xAxis.select('.domain').attr('stroke', 'rgba(184,150,62,0.2)');
+
+    // Grid lines
+    g.append('g').selectAll('.grid-line').data(x.ticks(8)).join('line')
+      .attr('class', 'grid-line')
+      .attr('x1', d => x(d)).attr('x2', d => x(d))
+      .attr('y1', margin.top - 20).attr('y2', height - margin.bottom)
+      .attr('stroke', 'rgba(184,150,62,0.08)')
+      .attr('stroke-dasharray', '3,3');
+
+  }, [philosophers]);
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Línea de Tiempo</h2>
+      <p className="section-desc">650–370 a.C. — Usa la rueda del ratón para hacer zoom horizontal. Haz clic en un nodo para ver la ficha.</p>
+
+      <div className="timeline-container">
+        <div className="timeline-header">
+          <h2>Cronología del pensamiento presocrático</h2>
+          <span className="timeline-instructions">⟵ Scroll horizontal · Zoom con rueda</span>
+        </div>
+        <div className="timeline-svg-wrap">
+          <svg ref={svgRef} id="timeline-svg" />
+        </div>
+      </div>
+
+      {tooltipData && (
+        <div
+          className="timeline-tooltip"
+          style={{ ...tooltipPos, opacity: 1 }}
+        >
+          <div className="timeline-tooltip-name">{tooltipData.nombre}</div>
+          <div className="timeline-tooltip-school">{tooltipData.escuela}</div>
+          <div className="timeline-tooltip-dates">fl. {tooltipData.floruit_ac} a.C. — {tooltipData.lugar}</div>
+          <div style={{ marginTop: 8, fontSize: '0.78rem', color: 'var(--color-gold-light)', fontStyle: 'italic' }}>
+            {tooltipData.arche.principio}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ===== QUIZ COMPONENT =====
+function Quiz({ philosophers }) {
+  const STORAGE_KEY = 'arche_quiz_stats';
+
+  const allQuestions = useMemo(() => generateQuestions(philosophers), [philosophers]);
+  const [questions, setQuestions] = useState([]);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [score, setScore] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [stats, setStats] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"total":0,"correct":0,"sessions":0}'); }
+    catch { return { total: 0, correct: 0, sessions: 0 }; }
+  });
+
+  useEffect(() => {
+    startQuiz();
+  }, [allQuestions]);
+
+  function startQuiz() {
+    const shuffled = [...allQuestions].sort(() => Math.random() - 0.5).slice(0, 10);
+    setQuestions(shuffled);
+    setCurrentIdx(0);
+    setSelected(null);
+    setShowFeedback(false);
+    setScore(0);
+    setFinished(false);
+  }
+
+  function handleSelect(optIdx) {
+    if (showFeedback) return;
+    setSelected(optIdx);
+    setShowFeedback(true);
+    const correct = optIdx === questions[currentIdx].correct;
+    if (correct) setScore(s => s + 1);
+  }
+
+  function handleNext() {
+    if (currentIdx + 1 >= questions.length) {
+      const newStats = {
+        total: stats.total + questions.length,
+        correct: stats.correct + score + (selected === questions[currentIdx].correct ? 1 : 0),
+        sessions: stats.sessions + 1,
+      };
+      const finalScore = score + (selected === questions[currentIdx].correct ? 1 : 0);
+      setStats(newStats);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newStats));
+      setFinished(true);
+    } else {
+      setCurrentIdx(i => i + 1);
+      setSelected(null);
+      setShowFeedback(false);
+    }
+  }
+
+  if (finished) {
+    const finalScore = score;
+    const pct = Math.round((finalScore / questions.length) * 100);
+    return (
+      <div className="quiz-container anim-fade">
+        <h2 className="section-title">Quiz Socrático</h2>
+        <div className="quiz-result">
+          <div className="quiz-result-score">{finalScore}/{questions.length}</div>
+          <div className="quiz-result-label">
+            {pct >= 80 ? '¡Excelente! Dominas los presocráticos.' : pct >= 60 ? 'Buen resultado. Sigue practicando.' : 'Hay margen de mejora. ¿Repasamos?'}
+          </div>
+          <div style={{ display: 'flex', gap: 32, justifyContent: 'center', marginBottom: 32 }}>
+            <div className="quiz-stat" style={{ textAlign: 'center' }}>
+              <div className="quiz-stat-value">{pct}%</div>
+              <div className="quiz-stat-label">Esta sesión</div>
+            </div>
+            <div className="quiz-stat" style={{ textAlign: 'center' }}>
+              <div className="quiz-stat-value">{stats.sessions}</div>
+              <div className="quiz-stat-label">Sesiones</div>
+            </div>
+            <div className="quiz-stat" style={{ textAlign: 'center' }}>
+              <div className="quiz-stat-value">
+                {stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0}%
+              </div>
+              <div className="quiz-stat-label">Precisión total</div>
+            </div>
+          </div>
+          <div className="quiz-result-buttons">
+            <button className="quiz-next-btn" onClick={startQuiz}>Nuevo quiz</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!questions.length) return <div className="loading">Preparando preguntas…</div>;
+
+  const q = questions[currentIdx];
+  const progress = ((currentIdx) / questions.length) * 100;
+
+  return (
+    <div className="quiz-container anim-fade">
+      <h2 className="section-title">Quiz Socrático</h2>
+      <p className="section-desc">Pon a prueba tu conocimiento de la filosofía presocrática</p>
+
+      <div className="quiz-stats">
+        <div className="quiz-stat">
+          <div className="quiz-stat-value">{score}</div>
+          <div className="quiz-stat-label">Correctas</div>
+        </div>
+        <div className="quiz-stat">
+          <div className="quiz-stat-value">{currentIdx + 1}/{questions.length}</div>
+          <div className="quiz-stat-label">Pregunta</div>
+        </div>
+        {stats.sessions > 0 && (
+          <div className="quiz-stat">
+            <div className="quiz-stat-value">{Math.round((stats.correct / stats.total) * 100)}%</div>
+            <div className="quiz-stat-label">Precisión histórica</div>
+          </div>
+        )}
+      </div>
+
+      <div className="quiz-progress">
+        <div className="quiz-progress-bar-wrap">
+          <div className="quiz-progress-bar" style={{ width: `${progress}%` }} />
+        </div>
+        <div className="quiz-progress-text">Pregunta {currentIdx + 1} de {questions.length}</div>
+      </div>
+
+      <div className="quiz-card">
+        <div className="quiz-type-badge">{q.typeLabel}</div>
+        <div className="quiz-question">{q.question}</div>
+        {q.context && <div className="quiz-context">{q.context}</div>}
+
+        <div className="quiz-options">
+          {q.options.map((opt, i) => {
+            let className = 'quiz-option';
+            if (showFeedback) {
+              if (i === q.correct) className += ' correct';
+              else if (i === selected && i !== q.correct) className += ' wrong';
+            }
+            return (
+              <button
+                key={i}
+                className={className}
+                onClick={() => handleSelect(i)}
+                disabled={showFeedback}
+                aria-pressed={selected === i}
+              >
+                <span style={{ color: 'var(--text-secondary)', marginRight: 10, fontSize: '0.8rem' }}>
+                  {String.fromCharCode(65 + i)}.
+                </span>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+
+        {showFeedback && (
+          <>
+            <div className={`quiz-feedback ${selected === q.correct ? 'correct' : 'wrong'}`}>
+              {selected === q.correct ? '✓ Correcto. ' : '✗ Incorrecto. '}
+              <strong>{q.explanation}</strong>
+            </div>
+            <button className="quiz-next-btn" onClick={handleNext}>
+              {currentIdx + 1 >= questions.length ? 'Ver resultados' : 'Siguiente →'}
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function generateQuestions(philosophers) {
+  const qs = [];
+
+  // TYPE 1: Identification — who said this?
+  philosophers.forEach(p => {
+    p.fragmentos.slice(0, 2).forEach(f => {
+      const distractors = philosophers
+        .filter(other => other.id !== p.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [p, ...distractors].sort(() => Math.random() - 0.5);
+      const correct = options.findIndex(o => o.id === p.id);
+      qs.push({
+        type: 'identificacion',
+        typeLabel: 'Identificación',
+        question: '¿A qué filósofo pertenece este fragmento?',
+        context: `«${f.texto_griego.substring(0, 120)}${f.texto_griego.length > 120 ? '…' : ''}» (${f.fuente})`,
+        options: options.map(o => o.nombre),
+        correct,
+        explanation: `Es de ${p.nombre}. Fuente: ${f.fuente}`
+      });
+    });
+  });
+
+  // TYPE 2: Comparative — who holds this view?
+  const archePairs = philosophers.map(p => ({ p, arche: p.arche.principio }));
+  archePairs.forEach(({ p, arche }) => {
+    const distractors = philosophers.filter(o => o.id !== p.id).sort(() => Math.random() - 0.5).slice(0, 3);
+    const options = [p, ...distractors].sort(() => Math.random() - 0.5);
+    const correct = options.findIndex(o => o.id === p.id);
+    qs.push({
+      type: 'comparativa',
+      typeLabel: 'Comparativa',
+      question: `¿Quién sostuvo que el principio de todas las cosas era ${arche}?`,
+      context: null,
+      options: options.map(o => o.nombre),
+      correct,
+      explanation: `${p.nombre} de la escuela ${p.escuela} (fl. ${p.floruit_ac} a.C.).`
+    });
+  });
+
+  // TYPE 3: Classification — what school?
+  philosophers.forEach(p => {
+    const schools = [...new Set(philosophers.map(x => x.escuela))];
+    const distractorSchools = schools.filter(s => s !== p.escuela).sort(() => Math.random() - 0.5).slice(0, 3);
+    const options = [p.escuela, ...distractorSchools].sort(() => Math.random() - 0.5);
+    const correct = options.indexOf(p.escuela);
+    qs.push({
+      type: 'clasificacion',
+      typeLabel: 'Clasificación',
+      question: `¿A qué escuela o tradición filosófica pertenece ${p.nombre}?`,
+      context: `fl. ${p.floruit_ac} a.C., ${p.lugar}`,
+      options,
+      correct,
+      explanation: `${p.nombre} pertenece a la escuela ${p.escuela}. Su arché: ${p.arche.principio}.`
+    });
+  });
+
+  // TYPE 4: Complete the concept
+  const conceptQuestions = [
+    {
+      question: 'El término griego que Anaximandro usó para el principio indefinido e ilimitado fue:',
+      options: ['τὸ ἄπειρον (ápeiron)', 'ὕδωρ (hydor)', 'λόγος (logos)', 'νοῦς (nous)'],
+      correct: 0,
+      explanation: 'El ápeiron de Anaximandro es lo indeterminado, ilimitado, que circunda y gobierna todos los mundos.'
+    },
+    {
+      question: 'Para Heráclito, ¿qué elemento material encarna el Logos universal?',
+      options: ['πῦρ (fuego)', 'ὕδωρ (agua)', 'ἀήρ (aire)', 'γῆ (tierra)'],
+      correct: 0,
+      explanation: 'El fuego (pyr) es para Heráclito la encarnación física del Logos: el cosmos es "fuego siempre-vivo" (DK 22 B 30).'
+    },
+    {
+      question: 'La paradoja de Zenón que demuestra que el corredor más rápido no puede alcanzar al más lento se denomina:',
+      options: ['Aquiles y la tortuga', 'La flecha', 'El estadio', 'La dicotomía'],
+      correct: 0,
+      explanation: 'La paradoja de Aquiles (DK 29 A 26) demuestra que el más rápido debe primero alcanzar el punto de donde partió el más lento, en una regresión infinita.'
+    },
+    {
+      question: 'Las "cuatro raíces" de Empédocles son movidas por dos fuerzas. ¿Cuáles son?',
+      options: ['Amor y Discordia (Philotes y Neikos)', 'Nous y Ananke', 'Peras y Apeiron', 'Logos y Physis'],
+      correct: 0,
+      explanation: 'El Amor (Philotes) une los elementos creando compuestos; la Discordia (Neikos) los separa. El ciclo alterno entre ambas genera el cosmos (DK 31 B 17).'
+    },
+    {
+      question: '¿Qué principio del atomismo de Demócrito afirma que las cualidades sensibles no existen en los átomos?',
+      options: ['Cualidades por convención (nomos)', 'Homeomerías', 'Isonomía', 'Armonía de esferas'],
+      correct: 0,
+      explanation: '"Por convención el dulce, por convención el amargo... en realidad solo existen átomos y vacío" (DK 68 B 9).'
+    },
+    {
+      question: 'La tesis fundamental de Parménides "τὸ γὰρ αὐτὸ νοεῖν ἐστίν τε καὶ εἶναι" significa:',
+      options: ['Lo mismo es ser pensado y ser', 'El fuego es siempre vivo', 'Todo está en todo', 'El aire nos mantiene unidos'],
+      correct: 0,
+      explanation: 'DK 28 B 3: la identidad del pensamiento y el ser es la tesis capital de Parménides. Solo el Ser puede ser pensado; pensar en la nada es imposible.'
+    },
+    {
+      question: '¿Qué filósofo es el primero en introducir el término "arché" (ἀρχή) como denominación técnica del principio primero?',
+      options: ['Anaximandro', 'Tales', 'Anaxímenes', 'Aristóteles'],
+      correct: 0,
+      explanation: 'Anaximandro fue el primero en usar "ápeiron" con el nombre técnico de arché (DK 12 A 9, Simplicio).'
+    },
+    {
+      question: 'El Nous de Anaxágoras se distingue de todas las demás sustancias porque:',
+      options: ['No está mezclado con nada', 'Es el más denso', 'Es idéntico al fuego', 'Es divisible'],
+      correct: 0,
+      explanation: '"El Intelecto es infinito e independiente, y no está mezclado con cosa alguna" (DK 59 B 12). Es la única excepción al principio de mezcla universal.'
+    },
+  ];
+
+  conceptQuestions.forEach(q => qs.push({
+    type: 'completar',
+    typeLabel: 'Completar concepto',
+    ...q,
+    context: null,
+  }));
+
+  return qs;
+}
+
+// ===== CONCEPT SEARCH COMPONENT =====
+function ConceptSearch({ philosophers, setSelectedPhil, setView }) {
+  const [query, setQuery] = useState('');
+  const [activeSchools, setActiveSchools] = useState(new Set());
+  const [activeType, setActiveType] = useState('all');
+  const inputRef = useRef(null);
+
+  const schools = [...new Set(philosophers.map(p => p.escuela))];
+  const suggestions = ['arché', 'logos', 'ápeiron', 'Nous', 'fuego', 'agua', 'aire', 'número', 'Ser', 'vacío', 'átomo', 'mezcla', 'fragmentos', 'alma'];
+
+  const results = useMemo(() => {
+    if (!query && activeSchools.size === 0 && activeType === 'all') return [];
+    const q = query.toLowerCase();
+
+    let matches = [];
+
+    philosophers.forEach(p => {
+      if (activeSchools.size > 0 && !activeSchools.has(p.escuela)) return;
+
+      // Search in philosopher name, school, arche, concepts
+      const philMatch = !q ||
+        p.nombre.toLowerCase().includes(q) ||
+        p.escuela.toLowerCase().includes(q) ||
+        p.arche.principio.toLowerCase().includes(q) ||
+        p.arche.descripcion.toLowerCase().includes(q) ||
+        p.problema_central.toLowerCase().includes(q) ||
+        p.conceptos_clave.some(c => c.toLowerCase().includes(q));
+
+      // Search in fragments
+      const fragMatches = p.fragmentos.filter(f => {
+        if (activeType === 'fragmento' && f.tipo !== 'fragmento') return false;
+        if (activeType === 'testimonio' && f.tipo !== 'testimonio') return false;
+        if (!q) return true;
+        return f.texto_griego.toLowerCase().includes(q) ||
+          f.traduccion_es.toLowerCase().includes(q) ||
+          f.fuente.toLowerCase().includes(q);
+      });
+
+      if (fragMatches.length > 0) {
+        fragMatches.forEach(f => {
+          matches.push({ philosopher: p, fragment: f, type: 'fragment' });
+        });
+      } else if (philMatch && q) {
+        matches.push({ philosopher: p, fragment: null, type: 'philosopher' });
+      }
+    });
+
+    return matches.slice(0, 40);
+  }, [query, activeSchools, activeType, philosophers]);
+
+  function toggleSchool(s) {
+    setActiveSchools(prev => {
+      const next = new Set(prev);
+      if (next.has(s)) next.delete(s);
+      else next.add(s);
+      return next;
+    });
+  }
+
+  return (
+    <div className="search-container anim-fade">
+      <h2 className="section-title">Búsqueda de Conceptos</h2>
+      <p className="section-desc">Busca en fragmentos griegos, traducciones, fuentes y conceptos de todos los filósofos presocráticos.</p>
+
+      <div className="search-bar-wrap">
+        <span className="search-icon" aria-hidden="true">⊛</span>
+        <input
+          ref={inputRef}
+          className="search-input"
+          type="search"
+          placeholder="Buscar: arché, logos, ἄπειρον, Nous, fuego…"
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+          aria-label="Buscar conceptos filosóficos"
+          autoFocus
+        />
+      </div>
+
+      <div className="search-filters">
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', alignSelf: 'center' }}>Tipo:</span>
+        {['all', 'fragmento', 'testimonio'].map(t => (
+          <button
+            key={t}
+            className={`search-filter-btn ${activeType === t ? 'active' : ''}`}
+            onClick={() => setActiveType(t)}
+          >
+            {t === 'all' ? 'Todos' : t.charAt(0).toUpperCase() + t.slice(1)}
+          </button>
+        ))}
+        <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', alignSelf: 'center', marginLeft: 8 }}>Escuela:</span>
+        {schools.map(s => (
+          <button
+            key={s}
+            className={`search-filter-btn ${activeSchools.has(s) ? 'active' : ''}`}
+            onClick={() => toggleSchool(s)}
+            style={{ gap: 5 }}
+          >
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: getSchoolColor(s), display: 'inline-block' }} />
+            {s}
+          </button>
+        ))}
+      </div>
+
+      {!query && activeSchools.size === 0 && activeType === 'all' && (
+        <div>
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: 10 }}>Búsquedas sugeridas:</p>
+          <div className="search-suggestions">
+            {suggestions.map(s => (
+              <button
+                key={s}
+                className="search-suggestion"
+                onClick={() => { setQuery(s); inputRef.current?.focus(); }}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {query.length > 0 && results.length === 0 && (
+        <div className="search-empty">
+          <div className="search-empty-icon">○</div>
+          <div className="search-empty-text">No se encontraron resultados para «{query}»</div>
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 10 }}>
+            Prueba con términos en griego, latín o español.
+          </p>
+        </div>
+      )}
+
+      {results.length > 0 && (
+        <div>
+          <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: 14 }}>
+            {results.length} resultado{results.length !== 1 ? 's' : ''}
+          </p>
+          {results.map((r, i) => (
+            <div
+              key={`${r.philosopher.id}-${r.fragment?.id || 'phil'}-${i}`}
+              className="search-result"
+              onClick={() => { setSelectedPhil(r.philosopher); setView('philosopher'); }}
+            >
+              <div className="search-result-header">
+                <span
+                  style={{
+                    width: 8, height: 8, borderRadius: '50%',
+                    background: getSchoolColor(r.philosopher.escuela),
+                    display: 'inline-block', flexShrink: 0
+                  }}
+                />
+                <span className="search-result-name">{r.philosopher.nombre}</span>
+                <span className="search-result-school">{r.philosopher.escuela} · fl. {r.philosopher.floruit_ac} a.C.</span>
+                {r.fragment && (
+                  <span style={{
+                    marginLeft: 'auto',
+                    fontSize: '0.68rem',
+                    padding: '1px 8px',
+                    borderRadius: 'var(--radius-full)',
+                    background: r.fragment.tipo === 'fragmento' ? 'rgba(192,98,47,0.15)' : 'rgba(184,150,62,0.12)',
+                    color: r.fragment.tipo === 'fragmento' ? 'var(--color-terra-light)' : 'var(--color-gold-light)',
+                    border: `1px solid ${r.fragment.tipo === 'fragmento' ? 'rgba(192,98,47,0.3)' : 'rgba(184,150,62,0.25)'}`,
+                  }}>
+                    {r.fragment.tipo}
+                  </span>
+                )}
+              </div>
+              {r.fragment ? (
+                <div>
+                  <div
+                    className="search-result-text"
+                    style={{ fontFamily: 'var(--font-greek)', fontStyle: 'italic', marginBottom: 6 }}
+                    dangerouslySetInnerHTML={{
+                      __html: highlight(r.fragment.texto_griego.substring(0, 200), query) +
+                        (r.fragment.texto_griego.length > 200 ? '…' : '')
+                    }}
+                  />
+                  <div
+                    className="search-result-text"
+                    dangerouslySetInnerHTML={{
+                      __html: '«' + highlight(r.fragment.traduccion_es.substring(0, 180), query) +
+                        (r.fragment.traduccion_es.length > 180 ? '…' : '') + '»'
+                    }}
+                  />
+                  <div style={{ marginTop: 6, fontSize: '0.72rem', color: 'var(--color-gold)', opacity: 0.8 }}>
+                    {r.fragment.fuente}
+                  </div>
+                </div>
+              ) : (
+                <div
+                  className="search-result-text"
+                  dangerouslySetInnerHTML={{
+                    __html: highlight(r.philosopher.arche.descripcion.substring(0, 200), query) + '…'
+                  }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ===== SCHOOLS COMPONENT =====
+function Schools({ schools, philosophers, setSelectedPhil, setView }) {
+  const [selected, setSelected] = useState(null);
+  const schoolData = schools?.escuelas || [];
+
+  function goToPhil(philId) {
+    const p = philosophers.find(ph => ph.id === philId);
+    if (p) { setSelectedPhil(p); setView('philosopher'); }
+  }
+
+  if (selected) {
+    const s = selected;
+    const color = s.color;
+    return (
+      <div className="anim-fade">
+        <button
+          onClick={() => setSelected(null)}
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            background: 'transparent', border: '1px solid var(--border-color)',
+            borderRadius: 'var(--radius-md)', padding: '6px 16px',
+            color: 'var(--text-secondary)', cursor: 'pointer',
+            fontSize: '0.82rem', marginBottom: 24, transition: 'all var(--transition)'
+          }}
+        >
+          ← Todas las escuelas
+        </button>
+
+        <div className="school-detail">
+          <div className="school-detail-header" style={{ borderTop: `4px solid ${color}` }}>
+            <div style={{
+              display: 'inline-flex', alignItems: 'center', gap: 8,
+              padding: '3px 12px',
+              borderRadius: 'var(--radius-full)',
+              background: `${color}22`, border: `1px solid ${color}55`,
+              color, fontSize: '0.75rem', fontWeight: 500,
+              textTransform: 'uppercase', letterSpacing: '0.08em',
+              marginBottom: 12
+            }}>
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: color }} />
+              {s.periodo}
+            </div>
+            <div className="school-detail-name">{s.nombre}</div>
+            <div className="school-detail-meta">
+              <span>◎ {s.lugar}</span>
+            </div>
+          </div>
+
+          <div className="school-detail-body">
+            <div className="school-section-title">Filósofos representantes</div>
+            <div className="school-phil-chips">
+              {s.filosofos.map(pid => {
+                const p = philosophers.find(ph => ph.id === pid);
+                return p ? (
+                  <button
+                    key={pid}
+                    className="school-phil-chip"
+                    style={{ color, borderColor: `${color}66`, background: `${color}11` }}
+                    onClick={() => goToPhil(pid)}
+                  >
+                    {p.nombre}
+                  </button>
+                ) : null;
+              })}
+            </div>
+
+            <div className="school-section-title">Contexto histórico</div>
+            <p className="school-section-text">{s.contexto_historico}</p>
+
+            <div className="school-section-title">Doctrina central</div>
+            <p className="school-section-text">{s.doctrina_central}</p>
+
+            <div className="school-section-title">Aportación histórica</div>
+            <p className="school-section-text">{s.aportacion_historica}</p>
+
+            <div className="school-section-title">Legacy filosófico</div>
+            <p className="school-section-text">{s.legacy}</p>
+
+            <div className="school-section-title">Concepto clave</div>
+            <div style={{
+              display: 'inline-block',
+              padding: '6px 18px',
+              background: `${color}18`,
+              border: `1px solid ${color}44`,
+              borderRadius: 'var(--radius-full)',
+              color,
+              fontFamily: 'var(--font-display)',
+              fontSize: '0.95rem',
+              marginTop: 4
+            }}>
+              {s.concepto_clave}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Escuelas Filosóficas</h2>
+      <p className="section-desc" style={{ marginBottom: 32 }}>
+        Las cinco grandes corrientes del pensamiento presocrático: de los jonios materialistas a los atomistas mecanicistas.
+      </p>
+
+      <div className="schools-grid">
+        {schoolData.map(s => (
+          <button
+            key={s.id}
+            className="school-card"
+            onClick={() => setSelected(s)}
+            style={{ textAlign: 'left', borderTop: `3px solid ${s.color}` }}
+          >
+            <div className="school-card-header">
+              <div className="school-card-name">{s.nombre}</div>
+              <div className="school-card-periodo">{s.periodo} · {s.lugar.split(',')[0]}</div>
+            </div>
+            <div className="school-card-body">
+              <p className="school-card-desc">{s.descripcion_corta}</p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
+                {s.filosofos.map(pid => {
+                  const p = philosophers.find(ph => ph.id === pid);
+                  return p ? (
+                    <span key={pid} style={{
+                      padding: '2px 10px',
+                      borderRadius: 'var(--radius-full)',
+                      fontSize: '0.72rem',
+                      background: `${s.color}18`,
+                      border: `1px solid ${s.color}44`,
+                      color: s.color
+                    }}>{p.nombre.split(' ')[0]}</span>
+                  ) : null;
+                })}
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ===== GLOSSARY COMPONENT =====
+function Glossary({ glossary, philosophers, setSelectedPhil, setView }) {
+  const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(null);
+  const terms = glossary?.terminos || [];
+
+  const filtered = useMemo(() => {
+    if (!query.trim()) return terms;
+    const q = query.toLowerCase();
+    return terms.filter(t =>
+      t.termino.toLowerCase().includes(q) ||
+      t.griego.includes(q) ||
+      t.transliteracion.toLowerCase().includes(q) ||
+      t.definicion.toLowerCase().includes(q) ||
+      t.significado_literal.toLowerCase().includes(q)
+    );
+  }, [query, terms]);
+
+  function goToPhil(philId) {
+    const p = philosophers.find(ph => ph.id === philId);
+    if (p) { setSelectedPhil(p); setView('philosopher'); }
+  }
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Glosario de Conceptos</h2>
+      <p className="section-desc" style={{ marginBottom: 24 }}>
+        Los términos filosóficos griegos fundamentales del pensamiento presocrático.
+      </p>
+
+      <div className="glossary-search-wrap">
+        <span className="glossary-search-icon" aria-hidden="true">◐</span>
+        <input
+          className="glossary-search-input"
+          type="search"
+          placeholder="Buscar: ἀρχή, logos, átomo, alma, kosmos…"
+          value={query}
+          onChange={e => { setQuery(e.target.value); setExpanded(null); }}
+          aria-label="Buscar en el glosario"
+        />
+      </div>
+
+      {filtered.length === 0 && (
+        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12, opacity: 0.4 }}>◐</div>
+          <div style={{ fontFamily: 'var(--font-display)' }}>No se encontraron términos para «{query}»</div>
+        </div>
+      )}
+
+      <div className="glossary-grid">
+        {filtered.map(t => {
+          const isExpanded = expanded === t.id;
+          return (
+            <div
+              key={t.id}
+              className={`glossary-term-card ${isExpanded ? 'expanded' : ''}`}
+              onClick={() => setExpanded(isExpanded ? null : t.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => e.key === 'Enter' && setExpanded(isExpanded ? null : t.id)}
+            >
+              <div className="glossary-greek">{t.griego}</div>
+              <div className="glossary-term-name">{t.termino}</div>
+              <div className="glossary-transliter">{t.transliteracion}</div>
+              <div className="glossary-literal">«{t.significado_literal}»</div>
+
+              {isExpanded && (
+                <div className="anim-fade">
+                  <p className="glossary-definition">{t.definicion}</p>
+                  <div className="glossary-importance">{t.importancia}</div>
+                  {t.filosofos && t.filosofos.length > 0 && (
+                    <div className="glossary-phil-tags">
+                      <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', alignSelf: 'center' }}>Filósofo(s):</span>
+                      {t.filosofos.map(pid => {
+                        const p = philosophers.find(ph => ph.id === pid);
+                        return p ? (
+                          <button
+                            key={pid}
+                            className="glossary-phil-tag"
+                            onClick={e => { e.stopPropagation(); goToPhil(pid); }}
+                          >
+                            {p.nombre.split(' ')[0]}
+                          </button>
+                        ) : null;
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {!isExpanded && (
+                <div style={{ marginTop: 8, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                  Clic para ver definición completa →
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===== APP ROOT =====
+function App() {
+  const [philosophers, setPhilosophers] = useState([]);
+  const [relationships, setRelationships] = useState(null);
+  const [schools, setSchools] = useState(null);
+  const [glossary, setGlossary] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [view, setView] = useState('home');
+  const [selectedPhil, setSelectedPhil] = useState(null);
+  const [memorized, setMemorized] = useState(() => {
+    try { return new Set(JSON.parse(localStorage.getItem('arche_memorized') || '[]')); }
+    catch { return new Set(); }
+  });
+
+  useEffect(() => {
+    loadData()
+      .then(({ philosophers: ph, relationships: rel, schools: sc, glossary: gl }) => {
+        setPhilosophers(ph.filosofos);
+        setRelationships(rel);
+        setSchools(sc);
+        setGlossary(gl);
+        setLoading(false);
+      })
+      .catch(err => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
+  function toggleMemorize(fragmentId) {
+    setMemorized(prev => {
+      const next = new Set(prev);
+      if (next.has(fragmentId)) next.delete(fragmentId);
+      else next.add(fragmentId);
+      localStorage.setItem('arche_memorized', JSON.stringify([...next]));
+      return next;
+    });
+  }
+
+  function handleSetSelectedPhil(p) {
+    setSelectedPhil(p);
+    if (p) setView('philosopher');
+  }
+
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 20 }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--color-gold)', letterSpacing: '0.1em' }}>α ρ χ</div>
+        <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', letterSpacing: '0.08em' }}>Cargando fuentes filosóficas…</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: 16, padding: 20 }}>
+        <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'var(--color-terra-light)' }}>Error al cargar los datos</div>
+        <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', textAlign: 'center' }}>
+          {error}<br/><br/>
+          Asegúrate de servir la aplicación con un servidor HTTP.<br/>
+          Ejecuta: <code style={{ background: 'rgba(255,255,255,0.1)', padding: '2px 8px', borderRadius: 4 }}>python -m http.server 8080</code>
+        </div>
+      </div>
+    );
+  }
+
+  function renderView() {
+    switch (view) {
+      case 'home':
+        return <Home setView={setView} setSelectedPhil={handleSetSelectedPhil} philosophers={philosophers} />;
+      case 'philosopher':
+        return selectedPhil
+          ? <PhilosopherCard
+              philosopher={selectedPhil}
+              philosophers={philosophers}
+              setSelectedPhil={handleSetSelectedPhil}
+              memorized={memorized}
+              toggleMemorize={toggleMemorize}
+            />
+          : <Home setView={setView} setSelectedPhil={handleSetSelectedPhil} philosophers={philosophers} />;
+      case 'graph':
+        return relationships
+          ? <RelationshipGraph
+              data={relationships}
+              philosophers={philosophers}
+              setSelectedPhil={handleSetSelectedPhil}
+              setView={setView}
+            />
+          : <div className="loading">Cargando grafo…</div>;
+      case 'timeline':
+        return <Timeline philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'quiz':
+        return <Quiz philosophers={philosophers} />;
+      case 'search':
+        return <ConceptSearch philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'schools':
+        return <Schools schools={schools} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'glossary':
+        return <Glossary glossary={glossary} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      default:
+        return null;
+    }
+  }
+
+  return (
+    <>
+      <Navigation
+        view={view}
+        setView={setView}
+        selectedPhil={selectedPhil}
+        setSelectedPhil={handleSetSelectedPhil}
+        philosophers={philosophers}
+      />
+      <main className="main" role="main">
+        {renderView()}
+      </main>
+    </>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('app'));
+root.render(<App />);
+</script>
+</body>
+</html>

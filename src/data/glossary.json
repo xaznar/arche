@@ -1,0 +1,214 @@
+{
+  "terminos": [
+    {
+      "id": "arche",
+      "termino": "Arché",
+      "griego": "ἀρχή",
+      "transliteracion": "arkhé",
+      "significado_literal": "inicio, comienzo, origen, mando",
+      "definicion": "Principio primordial y sustrato permanente del que proceden todas las cosas y al que regresan. Es a la vez origen temporal y constituyente material. El término fue probablemente acuñado en sentido técnico por Anaximandro, aunque Aristóteles lo aplicó retrospectivamente a Tales.",
+      "filosofos": [
+        "tales",
+        "anaximandro",
+        "anaximenes"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Marca el nacimiento de la filosofía al buscar una unidad material y racional detrás de la multiplicidad de los fenómenos, sustituyendo al dios creador por un principio natural."
+    },
+    {
+      "id": "apeiron",
+      "termino": "Ápeiron",
+      "griego": "ἄπειρον",
+      "transliteracion": "ápeiron",
+      "significado_literal": "sin límites, indefinido, ilimitado",
+      "definicion": "Sustancia eterna, sin edad, sin fronteras y sin cualidades determinadas que 'abarca y gobierna todos los mundos'. Anaximandro eligió lo Indefinido como arché precisamente porque un principio neutro no puede ser destruido por sus opuestos.",
+      "filosofos": [
+        "anaximandro"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Primer intento de postular un principio abstracto y neutral, evitando elegir un elemento visible que pudiera destruir a sus opuestos. Anticipa el concepto de energía potencial indiferenciada."
+    },
+    {
+      "id": "logos",
+      "termino": "Logos",
+      "griego": "λόγος",
+      "transliteracion": "lógos",
+      "significado_literal": "palabra, discurso, razón, proporción",
+      "definicion": "Ley universal inmanente al cosmos que da orden y coherencia a todo. Heráclito lo concibió como la razón profunda que organiza los opuestos en una unidad dinámica: todos los opuestos son el mismo Logos visto desde distintos ángulos. La mayoría de los hombres vive sin comprender el Logos aunque él esté siempre presente.",
+      "filosofos": [
+        "heraclito"
+      ],
+      "escuela": "Monismo Dinámico",
+      "importancia": "Fundamenta la idea de un cosmos racional y sistemático. Influyó decisivamente en la lógica estoica, en el Evangelio de Juan ('en el principio era el Logos') y en la razón universal hegeliana."
+    },
+    {
+      "id": "nous",
+      "termino": "Nous",
+      "griego": "νοῦς",
+      "transliteracion": "noûs",
+      "significado_literal": "mente, inteligencia, intelecto",
+      "definicion": "Principio motor infinito, autónomo y no mezclado que posee el conocimiento total y que inició el movimiento rotatorio que ordenó el cosmos. El Nous de Anaxágoras es la única cosa pura: no está mezclada con ninguna otra y tiene poder sobre todas.",
+      "filosofos": [
+        "anaxagoras"
+      ],
+      "escuela": "Pluralistas",
+      "importancia": "Primer paso hacia el dualismo materia-espíritu. Influyó en el Demiurgo del Timeo de Platón, en el Motor Inmóvil de Aristóteles y en toda la filosofía de la mente posterior."
+    },
+    {
+      "id": "atomon",
+      "termino": "Átomo",
+      "griego": "ἄτομον",
+      "transliteracion": "átomon",
+      "significado_literal": "lo no cortable, lo indivisible",
+      "definicion": "Unidades mínimas del ser: sólidas, eternas, invisibles, que solo difieren entre sí en forma, tamaño, orden y posición. Son infinitas en número y se mueven en el vacío, combinándose para producir todos los objetos del cosmos.",
+      "filosofos": [
+        "leucipo",
+        "democrito"
+      ],
+      "escuela": "Atomistas",
+      "importancia": "Base de la física de partículas y respuesta mecánica al reto eleático. El átomo moderno (aunque no es indivisible) lleva el nombre griego de Leucipo y Demócrito."
+    },
+    {
+      "id": "kenon",
+      "termino": "Kenón",
+      "griego": "κενόν",
+      "transliteracion": "kenón",
+      "significado_literal": "lo vacío, el vacío",
+      "definicion": "El no-ser que existe con tanta realidad como el ser, permitiendo que los átomos tengan espacio para moverse y separarse. Los atomistas afirmaron que el no-ser (vacío) es tan real como el ser (átomos), rompiendo el tabú eleático.",
+      "filosofos": [
+        "leucipo",
+        "democrito"
+      ],
+      "escuela": "Atomistas",
+      "importancia": "Revolucionó la ontología al otorgar estatus de realidad al espacio vacío, diferenciado del cuerpo material. Anticipa el concepto moderno de espacio-tiempo como entidad física real."
+    },
+    {
+      "id": "homeomereiai",
+      "termino": "Homeomerías",
+      "griego": "ὁμοιομερῆ",
+      "transliteracion": "homoioméreiai",
+      "significado_literal": "partes semejantes, partes iguales",
+      "definicion": "Término aristotélico para las 'semillas' (spérmata) de Anaxágoras: partículas elementales infinitamente divisibles en las que está presente todo en todo. Cada cosa se manifiesta según lo que predomina en su mezcla particular.",
+      "filosofos": [
+        "anaxagoras"
+      ],
+      "escuela": "Pluralistas",
+      "importancia": "Propuso un modelo de materia cualitativamente infinita, opuesto al reduccionismo de los cuatro elementos. Anticipa la teoría moderna de que la materia no tiene un nivel más pequeño definitivo."
+    },
+    {
+      "id": "kosmos",
+      "termino": "Kosmos",
+      "griego": "κόσμος",
+      "transliteracion": "kósmos",
+      "significado_literal": "orden, adorno, belleza, universo",
+      "definicion": "El universo entendido como una totalidad ordenada, armónica y gobernada por leyes. El término implica que la realidad no es caos sino orden inteligible. Atribuido a Pitágoras como primer uso filosófico.",
+      "filosofos": [
+        "pitagoras",
+        "heraclito",
+        "parmenides"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Establece la identidad entre verdad, orden y belleza, premisa fundamental de toda la ciencia y estética griegas. La cosmología como disciplina lleva este nombre."
+    },
+    {
+      "id": "physis",
+      "termino": "Physis",
+      "griego": "φύσις",
+      "transliteracion": "phýsis",
+      "significado_literal": "naturaleza, nacer, crecer",
+      "definicion": "La constitución real o carácter permanente de las cosas, incluyendo tanto el proceso de llegar a ser como la estructura final alcanzada. Los filósofos presocráticos eran llamados physikoí (físicos) por investigar la physis de todas las cosas.",
+      "filosofos": [
+        "tales",
+        "anaximandro",
+        "anaximenes",
+        "heraclito"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Concepto fundacional de la investigación científica, entendida como estudio de la naturaleza esencial de lo real. La física moderna lleva su nombre."
+    },
+    {
+      "id": "aletheia",
+      "termino": "Aletheia",
+      "griego": "ἀλήθεια",
+      "transliteracion": "alétheia",
+      "significado_literal": "verdad, lo no oculto",
+      "definicion": "Conocimiento inestremecible sobre la realidad del Ser, alcanzado solo mediante la razón pura (no los sentidos). Para Parménides, la diosa le muestra dos caminos: la Vía de la Aletheia (el Ser es) y la Vía de la Doxa (la apariencia engañosa).",
+      "filosofos": [
+        "parmenides"
+      ],
+      "escuela": "Eleáticos",
+      "importancia": "Inauguró la ontología y el rigor lógico-deductivo. Heidegger construyó su filosofía sobre la etimología de este término como 'desocultamiento'."
+    },
+    {
+      "id": "doxa",
+      "termino": "Doxa",
+      "griego": "δόξα",
+      "transliteracion": "dóxa",
+      "significado_literal": "opinión, creencia, parecer",
+      "definicion": "Ámbito de las apariencias engañosas y las convenciones de los mortales basadas en los sentidos. Parménides opuso Doxa a Aletheia: los mortales no tienen 'fe verdadera' y caminan por la vía del error.",
+      "filosofos": [
+        "parmenides",
+        "jenofanes"
+      ],
+      "escuela": "Eleáticos",
+      "importancia": "Estableció la distinción crítica entre conocimiento científico y opinión vulgar, central en toda la epistemología posterior. Platón desarrolló esta distinción en la metáfora de la caverna."
+    },
+    {
+      "id": "peras-apeiron",
+      "termino": "Peras / Ápeiron",
+      "griego": "πέρας / ἄπειρον",
+      "transliteracion": "péras / ápeiron",
+      "significado_literal": "Límite / Ilimitado",
+      "definicion": "Los dos principios opuestos constitutivos del cosmos según los pitagóricos. El Límite (Peras) impone orden y medida sobre la masa amorfa de lo Ilimitado (Ápeiron). La armonía cósmica surge de la imposición del Límite sobre lo Ilimitado.",
+      "filosofos": [
+        "pitagoras"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Introdujo la matematización de la naturaleza y el dualismo moral entre el bien (orden, límite) y el mal (desorden, ilimitación). Prefigura la dualidad onda-partícula de la mecánica cuántica."
+    },
+    {
+      "id": "harmonia",
+      "termino": "Armonía",
+      "griego": "ἁρμονία",
+      "transliteracion": "harmonía",
+      "significado_literal": "conexión, ajuste, acoplamiento, concordia",
+      "definicion": "La proporción numérica o la tensión de opuestos que permite que la pluralidad forme una unidad coherente y estable. Para los pitagóricos es la estructura matemática de los intervalos musicales. Para Heráclito, la armonía oculta de los opuestos es más fuerte que la armonía manifiesta.",
+      "filosofos": [
+        "pitagoras",
+        "heraclito"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Explicó la estabilidad del universo a través de la medida y la proporción matemática. La teoría musical de Pitágoras fundó la armonía occidental y la acústica moderna."
+    },
+    {
+      "id": "psyche",
+      "termino": "Psyché",
+      "griego": "ψυχή",
+      "transliteracion": "psyché",
+      "significado_literal": "aliento, soplo vital, alma",
+      "definicion": "Fuente de movimiento y vida: para los milesios era una forma de aire o fuego que anima la materia (hilozoísmo). Para los pitagóricos era una entidad divina e inmortal que se encarna sucesivamente. Para Heráclito, el alma seca y brillante es la más sabia.",
+      "filosofos": [
+        "anaximenes",
+        "heraclito",
+        "pitagoras",
+        "empedocles"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Origen de la psicología como disciplina y de la distinción entre lo inanimado y lo viviente-racional. La concepción pitagórico-platónica del alma inmortal dominó el pensamiento occidental durante dos milenios."
+    },
+    {
+      "id": "metempsicosis",
+      "termino": "Metempsícosis",
+      "griego": "μετεμψύχωσις",
+      "transliteracion": "metempsýchosis",
+      "significado_literal": "transmigración de las almas",
+      "definicion": "Doctrina que afirma que el alma es inmortal y se reencarna en sucesivos cuerpos (humanos, animales o vegetales) como parte de un proceso de purificación o expiación. Pitágoras afirmaba recordar sus propias vidas anteriores. Empédocles también enseñó que las almas expían en distintos cuerpos una culpa primordial.",
+      "filosofos": [
+        "pitagoras",
+        "empedocles"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Introdujo la noción de parentesco de toda la vida y la responsabilidad moral individual vinculada al destino del alma. Influyó profundamente en Platón (mito de Er) y en las tradiciones religiosas occidentales."
+    }
+  ]
+}
