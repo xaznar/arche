@@ -20,6 +20,23 @@
       "concepto_clave": "Arché — el principio o sustancia primordial"
     },
     {
+      "id": "monismo-dinámico",
+      "nombre": "Monismo Dinámico",
+      "nombre_alt": "Heraclitismo",
+      "periodo": "c. 500 a.C.",
+      "lugar": "Éfeso, Jonia (actual Turquía)",
+      "color": "#FF6B35",
+      "filosofos": [
+        "heraclito"
+      ],
+      "descripcion_corta": "Heráclito de Éfeso propuso que la realidad no es una sustancia estática sino un proceso dinámico de cambio perpetuo, gobernado por el Logos: ley universal que mantiene la unidad de los opuestos en tensión constante.",
+      "contexto_historico": "Éfeso era una de las ciudades más populosas e influyentes de Jonia, con un gran santuario dedicado a Artemisa. Heráclito pertecía a la aristocracia sacerdotal y renunció a sus privilegios políticos. Su estilo oscuro y enigmático era deliberado: quería que solo quienes esforzaran la razón pudieran comprenderlo.",
+      "doctrina_central": "El cosmos es un fuego eternamente vivo que se transforma cíclicamente. Todo fluye (panta rhei) y nada permanece idéntico: el río en el que te bañas no es el mismo de un momento a otro. Los opuestos (día/noche, calor/frío, vida/muerte) son el mismo Logos visto desde ángulos distintos. La guerra es el padre de todas las cosas: el conflicto entre opuestos mantiene el cosmos en equilibrio dinámico.",
+      "aportacion_historica": "Formuló el concepto de Logos como ley racional universal, anticipando la lógica estoica. Fue el primero en plantear el devenir como problema filosófico central, obligando a los eleáticos a defender lo contrario. Desarrolló una epistemología que distingue entre los que 'escuchan al Logos' y los que viven dormidos.",
+      "legacy": "Su influencia es extraordinariamente amplia: Hegel tomó la dialéctica de opuestos directamente de Heráclito; el estoicismo adoptó su Logos cósmico; Nietzsche lo consideró el único presocrático verdaderamente grande. La física del caos y los sistemas no-lineales son herederos de su visión dinámica de la naturaleza.",
+      "concepto_clave": "Logos — la ley racional del cambio perpetuo y la unidad de los opuestos"
+    },
+    {
       "id": "eleáticos",
       "nombre": "Escuela Eleática",
       "nombre_alt": "Los Eleáticos",

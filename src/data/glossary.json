@@ -209,6 +209,253 @@
       ],
       "escuela": "Pitagóricos",
       "importancia": "Introdujo la noción de parentesco de toda la vida y la responsabilidad moral individual vinculada al destino del alma. Influyó profundamente en Platón (mito de Er) y en las tradiciones religiosas occidentales."
+    },
+    {
+      "id": "hilozoismo",
+      "termino": "Hilozoísmo",
+      "griego": "ὕλη + ζωή",
+      "transliteracion": "hylozoïsmós",
+      "significado_literal": "materia viva",
+      "definicion": "Fase del pensamiento griego en la que no se distingue entre materia y espíritu: la sustancia primordial se concibe como dotada de vida y capacidad de movimiento autónomo. Tales, al afirmar que el imán tiene alma porque mueve el hierro, ejemplifica esta visión animista de la materia.",
+      "filosofos": [
+        "tales",
+        "anaximandro",
+        "anaximenes"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Revela que la distinción entre materia inerte y materia animada no es obvia, sino el resultado de una larga elaboración conceptual. Influyó en el panpsiquismo contemporáneo y en la biología filosófica."
+    },
+    {
+      "id": "monismo",
+      "termino": "Monismo",
+      "griego": "μόνος",
+      "transliteracion": "mónos",
+      "significado_literal": "único, solo",
+      "definicion": "Postura metafísica que reduce la multiplicidad de lo real a un único principio o sustrato fundamental. Los milesios son los primeros monistas: buscan el arché único del que emana todo. Parménides lleva el monismo a su extremo lógico al afirmar que el Ser es literalmente Uno e indivisible.",
+      "filosofos": [
+        "tales",
+        "anaximandro",
+        "anaximenes",
+        "parmenides"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Punto de partida de toda la filosofía occidental: la pregunta por la unidad subyacente a la pluralidad. El debate entre monismo y pluralismo atraviesa toda la historia de la filosofía y la física."
+    },
+    {
+      "id": "panta-rhei",
+      "termino": "Panta rhei",
+      "griego": "πάντα ῥεῖ",
+      "transliteracion": "pánta rheî",
+      "significado_literal": "todo fluye",
+      "definicion": "Doctrina del flujo universal atribuida a Heráclito: la realidad está en movimiento perpetuo y nada permanece idéntico a sí mismo. El río ejemplifica esta verdad —«no puedes bañarte dos veces en el mismo río»— pues los opuestos se transforman mutuamente en un cambio constante gobernado por el Logos.",
+      "filosofos": [
+        "heraclito"
+      ],
+      "escuela": "Monismo Dinámico",
+      "importancia": "Planteó el problema del cambio como problema filosófico central. Opuesto al inmovilismo eleático, influyó en Hegel (dialéctica), en la filosofía del proceso de Whitehead y en la física del no-equilibrio."
+    },
+    {
+      "id": "pyr",
+      "termino": "Fuego / Pyr",
+      "griego": "πῦρ",
+      "transliteracion": "pŷr",
+      "significado_literal": "fuego",
+      "definicion": "Para Heráclito, el arché o principio constitutivo del cosmos: un fuego eternamente vivo que se enciende y apaga según medida, transformándose en todos los demás elementos en ciclos continuos. No es solo el fuego literal, sino el aspecto material y dinámico del Logos.",
+      "filosofos": [
+        "heraclito"
+      ],
+      "escuela": "Monismo Dinámico",
+      "importancia": "Heráclito eligió el fuego como símbolo de la transformación perpetua y la unidad de los opuestos. Es el arché más dinámico de toda la filosofía presocrática, anticipando la termodinámica y la física del flujo de energía."
+    },
+    {
+      "id": "dike",
+      "termino": "Díke",
+      "griego": "δίκη",
+      "transliteracion": "díke",
+      "significado_literal": "justicia, orden, compensación",
+      "definicion": "Ley cósmica de compensación que regula el conflicto entre los opuestos, obligándolos a 'pagarse pena y retribución mutuamente según el orden del tiempo' (Anaximandro). Para Heráclito, es el proceso por el cual el Logos mantiene el equilibrio dinámico del cosmos mediante la tensión de contrarios.",
+      "filosofos": [
+        "anaximandro",
+        "heraclito"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Trasladó al cosmos el concepto jurídico de justicia: el universo se gobierna por una ley impersonal de equilibrio. Prefigura el principio de conservación de la energía y el concepto moderno de homeostasis."
+    },
+    {
+      "id": "devenir",
+      "termino": "Devenir",
+      "griego": "γένεσις / κίνησις",
+      "transliteracion": "génesis / kínesis",
+      "significado_literal": "generación / movimiento",
+      "definicion": "Proceso de cambio, movimiento y transformación continua que caracteriza al mundo fenoménico. Para Heráclito, el devenir es la realidad misma: los opuestos se transforman mutuamente en un flujo perpetuo. Para los eleáticos, el devenir es una ilusión de los sentidos que contradice la lógica del Ser.",
+      "filosofos": [
+        "heraclito",
+        "parmenides",
+        "zenon"
+      ],
+      "escuela": "Monismo Dinámico",
+      "importancia": "El debate entre ser y devenir es el eje de toda la filosofía presocrática y el punto de partida de la metafísica de Platón y Aristóteles. Hegel lo reinterpretó como el motor de la dialéctica histórica."
+    },
+    {
+      "id": "paradojas-zenon",
+      "termino": "Paradojas de Zenón",
+      "griego": "ἀπορίαι",
+      "transliteracion": "aporiai",
+      "significado_literal": "dificultades sin salida",
+      "definicion": "Razonamientos dialécticos elaborados por Zenón de Elea para defender el monismo de Parménides, demostrando que la pluralidad y el movimiento llevan a contradicciones lógicas. Las más famosas son Aquiles y la tortuga (el movimiento no puede alcanzar su destino) y la dicotomía (no se puede cruzar ninguna distancia).",
+      "filosofos": [
+        "zenon"
+      ],
+      "escuela": "Eleáticos",
+      "importancia": "Inauguraron el razonamiento por reducción al absurdo (reductio ad absurdum) y forzaron a los matemáticos a desarrollar el concepto de límite y serie convergente. Siguen siendo objeto de investigación en lógica y filosofía de las matemáticas."
+    },
+    {
+      "id": "arithmos",
+      "termino": "Número (Arithmos)",
+      "griego": "ἀριθμός",
+      "transliteracion": "arithmós",
+      "significado_literal": "número, cantidad",
+      "definicion": "Para los pitagóricos, el número es la esencia y origen de todas las cosas: no mera abstracción matemática sino unidad real que constituye la estructura física y armónica de los cuerpos y del cosmos. Los primeros cuatro números (la tetraktys) contienen la clave de toda la armonía musical y cósmica.",
+      "filosofos": [
+        "pitagoras"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Inauguró la matematización de la naturaleza, programa que culmina en la física matemática moderna. La afirmación de que la estructura profunda de la realidad es matemática es el presupuesto tácito de toda la ciencia contemporánea."
+    },
+    {
+      "id": "tetraktys",
+      "termino": "Tetraktys",
+      "griego": "τετρακτύς",
+      "transliteracion": "tetraktýs",
+      "significado_literal": "cuaternidad, el grupo de cuatro",
+      "definicion": "Figura sagrada de los pitagóricos que representa el número 10 como suma de los cuatro primeros números naturales (1+2+3+4), dispuestos en triángulo. Contiene los intervalos musicales fundamentales: octava (2:1), quinta (3:2) y cuarta (4:3). Los pitagóricos juraban por ella como símbolo de la perfección cósmica.",
+      "filosofos": [
+        "pitagoras"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Símbolo de la unidad entre matemática, música y cosmología. Su estructura prefigura la teoría de grupos moderna y la mecánica cuántica (cuatro números cuánticos)."
+    },
+    {
+      "id": "rhizomata",
+      "termino": "Rhizomata",
+      "griego": "ῥιζώματα",
+      "transliteracion": "rhizómata",
+      "significado_literal": "raíces",
+      "definicion": "Término de Empédocles para los cuatro elementos eternos e inmutables —fuego, aire, tierra y agua— que constituyen la base material de todos los seres. No pueden ser creados ni destruidos, solo mezclados en proporciones distintas por las fuerzas del Amor y la Discordia.",
+      "filosofos": [
+        "empedocles"
+      ],
+      "escuela": "Pluralistas",
+      "importancia": "Estableció el modelo de los cuatro elementos que dominó la física, la medicina y la alquimia hasta el siglo XVII. Anticipa el concepto de elemento químico: sustancia irreductible que se combina con otras."
+    },
+    {
+      "id": "philotes-neikos",
+      "termino": "Philotes y Neikos",
+      "griego": "Φιλότης / Νεῖκος",
+      "transliteracion": "philótes / neîkos",
+      "significado_literal": "Amor / Discordia",
+      "definicion": "Las dos fuerzas motrices del cosmos de Empédocles: el Amor (Philotes) une los elementos en totalidades armónicas, y la Discordia (Neikos) los separa. Los ciclos cósmicos oscilan entre el dominio completo del Amor (Esfero, totalidad perfecta) y el dominio de la Discordia (separación total de los elementos).",
+      "filosofos": [
+        "empedocles"
+      ],
+      "escuela": "Pluralistas",
+      "importancia": "Primera formulación de fuerzas cósmicas abstractas (atracción y repulsión) como motor del cambio. Anticipa el dualismo energético de fuerzas fundamentales: gravitación/repulsión, materia/antimateria."
+    },
+    {
+      "id": "manosis-pyknosis",
+      "termino": "Rarefacción y Condensación",
+      "griego": "μάνωσις / πύκνωσις",
+      "transliteracion": "mánosis / pyknosis",
+      "significado_literal": "rarefacción / condensación",
+      "definicion": "Mecanismos físicos de Anaxímenes por los cuales el aire —arché único— se transforma en todos los demás elementos: al rarefacerse se convierte en fuego; al condensarse progresivamente, en viento, nube, agua, tierra y piedra. El grado de densidad determina la cualidad del objeto resultante.",
+      "filosofos": [
+        "anaximenes"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Primera explicación mecanicista y cuantitativa de la transformación cualitativa: la cualidad se reduce a la cantidad (densidad). Anticipa el concepto físico de estados de la materia y los cambios de fase."
+    },
+    {
+      "id": "to-on",
+      "termino": "Ser / To On",
+      "griego": "τὸ ὄν",
+      "transliteracion": "tò ón",
+      "significado_literal": "lo que es, el ser",
+      "definicion": "Para los eléatas, la realidad única, inmutable, indivisible y completa que existe en un eterno presente sin pasado ni futuro. Parménides demostró que el Ser es necesariamente uno: no puede surgir del no-ser (pues el no-ser no es), ni puede haber pluralidad (pues nada lo separa). Solo la razón —no los sentidos— puede captarlo.",
+      "filosofos": [
+        "parmenides",
+        "zenon",
+        "meliso"
+      ],
+      "escuela": "Eleáticos",
+      "importancia": "Fundó la ontología como disciplina filosófica. Planteó el problema más radical de la metafísica: ¿por qué hay algo en vez de nada? Su influencia es directa en Platón, Aristóteles, Heidegger y la filosofía analítica."
+    },
+    {
+      "id": "pneuma",
+      "termino": "Pneuma",
+      "griego": "πνεῦμα",
+      "transliteracion": "pneûma",
+      "significado_literal": "aliento, soplo, viento",
+      "definicion": "El aliento o aire concebido como principio vital y material que otorga vida, cohesión y movimiento tanto al organismo humano como al cosmos entero. Anaxímenes estableció la analogía: así como el alma-aliento mantiene unido al ser humano, el aire rodea y gobierna el universo. Base de las nociones posteriores de espíritu como principio vital.",
+      "filosofos": [
+        "anaximenes",
+        "anaximandro"
+      ],
+      "escuela": "Milesios",
+      "importancia": "Articuló por primera vez la analogía microcosmos-macrocosmos (el hombre como espejo del universo). La medicina hipocrática, la filosofía estoica y la pneumatología cristiana heredan directamente este concepto."
+    },
+    {
+      "id": "euthymia",
+      "termino": "Euthymia",
+      "griego": "εὐθυμία",
+      "transliteracion": "euthymía",
+      "significado_literal": "buen ánimo, serenidad del alma",
+      "definicion": "El fin (telos) de la ética de Demócrito: un estado de bienestar interior en el que el alma permanece serena, equilibrada y libre de perturbaciones. Se alcanza mediante la sabiduría, la moderación y el conocimiento, no mediante la riqueza o los placeres corporales.",
+      "filosofos": [
+        "democrito"
+      ],
+      "escuela": "Atomistas",
+      "importancia": "Primera ética materialista de la felicidad interior. Influyó directamente en la ataraxia epicúrea y, a través de ella, en el estoicismo y en las filosofías modernas del bienestar subjetivo."
+    },
+    {
+      "id": "mecanicismo",
+      "termino": "Mecanicismo",
+      "griego": "μηχανή",
+      "transliteracion": "mekhanikós",
+      "significado_literal": "relativo a la máquina, el artificio",
+      "definicion": "Visión del universo que explica todos los fenómenos naturales exclusivamente mediante el movimiento mecánico y el contacto físico de componentes materiales, sin recurrir a finalidad, inteligencia ni propósito cósmico. En el sistema atomista, mundos y organismos surgen por colisiones fortuitas y necesarias de átomos en el vacío.",
+      "filosofos": [
+        "leucipo",
+        "democrito"
+      ],
+      "escuela": "Atomistas",
+      "importancia": "Estableció el programa de la ciencia moderna: explicar la naturaleza sin teleología. La física clásica de Newton, el darwinismo y la neurociencia materialista son herederos directos del mecanicismo atomista."
+    },
+    {
+      "id": "daimon",
+      "termino": "Daimon",
+      "griego": "δαίμων",
+      "transliteracion": "daímōn",
+      "significado_literal": "espíritu, divinidad menor",
+      "definicion": "Entidad divina o espíritu inmortal que, según Empédocles y los pitagóricos, habita temporalmente en los seres vivos como un 'dios exiliado' que sufre el ciclo de la reencarnación. A diferencia del alma concebida como simple aliento vital, el daimon es de esencia puramente divina y busca purificarse para regresar a su estado original de perfección.",
+      "filosofos": [
+        "empedocles",
+        "pitagoras"
+      ],
+      "escuela": "Pitagóricos",
+      "importancia": "Estableció la distinción entre el alma como principio vital y el espíritu como principio divino. Influyó en el concepto platónico de alma inmortal, en el daimonion socrático y en la angelología posterior."
+    },
+    {
+      "id": "monoteismo-jenofanes",
+      "termino": "Monoteísmo de Jenófanes",
+      "griego": "εἷς θεός",
+      "transliteracion": "heîs theós",
+      "significado_literal": "un solo dios",
+      "definicion": "Crítica radical al antropomorfismo de Homero y Hesíodo: los hombres proyectan en los dioses sus propios rasgos físicos y morales. En su lugar, Jenófanes postula un único Dios supremo, inmóvil, que se identifica con la totalidad del mundo y lo gobierna sin esfuerzo mediante la pura fuerza de su pensamiento.",
+      "filosofos": [
+        "jenofanes"
+      ],
+      "escuela": "Eleáticos",
+      "importancia": "Primera crítica sistemática a la religión popular en la historia de la filosofía occidental. Anticipa la teología negativa medieval y la crítica ilustrada a la religión antropomórfica. Su dios-cosmos influyó en el panteísmo de Spinoza."
     }
   ]
 }

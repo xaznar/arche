@@ -1,0 +1,274 @@
+{
+  "problemas": [
+    {
+      "id": "arche",
+      "numero": "01",
+      "titulo": "El Arché",
+      "icono": "◉",
+      "pregunta": "¿De qué está hecho todo? ¿Cuál es el principio fundamental de la realidad?",
+      "descripcion": "La búsqueda del principio fundamental —aquello de lo que todo está hecho y a lo que todo vuelve— es la pregunta que inaugura la filosofía occidental. Cada escuela ofrece una respuesta distinta, pero todas comparten el rechazo de la explicación mítica y la exigencia de una causa natural inmanente.",
+      "posiciones": [
+        {
+          "filosofo": "tales",
+          "tesis": "El agua",
+          "argumento": "Todo se origina en el agua: la tierra flota sobre ella, la semilla de todo es húmeda, y el calor se genera de la humedad. El agua es el principio porque puede tomar todas las formas —sólido, líquido, vapor— y es la condición de toda vida."
+        },
+        {
+          "filosofo": "anaximandro",
+          "tesis": "El ápeiron (lo ilimitado)",
+          "argumento": "Ningún elemento determinado puede ser el principio, pues cada uno destruiría a los demás. El principio debe ser indefinido, ilimitado e inmortal: de él se separan los pares de opuestos (caliente/frío, húmedo/seco) que constituyen el mundo perceptible."
+        },
+        {
+          "filosofo": "anaximenes",
+          "tesis": "El aire",
+          "argumento": "El aire es el principio porque es indefinido (como el ápeiron) pero también concreto y verificable. Por rarefacción produce fuego; por condensación progresiva, nubes, agua, tierra y piedra. El alma misma es aire que sostiene el cuerpo."
+        },
+        {
+          "filosofo": "heraclito",
+          "tesis": "El fuego (Logos)",
+          "argumento": "El fuego no es el principio como sustancia estática, sino como proceso dinámico: el cosmos es un fuego eternamente vivo que se enciende y apaga con medida. El arché verdadero es el Logos —la razón universal que gobierna el cambio perpetuo y la unidad de los opuestos."
+        },
+        {
+          "filosofo": "parmenides",
+          "tesis": "El Ser (negación de la pregunta)",
+          "argumento": "La pregunta misma es ilegítima: asume que puede haber generación. Pero el Ser no puede surgir del No-Ser —esto sería un imposible lógico—, ni puede devenir otra cosa. Solo hay el Ser: uno, eterno, inmóvil, sin partes. Los «principios» de los demás son ilusiones de los sentidos."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "Las cuatro raíces (tierra, agua, fuego, aire)",
+          "argumento": "Respuesta a Parménides: los cuatro elementos no se generan ni destruyen —satisfaciendo la exigencia eleática—, pero sí se mezclan y separan bajo la acción cíclica del Amor y la Discordia. La combinación variable de cuatro eternidades explica toda la diversidad observable."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "Infinitas semillas; el Nous como motor",
+          "argumento": "Hay una porción de cada cosa en cada cosa: la semilla de lo que surge debe estar ya presente en aquello de lo que surge. Solo el Nous (mente) es completamente puro y sin mezcla. Es el único componente que inicia el movimiento del cosmos y lo gobierna desde fuera."
+        },
+        {
+          "filosofo": "leucipo",
+          "tesis": "Átomos y vacío",
+          "argumento": "La realidad se reduce a dos principios irreducibles: partículas indivisibles (átomos) de infinitas formas y tamaños, y el vacío en el que se mueven. El No-Ser existe como vacío. Todo fenómeno —incluyendo el alma, los dioses y el pensamiento— es combinación mecánica de átomos."
+        },
+        {
+          "filosofo": "democrito",
+          "tesis": "Átomos y vacío (sistematización completa)",
+          "argumento": "Los átomos difieren en forma, tamaño, orden y posición, pero no en cualidades intrínsecas: son todos de la misma materia. Las cualidades sensibles —color, sabor, calor— existen solo por convención (nómoi). En realidad, solo átomos y vacío: la primera formulación del programa reduccionista de la ciencia."
+        }
+      ]
+    },
+    {
+      "id": "movimiento",
+      "numero": "02",
+      "titulo": "El Movimiento y el Cambio",
+      "icono": "≋",
+      "pregunta": "¿Es posible el cambio? ¿Cómo explicar que las cosas se transforman si algo debe permanecer?",
+      "descripcion": "El cambio es el fenómeno más inmediato de la experiencia, y sin embargo resulta extraordinariamente difícil de justificar filosóficamente. La polémica entre Heráclito (el cambio es todo) y Parménides (el cambio es imposible) domina el siglo V a.C. y obliga a cada filósofo posterior a tomar partido y articular una solución de compromiso.",
+      "posiciones": [
+        {
+          "filosofo": "heraclito",
+          "tesis": "El cambio es la realidad fundamental",
+          "argumento": "«Todo fluye» (panta rhei). El río nunca es el mismo, y sin embargo sigue siendo el mismo río: la identidad existe dentro del cambio, no a pesar de él. Los opuestos son aspectos del mismo proceso unitario gobernado por el Logos. Sin tensión entre opuestos, el cosmos se disolvería."
+        },
+        {
+          "filosofo": "parmenides",
+          "tesis": "El cambio es lógicamente imposible",
+          "argumento": "Todo cambio implica que algo pasa del No-Ser al Ser, o viceversa. Pero el No-Ser no existe: no puede ser pensado ni dicho sin contradicción. Por tanto el cambio y la generación son lógicamente imposibles. Solo los sentidos engañosos perciben la ilusión del devenir."
+        },
+        {
+          "filosofo": "zenon",
+          "tesis": "Paradojas que demuestran la imposibilidad del movimiento",
+          "argumento": "Aquiles nunca alcanza a la tortuga; la flecha en vuelo está en reposo en cada instante. Estas paradojas muestran que el movimiento genera contradicciones lógicas irresolubles (dividir infinitamente el espacio y el tiempo), apoyando la tesis de Parménides por reducción al absurdo."
+        },
+        {
+          "filosofo": "meliso",
+          "tesis": "El Ser es infinito e inmóvil",
+          "argumento": "Extiende a Parménides con un argumento propio: el Ser no tiene límites espaciales (es infinito, no esférico) ni temporales. No puede moverse ni cambiar porque no hay vacío que lo reciba y no hay nada externo que lo cause. El dolor tampoco existe si el Ser es uno y lleno."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "El cambio es mezcla y separación de elementos eternos",
+          "argumento": "Los cuatro elementos son eternos e inmutables (concesión a Parménides), pero se combinan y separan bajo la acción cíclica del Amor (unión) y la Discordia (separación). El cambio observable es real: afecta a las mezclas, no a los elementos mismos. Un compromiso brillante entre Heráclito y Parménides."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "El movimiento es iniciado por el Nous",
+          "argumento": "El cosmos comenzó en reposo como mezcla homogénea. El Nous, único y puro, inició un movimiento de rotación que fue separando gradualmente los ingredientes. El movimiento necesita una causa inteligente y exterior: es la primera vez en la filosofía que se invoca explícitamente una mente como principio causal."
+        },
+        {
+          "filosofo": "leucipo",
+          "tesis": "El movimiento es eterno, mecánico y necesario",
+          "argumento": "Los átomos se mueven eternamente en el vacío sin necesidad de causa externa. El vacío —el No-Ser— existe: este fue el golpe decisivo contra Parménides. El movimiento no requiere explicación causal: es la condición primitiva. Todo sucede «según la necesidad», sin azar ni propósito."
+        }
+      ]
+    },
+    {
+      "id": "alma",
+      "numero": "03",
+      "titulo": "El Alma y la Vida",
+      "icono": "◌",
+      "pregunta": "¿Qué es el alma? ¿Es material? ¿Puede sobrevivir al cuerpo?",
+      "descripcion": "La psicología presocrática es inseparable de la cosmología: el alma está hecha del mismo material que el universo. Hay una progresión fascinante desde los planteamientos materialistas de los milesios hasta el dualismo de Anaxágoras y la inmortalidad del alma pitagórica. El debate anticipa toda la filosofía de la mente posterior.",
+      "posiciones": [
+        {
+          "filosofo": "tales",
+          "tesis": "El alma es el principio del movimiento espontáneo",
+          "argumento": "Tales afirmó que el imán tiene alma porque mueve al hierro. Si el alma es lo que se mueve a sí mismo y mueve a otros, entonces el universo podría estar lleno de almas (hilozoísmo). Esta posición borra la frontera entre lo animado y lo inanimado: toda la materia está viva."
+        },
+        {
+          "filosofo": "anaximenes",
+          "tesis": "El alma es el aire que sostiene el cuerpo",
+          "argumento": "«Así como nuestra alma, que es aire, nos sostiene, también el aliento y el aire rodean todo el cosmos». El alma es el mismo principio que cohesiona el universo, solo que en escala humana. Morir es que el aire abandone el cuerpo y se disuelva en el aire cósmico."
+        },
+        {
+          "filosofo": "heraclito",
+          "tesis": "El alma seca e ígnea es la más sabia",
+          "argumento": "«El alma seca es la más sabia y la mejor». El alma participa del Logos universal en su estado más puro (ígneo, seco). La borrachera y el exceso de humedad embrutecen el alma porque la alejan del Logos cósmico. El sabio es el que alinea su alma con la razón universal."
+        },
+        {
+          "filosofo": "pitagoras",
+          "tesis": "El alma es inmortal y se reencarna",
+          "argumento": "El alma (psyché) es radicalmente distinta del cuerpo y lo trasciende. Tras la muerte se reencarna en otros cuerpos —humanos, animales, incluso vegetales— en una serie de ciclos hasta purificarse lo suficiente para liberarse. La filosofía, las matemáticas y las reglas de vida pitagóricas son los instrumentos de purificación."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "El alma es un daimón exiliado que debe purificarse",
+          "argumento": "Los daimones son seres divinos que, por crímenes rituales (derramar sangre, comer carne), son exiliados del mundo divino y reencarnados durante 30.000 años en formas de vida sucesivas. El propio Empédocles se identifica como tal daimón en tránsito hacia la divinidad."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "El Nous es separado, puro y genuinamente inmaterial",
+          "argumento": "El Nous (mente) es la única sustancia que no está mezclada con ninguna otra: si lo estuviera, no podría conocer ni gobernar todo lo demás. Es infinito, autónomo y controla todo lo que tiene alma. Es la primera aproximación filosófica a un principio mental verdaderamente distinto de la materia."
+        },
+        {
+          "filosofo": "democrito",
+          "tesis": "El alma es átomos esféricos e ígneos, mortal",
+          "argumento": "El alma está compuesta de átomos esféricos —los más móviles, similares a los del fuego— distribuidos por todo el cuerpo intercalados con los corporales. El pensamiento es movimiento de esos átomos. No hay inmortalidad: cuando los átomos del alma se dispersan en la muerte, el alma perece con el cuerpo."
+        }
+      ]
+    },
+    {
+      "id": "conocimiento",
+      "numero": "04",
+      "titulo": "El Conocimiento",
+      "icono": "◎",
+      "pregunta": "¿Cómo conocemos la realidad? ¿Podemos fiarnos de los sentidos?",
+      "descripcion": "La epistemología presocrática emerge de una tensión fundamental: los sentidos muestran un mundo cambiante y múltiple, pero la razón descubre estructuras eternas e invisibles. La desconfianza en los sentidos —que culmina en el radicalismo de Parménides— abre la pregunta central de toda la filosofía posterior: ¿qué relación hay entre apariencia y realidad?",
+      "posiciones": [
+        {
+          "filosofo": "jenofanes",
+          "tesis": "Todo conocimiento humano es conjetural",
+          "argumento": "«Los dioses no han revelado todo a los mortales desde el principio; buscando, los hombres descubren con el tiempo lo mejor». Nadie puede conocer la verdad completa sobre los dioses ni sobre el cosmos. Los dioses homéricos son proyecciones antropomórficas: si los bueyes tuvieran dioses, los dibujarían como bueyes. El primer falibilismo de la historia."
+        },
+        {
+          "filosofo": "heraclito",
+          "tesis": "El Logos es accesible a la razón, inaccesible a los sentidos",
+          "argumento": "«Los ojos y los oídos son malos testigos para quienes tienen almas bárbaras». El Logos es común a todos pero la mayoría vive como si tuviera una sabiduría privada. Solo quien escucha el Logos —la razón universal— comprende la unidad de los opuestos que los sentidos presentan como separados e irreconciliables."
+        },
+        {
+          "filosofo": "parmenides",
+          "tesis": "Solo la razón alcanza la verdad; los sentidos engañan radicalmente",
+          "argumento": "El camino de la Verdad (aletheia) es el de la razón pura: el Ser es, el No-Ser no es —y no hay tercera opción. El camino de la Opinión (doxa) es el de los mortales que confían en sentidos engañosos y perciben cambio, multiplicidad y generación donde solo existe el Ser eterno e inmóvil. La primera distinción explícita entre verdad y apariencia."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "Los sentidos son instrumentos limitados pero legítimos",
+          "argumento": "Cada órgano sensorial percibe su objeto propio mediante poros que dejan pasar eflujos del tamaño correspondiente. El conocimiento surge de la semejanza: lo semejante conoce lo semejante (el fuego percibe el fuego). Los sentidos son limitados e incompletos, pero no radicalmente engañosos: hay que usarlos todos juntos y con juicio."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "Los sentidos son insuficientes; el Nous conoce todo",
+          "argumento": "«Por la debilidad de los sentidos no somos capaces de juzgar la verdad». El ejemplo decisivo: no vemos cómo la nieve gradualmente se vuelve negra mezclándose con la tierra, aunque sucede. El Nous, al estar mezclado con nada, conoce y gobierna todo. El conocimiento humano es una aproximación imperfecta a ese conocimiento total."
+        },
+        {
+          "filosofo": "democrito",
+          "tesis": "Dos tipos de conocimiento: legítimo (razón) y bastardo (sentidos)",
+          "argumento": "El conocimiento «bastardo» usa los sentidos y produce propiedades convencionales: color, sabor, olor, calor. El conocimiento «legítimo» usa la razón y alcanza los átomos y el vacío —la realidad verdadera. Primera distinción explícita y sistemática entre ciencia (propiedades primarias) y percepción sensorial (propiedades secundarias). Locke y Galileo la repetirán 2000 años después."
+        }
+      ]
+    },
+    {
+      "id": "cosmos",
+      "numero": "05",
+      "titulo": "El Cosmos",
+      "icono": "⊙",
+      "pregunta": "¿Cómo surgió el universo? ¿Tiene estructura racional? ¿Es eterno o tiene principio?",
+      "descripcion": "La cosmología presocrática sustituye la teogonía mítica (origen del cosmos por generación divina) por modelos racionales basados en procesos naturales. Cada pensador propone un mecanismo distinto para explicar cómo surgió el orden observable del caos primordial, anticipando conceptos que solo reaparecerán en Galileo, Kepler y la cosmología del siglo XX.",
+      "posiciones": [
+        {
+          "filosofo": "anaximandro",
+          "tesis": "El cosmos surge por separación de opuestos del ápeiron",
+          "argumento": "Del ápeiron se separa un germen de lo caliente y lo frío. Lo caliente envuelve lo frío como corteza; la corteza se rompe en anillos de fuego envueltos en bruma (los astros son agujeros en esa bruma). La Tierra es un cilindro que flota libremente en el centro sin apoyo: primera vez que se rechaza la necesidad de un sustrato sólido debajo del mundo."
+        },
+        {
+          "filosofo": "anaximenes",
+          "tesis": "El cosmos surge por rarefacción y condensación del aire",
+          "argumento": "Un único mecanismo explica toda la diversidad: el aire que se rarifica produce fuego; el que se condensa forma nubes, agua, tierra y piedra. La Tierra es plana y flota sobre aire. Los astros son placas de fuego que giran alrededor (no debajo) de la Tierra. Economía explicativa máxima."
+        },
+        {
+          "filosofo": "pitagoras",
+          "tesis": "El cosmos es un orden matemático; el número es su principio",
+          "argumento": "La harmonía del cosmos es numérica: los intervalos musicales, las distancias planetarias, las proporciones geométricas obedecen razones numéricas. Los pitagóricos fueron los primeros en llamar al universo «kosmos» (orden bello). Propusieron que la Tierra, el Sol y los planetas orbitaban un Fuego Central —anticipando el heliocentrismo en 2000 años."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "El cosmos es un ciclo eterno sin principio ni fin",
+          "argumento": "El cosmos oscila entre dos estados extremos: el Sphairos (máxima unidad bajo el Amor) y la dispersión total (bajo la Discordia). El mundo actual es una fase intermedia en ese ciclo eterno. No hay creación ni destrucción definitiva: el ciclo se repite infinitamente, y cada vuelta produce mundos similares pero no idénticos."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "El cosmos surge de un vórtice iniciado por el Nous",
+          "argumento": "El cosmos comenzó como mezcla homogénea en reposo. El Nous inició un movimiento de rotación que fue separando gradualmente los ingredientes. El movimiento se propagó hacia afuera: los astros son piedras ígneas arrancadas de la Tierra por la rotación. El Sol es una piedra incandescente más grande que el Peloponeso. Primera explicación mecánica con causa inteligente."
+        },
+        {
+          "filosofo": "leucipo",
+          "tesis": "Hay infinitos cosmos, que surgen y mueren por vórtices atómicos",
+          "argumento": "No hay un solo cosmos sino infinitos mundos que se forman continuamente cuando átomos que giran en un vórtice crean una membrana exterior y luego una concentración central. Los mundos nacen y mueren sin diseño ni propósito. No hay un origen ni un fin del cosmos en singular: solo la producción y destrucción continua de mundos particulares."
+        }
+      ]
+    },
+    {
+      "id": "unidad",
+      "numero": "06",
+      "titulo": "Unidad y Multiplicidad",
+      "icono": "∴",
+      "pregunta": "¿Cómo puede existir la pluralidad si la realidad es fundamentalmente una?",
+      "descripcion": "La tensión entre el Uno y los Muchos es quizás el problema más abstracto y fundamental de la filosofía presocrática. Si todo tiene un único principio, ¿cómo explicar la diversidad? Si hay muchas cosas, ¿cómo pueden todas ser reales sin que su relación con el Uno genere contradicción? Este problema conecta directamente con la lógica y la ontología, y anticipa debates que continúan en la filosofía analítica contemporánea.",
+      "posiciones": [
+        {
+          "filosofo": "tales",
+          "tesis": "La multiplicidad es real pero reducible a una sustancia",
+          "argumento": "Todo es agua. La diversidad de formas es agua en distintos estados o combinaciones. El monismo materialista afirma que la multiplicidad es real pero derivada: hay una sola sustancia fundamental, y la pluralidad son sus modos de manifestarse. La unidad está debajo de la diversidad, no la elimina."
+        },
+        {
+          "filosofo": "heraclito",
+          "tesis": "Los opuestos son aspectos del mismo proceso unitario",
+          "argumento": "«El camino hacia arriba y hacia abajo son el mismo». Lo que parece múltiple y opuesto —día/noche, vida/muerte, guerra/paz— son momentos de un mismo proceso unitario gobernado por el Logos. La unidad no elimina la multiplicidad: la contiene y la trasciende. El Logos es precisamente la ley de la unidad en la diversidad."
+        },
+        {
+          "filosofo": "parmenides",
+          "tesis": "La multiplicidad es lógicamente imposible",
+          "argumento": "Si hubiera muchas cosas, estarían separadas entre sí por el No-Ser (el vacío entre ellas). Pero el No-Ser no existe. Por tanto no puede haber separación ni multiplicidad real. El Ser es absolutamente uno, continuo, homogéneo, sin partes y sin vacío interno. La pluralidad percibida es ilusión radical de los sentidos."
+        },
+        {
+          "filosofo": "zenon",
+          "tesis": "Paradojas que demuestran la imposibilidad de la pluralidad",
+          "argumento": "Si hay muchas cosas, cada una es a la vez infinitamente grande (pues tiene infinitas partes) e infinitamente pequeña (si las partes no tienen magnitud). Además, las muchas cosas son exactamente tantas cuantas son, y a la vez infinitas. La pluralidad genera contradicciones lógicas: refuerza a Parménides por el absurdo."
+        },
+        {
+          "filosofo": "empedocles",
+          "tesis": "Cuatro eternidades + dos fuerzas = pluralidad real explicada",
+          "argumento": "Compromiso elegante: cuatro elementos eternos e inmutables (concesión a Parménides) cuya mezcla en proporciones variables produce toda la diversidad observable. La pluralidad es real, no ilusoria. Los elementos no devienen los unos en los otros; solo cambian sus proporciones en las mezclas."
+        },
+        {
+          "filosofo": "anaxagoras",
+          "tesis": "Todo contiene una porción de todo: la pluralidad es irreducible",
+          "argumento": "Para que la carne pueda surgir del pan que comemos, la semilla de la carne debe estar ya en el pan. Por tanto hay una porción de cada cosa en cada cosa. La multiplicidad es absolutamente real: no hay dos cosas idénticas porque las mezclas son infinitamente variadas. Solo el Nous es simple y uno."
+        },
+        {
+          "filosofo": "democrito",
+          "tesis": "Infinitos átomos del mismo material = unidad en la pluralidad",
+          "argumento": "La solución más elegante: hay infinitos átomos de infinitas formas, tamaños y posiciones —la pluralidad es real y explicada—, pero todos son del mismo material indeterminado. Unidad en el nivel del sustrato, infinita diversidad en el nivel de las configuraciones. El programa reduccionista moderno en embrión."
+        }
+      ]
+    }
+  ]
+}

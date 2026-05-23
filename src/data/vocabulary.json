@@ -1,0 +1,134 @@
+{
+  "terminos": [
+    {
+      "id": "muthos",
+      "termino": "Muthos",
+      "griego": "μῦθος",
+      "transliteracion": "mŷthos",
+      "significado_literal": "relato, narración, palabra",
+      "definicion": "Relato tradicional de carácter sagrado que explica el origen del mundo y de los dioses mediante acciones de personajes divinos o heroicos. En Homero y Hesíodo, el muthos es la forma de conocimiento dominante: cada fenómeno natural tiene una causa personal y divina. Los presocráticos operaron el tránsito del muthos al logos, sustituyendo la narración sagrada por la explicación racional.",
+      "contexto": "Central en la sección 'Del Mito al Logos'. Se opone directamente al logos como modo de conocimiento. Hesíodo sistematizó el muthos en su Teogonía para explicar el origen del cosmos.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "scholé",
+      "termino": "Scholé",
+      "griego": "σχολή",
+      "transliteracion": "skholḗ",
+      "significado_literal": "ocio, tiempo libre, descanso",
+      "definicion": "El ocio o tiempo libre del trabajo manual y las preocupaciones materiales, condición previa indispensable para la investigación intelectual desinteresada. Aristóteles identificó la scholé como la madre de la filosofía: solo las ciudades que habían alcanzado la prosperidad suficiente para liberar a algunos ciudadanos del trabajo podían producir pensadores filosóficos. La palabra 'escuela' en todas las lenguas europeas deriva de scholé.",
+      "contexto": "Condición social que explica por qué la filosofía surgió en las prósperas ciudades jonias del siglo VI a.C. y no en culturas más pobres.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "dasmós",
+      "termino": "Dasmós",
+      "griego": "δασμός",
+      "transliteracion": "dasmós",
+      "significado_literal": "reparto, distribución, tributo",
+      "definicion": "En el mundo mítico homérico, la distribución de competencias y dominios entre los dioses principales: Zeus gobierna el cielo, Poseidón el mar, Hades el inframundo. El orden del cosmos mítico no es una ley natural inmanente sino el resultado de este reparto convencional entre potencias divinas personales. Los presocráticos sustituyeron el dasmós por leyes naturales universales.",
+      "contexto": "Explica el modelo mítico de gobierno del cosmos que los presocráticos superaron. El dasmós divino es el antecedente mítico de la díke cósmica de Anaximandro.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "aition",
+      "termino": "Aition",
+      "griego": "αἴτιον",
+      "transliteracion": "aítion",
+      "significado_literal": "causa, razón, responsable",
+      "definicion": "La causa o razón explicativa de un fenómeno. La búsqueda del aition (aitía en Aristóteles) es el objetivo central del pensamiento presocrático: ¿cuál es la causa del cosmos, del cambio, de la vida? Aristóteles sistematizó cuatro tipos de causas (material, formal, eficiente, final) para dar cuenta de toda la causalidad presocrática. La ciencia moderna hereda esta búsqueda de causas naturales en lugar de causas divinas.",
+      "contexto": "El proyecto filosófico completo de los presocráticos puede resumirse como la búsqueda del aition de la naturaleza sin recurrir a voluntades divinas.",
+      "aparece_en": ["context", "philosopher"]
+    },
+    {
+      "id": "polis",
+      "termino": "Polis",
+      "griego": "πόλις",
+      "transliteracion": "pólis",
+      "significado_literal": "ciudad, ciudad-estado",
+      "definicion": "La ciudad-estado griega autónoma: unidad política, social y cultural que fue el marco de toda la vida filosófica antigua. La polis garantizaba la 'publicidad' del saber: el filósofo no era un sacerdote con secretos ocultos, sino un maestro que exponía sus tesis al demos. La diversidad de poleis con constituciones distintas también fomentó la reflexión sobre el nomos (ley convencional) vs. la physis (naturaleza).",
+      "contexto": "Contexto social indispensable para entender el surgimiento de la filosofía. Parménides y Empédocles participaron activamente en la política de sus respectivas ciudades.",
+      "aparece_en": ["context", "philosopher"]
+    },
+    {
+      "id": "physikoi",
+      "termino": "Physikoí",
+      "griego": "φυσικοί",
+      "transliteracion": "physikoí",
+      "significado_literal": "los que estudian la naturaleza",
+      "definicion": "Nombre con que los antiguos denominaban a los filósofos presocráticos: «los que se ocupan de la physis». Aristóteles los llama también «fisiólogos» (physiológoi). Esta denominación captura el proyecto común de todos ellos: investigar la constitución y el origen de la naturaleza mediante causas naturales, sin recurrir a explicaciones mitológicas. La física moderna lleva este nombre.",
+      "contexto": "Término técnico usado por Aristóteles y los doxógrafos para referirse a los presocráticos como grupo, diferenciándolos de los teólogos (poetas míticos) y los sofistas.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "historia",
+      "termino": "Historia (ἱστορία)",
+      "griego": "ἱστορία",
+      "transliteracion": "historía",
+      "significado_literal": "indagación, investigación, búsqueda",
+      "definicion": "En su sentido griego original, la historia es una investigación o indagación activa sobre los hechos o la naturaleza de las cosas, no simplemente un relato del pasado. Herodoto inicia sus Historias con la palabra historia en este sentido: «la exposición de la investigación de Herodoto». Heráclito también alude a quienes practican la historia (la investigación) sobre muchas cosas. Los presocráticos son los primeros historiadores en este sentido originario.",
+      "contexto": "Distinción crucial: la historia como indagación racional (historia) se diferencia del mito como relato recibido por tradición. Los presocráticos fundaron ambas tradiciones: la filosófica y la historiográfica.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "xynon",
+      "termino": "Xynon",
+      "griego": "ξυνόν",
+      "transliteracion": "xynón",
+      "significado_literal": "lo común, lo compartido, lo público",
+      "definicion": "En Heráclito, lo común o compartido es el Logos mismo: la ley universal que es accesible a todos mediante la razón pero que la mayoría ignora porque prefieren seguir sus propios pensamientos privados. «Es necesario seguir lo que es común (xynon), pero aunque el Logos es común, la mayoría vive como si tuviera una sabiduría propia» (DK 22 B 2). El xynon se opone al idion (lo privado, individual).",
+      "contexto": "Concepto heraclíteo que articula la relación entre el Logos universal y la comprensión individual. Está ligado a su crítica de los que 'no escuchan al Logos'.",
+      "aparece_en": ["philosopher"]
+    },
+    {
+      "id": "nomos",
+      "termino": "Nomos",
+      "griego": "νόμος",
+      "transliteracion": "nómos",
+      "significado_literal": "ley, costumbre, convención",
+      "definicion": "La ley o convención humana, en oposición a la physis (naturaleza). Para Demócrito, las cualidades sensibles como el color, el sabor o el calor existen «por convención» (nomoi) mientras que en realidad solo existen átomos y vacío. La distinción nomos/physis fue central en el pensamiento sofístico posterior y anticipa el debate moderno entre convencionalismo y realismo científico.",
+      "contexto": "Aparece en el famoso fragmento de Demócrito DK 68 B 9: 'Por convención el dulce, por convención el amargo... en realidad, solo los átomos y el vacío'. Opuesto fundamental a physis.",
+      "aparece_en": ["philosopher"]
+    },
+    {
+      "id": "sphairos",
+      "termino": "Sphairos",
+      "griego": "σφαῖρος",
+      "transliteracion": "sphaîros",
+      "significado_literal": "esfera, bola, globo",
+      "definicion": "La Esfera perfecta y divina de Empédocles: el estado de máxima unidad cósmica en el que los cuatro elementos están completamente mezclados bajo el dominio del Amor (Philotes). El Sphairos es una deidad redonda que descansa en la soledad y la bienaventuranza, sin miembros ni movimiento. Representa el polo opuesto al estado de máxima separación bajo la Discordia, y el cosmos actual es una fase intermedia entre ambos extremos.",
+      "contexto": "El Sphairos es el origen y el destino del ciclo cósmico de Empédocles. Como idea filosófica, anticipa el concepto de simetría perfecta y la unidad final del universo.",
+      "aparece_en": ["philosopher"]
+    },
+    {
+      "id": "bios",
+      "termino": "Bios",
+      "griego": "βίος",
+      "transliteracion": "bíos",
+      "significado_literal": "vida, modo de vida, existencia",
+      "definicion": "El modo de vida como expresión de los valores filosóficos. Los pitagóricos practicaban un «bios pitagórico» con reglas estrictas de abstinencia, silencio y purificación del alma. Empédocles describió una escala de «bios» o formas de vida del alma en su reencarnación sucesiva. Para los griegos, la filosofía no era solo una teoría sino una forma de vida (bios) coherente con sus principios.",
+      "contexto": "Central en el pitagorismo como comunidad filosófico-religiosa. El bios filosófico como práctica de vida prefigura los sistemas éticos estoico y epicúreo.",
+      "aparece_en": ["philosopher"]
+    },
+    {
+      "id": "theogonia",
+      "termino": "Teogonía",
+      "griego": "θεογονία",
+      "transliteracion": "theogonía",
+      "significado_literal": "origen y generación de los dioses",
+      "definicion": "El relato del origen y genealogía de los dioses, paradigmatizado por la Teogonía de Hesíodo (c. 700 a.C.). La Teogonía explica el cosmos mediante matrimonios y generaciones entre potencias divinas (Caos, Gea, Urano, Cronos, Zeus...), construyendo una genealogía que da lugar al orden actual. Los presocráticos reemplazaron la teogonía por la cosmogonía racional: el cosmos surge de principios naturales, no de generaciones divinas.",
+      "contexto": "El modelo teogónico de Hesíodo es el punto de partida que los presocráticos superaron. La transición de la teogonía a la cosmogonía filosófica es el giro fundamental del siglo VI a.C.",
+      "aparece_en": ["context"]
+    },
+    {
+      "id": "doxografia",
+      "termino": "Doxografía",
+      "griego": "δοξογραφία",
+      "transliteracion": "doxographía",
+      "significado_literal": "escritura de opiniones",
+      "definicion": "El género literario antiguo que recopila y expone las opiniones (doxai) de los filósofos sobre cuestiones físicas, cosmológicas y éticas. Teofrastro (discípulo de Aristóteles) inauguró la tradición doxográfica con su obra Sobre las opiniones de los físicos. A través de doxógrafos posteriores (Aecio, Simplicio, Hipólito, Diógenes Laercio) conservamos la mayor parte de nuestro conocimiento sobre los presocráticos, ya que sus obras originales se han perdido casi en su totalidad.",
+      "contexto": "Todas las fuentes primarias del proyecto son en última instancia doxográficas: no tenemos los textos originales de la mayoría de los presocráticos, sino testimonios y citas de autores posteriores.",
+      "aparece_en": ["context", "bibliography"]
+    }
+  ]
+}

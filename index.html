@@ -8,9 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Noto+Serif:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/d3@7/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
@@ -331,6 +333,16 @@
       border-radius: var(--radius-full);
       font-size: 0.72rem;
       color: var(--text-secondary);
+    }
+    .phil-tag-link {
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      font-family: inherit;
+    }
+    .phil-tag-link:hover {
+      background: rgba(212,175,55,0.15);
+      border-color: var(--color-gold);
+      color: var(--color-gold);
     }
 
     /* Tab content */
@@ -876,10 +888,153 @@
     .anim-fade { animation: fadeIn 0.35s ease both; }
     .anim-slide { animation: slideIn 0.3s ease both; }
 
+    /* ===== MOBILE NAV ===== */
+    .mobile-topbar {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 56px;
+      background: linear-gradient(135deg, #111d38 0%, #1A2744 100%);
+      border-bottom: 1px solid var(--border-color);
+      align-items: center; justify-content: space-between;
+      padding: 0 16px;
+    }
+    .mobile-topbar-title {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 700; color: var(--color-cream); letter-spacing: 0.05em;
+    }
+    .hamburger-btn {
+      background: none; border: 1px solid var(--border-color);
+      color: var(--color-cream); cursor: pointer;
+      width: 40px; height: 40px; border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; transition: all var(--transition);
+    }
+    .hamburger-btn:hover { border-color: var(--color-gold); color: var(--color-gold); }
+    .nav-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 149;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(2px);
+    }
+    .nav-backdrop.open { display: block; }
+    .nav-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 150;
+      width: min(300px, 85vw);
+      background: linear-gradient(180deg, #111d38 0%, #1A2744 60%, #0f1928 100%);
+      border-right: 1px solid var(--border-color);
+      transform: translateX(-100%); transition: transform 0.28s ease;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer-close {
+      position: absolute; top: 14px; right: 14px;
+      background: none; border: 1px solid var(--border-color);
+      color: var(--text-secondary); cursor: pointer;
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; transition: all var(--transition);
+    }
+    .nav-drawer-close:hover { border-color: var(--color-terra); color: var(--color-terra); }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 900px) {
       .nav { display: none; }
-      .main { margin-left: 0; padding: 20px 16px; }
+      .mobile-topbar { display: flex; }
+      .main { margin-left: 0; padding: 76px 16px 24px; }
+    }
+
+    /* ===== HISTORICAL CONTEXT ===== */
+    .context-hero {
+      background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl); padding: 40px 48px;
+      margin-bottom: 40px; position: relative; overflow: hidden;
+    }
+    .context-hero::before {
+      content: 'μῦθος → λόγος';
+      position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-greek); font-size: 5rem; font-weight: 700;
+      color: var(--color-gold); opacity: 0.06; white-space: nowrap;
+      pointer-events: none; letter-spacing: 0.1em;
+    }
+    .context-section {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 32px 36px;
+      margin-bottom: 24px;
+    }
+    .context-section-num {
+      font-size: 0.7rem; color: var(--color-gold); letter-spacing: 0.15em;
+      text-transform: uppercase; margin-bottom: 8px; font-weight: 600;
+    }
+    .context-section-title {
+      font-family: var(--font-display); font-size: 1.35rem;
+      color: var(--color-cream); margin-bottom: 16px;
+    }
+    .context-section-body {
+      font-size: 0.92rem; line-height: 1.85; color: var(--text-primary);
+    }
+    .context-section-body strong { color: var(--color-terra-light); font-weight: 600; }
+    .context-section-body em { color: var(--color-gold-light); font-style: italic; }
+    .context-timeline-strip {
+      display: flex; gap: 0; margin: 32px 0;
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .context-era {
+      flex: 1; padding: 16px 20px; text-align: center;
+      background: var(--bg-card);
+    }
+    .context-era + .context-era { border-left: 1px solid var(--border-color); }
+    .context-era-label { font-size: 0.7rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .context-era-title { font-family: var(--font-display); font-size: 1rem; color: var(--color-cream); margin-bottom: 4px; }
+    .context-era-date { font-size: 0.75rem; color: var(--color-gold); }
+
+    /* ===== MAP ===== */
+    .map-container {
+      border-radius: var(--radius-xl); overflow: hidden;
+      border: 1px solid var(--border-color); margin-bottom: 28px;
+      height: 480px; position: relative;
+    }
+    #philosophers-map { width: 100%; height: 100%; }
+    .map-legend {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 24px;
+    }
+    .map-legend-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; color: var(--text-secondary);
+    }
+    .map-legend-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .map-phil-list {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .map-phil-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 16px 20px;
+      cursor: pointer; transition: all var(--transition);
+    }
+    .map-phil-card:hover { border-color: var(--border-color-strong); transform: translateY(-2px); }
+    .map-phil-card-name { font-family: var(--font-display); font-size: 1rem; color: var(--color-cream); margin-bottom: 4px; }
+    .map-phil-card-city { font-size: 0.8rem; color: var(--text-secondary); }
+    .map-phil-card-modern { font-size: 0.75rem; color: var(--color-gold); margin-top: 2px; }
+
+    /* ===== CONCEPTOS (merged search + glossary) ===== */
+    .conceptos-tabs {
+      display: flex; gap: 4px; margin-bottom: 28px;
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 4px;
+    }
+    .conceptos-tab {
+      flex: 1; padding: 10px 16px; border-radius: calc(var(--radius-lg) - 2px);
+      background: none; border: none; color: var(--text-secondary);
+      cursor: pointer; font-family: var(--font-body); font-size: 0.88rem;
+      font-weight: 500; transition: all var(--transition);
+    }
+    .conceptos-tab.active {
+      background: var(--bg-secondary); color: var(--color-cream);
+      box-shadow: inset 0 0 0 1px var(--border-color);
     }
 
     /* ===== DIVIDER ===== */
@@ -1059,6 +1214,507 @@
       cursor: pointer; transition: all var(--transition);
     }
     .glossary-phil-tag:hover { color: var(--text-primary); border-color: var(--border-color-strong); }
+
+    /* ===== NAV GROUP LABELS ===== */
+    .nav-group-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-secondary);
+      padding: 16px 20px 4px; opacity: 0.55;
+    }
+
+    /* ===== HERMENEUTIC NOTE ===== */
+    .hermeneutic-note {
+      margin-top: 24px;
+      background: rgba(192,98,47,0.06);
+      border: 1px solid rgba(192,98,47,0.25);
+      border-radius: var(--radius-lg); padding: 22px 24px;
+    }
+    .hermeneutic-header {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    }
+    .hermeneutic-icon { color: var(--color-terra-light); font-size: 1rem; }
+    .hermeneutic-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--color-terra-light);
+    }
+    .hermeneutic-fragment {
+      font-family: var(--font-greek); font-style: italic;
+      color: var(--color-cream); font-size: 0.9rem; line-height: 1.6;
+      border-left: 3px solid rgba(192,98,47,0.5);
+      padding-left: 14px; margin-bottom: 18px;
+    }
+    .hermeneutic-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--color-terra-light);
+      margin-bottom: 6px; margin-top: 14px;
+    }
+    .hermeneutic-text {
+      font-size: 0.84rem; color: var(--text-secondary); line-height: 1.75;
+    }
+
+    /* ===== FUENTES SECTION ===== */
+    .fuentes-alert {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: rgba(155,89,182,0.08); border: 1px solid rgba(155,89,182,0.25);
+      border-radius: var(--radius-md); padding: 14px 18px;
+      font-size: 0.85rem; color: var(--text-primary); line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .fuentes-alert-icon { color: #9B59B6; font-size: 1.1rem; flex-shrink: 0; }
+    .fuentes-chain {
+      margin-top: 40px; background: var(--bg-card);
+      border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+      padding: 28px 32px;
+    }
+    .fuentes-chain-title {
+      font-family: var(--font-display); font-size: 1rem;
+      color: var(--color-gold-light); margin-bottom: 24px; font-weight: 600;
+    }
+    .fuentes-chain-steps {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0;
+    }
+    .fuentes-chain-step {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .fuentes-chain-dot {
+      width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
+    }
+    .fuentes-chain-step-label {
+      font-weight: 700; font-size: 0.9rem;
+    }
+    .fuentes-chain-step-sub {
+      font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .fuentes-chain-arrow {
+      font-size: 1.1rem; color: var(--border-color-strong);
+      padding: 4px 0 4px 5px;
+    }
+
+    /* ===== PROBLEMAS FILOSÓFICOS ===== */
+    .prob-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .prob-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 24px;
+      text-align: left; cursor: pointer;
+      transition: all var(--transition); font-family: var(--font-body);
+      color: var(--text-primary);
+    }
+    .prob-card:hover { border-color: var(--color-gold); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .prob-card-num {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+      color: var(--text-secondary); margin-bottom: 8px;
+    }
+    .prob-card-icon {
+      font-size: 2rem; color: var(--color-gold); margin-bottom: 10px;
+    }
+    .prob-card-title {
+      font-family: var(--font-display); font-size: 1.15rem;
+      color: var(--color-cream); margin-bottom: 8px;
+    }
+    .prob-card-question {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6;
+      margin-bottom: 14px; font-style: italic;
+    }
+    .prob-card-count {
+      font-size: 0.72rem; color: var(--color-terra-light); font-weight: 600;
+    }
+    .prob-back-btn {
+      background: none; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); color: var(--text-secondary);
+      padding: 8px 16px; cursor: pointer; font-family: var(--font-body);
+      font-size: 0.82rem; margin-bottom: 28px; transition: all var(--transition);
+    }
+    .prob-back-btn:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .prob-detail-header {
+      display: flex; align-items: flex-start; gap: 20px; margin-bottom: 16px;
+    }
+    .prob-detail-num {
+      font-size: 2.5rem; font-family: var(--font-display);
+      color: var(--color-gold); opacity: 0.4; flex-shrink: 0; line-height: 1;
+    }
+    .prob-detail-title {
+      font-family: var(--font-display); font-size: 1.6rem;
+      color: var(--color-cream); margin-bottom: 6px;
+    }
+    .prob-detail-question {
+      font-size: 0.9rem; color: var(--text-secondary); font-style: italic;
+    }
+    .prob-detail-desc {
+      font-size: 0.88rem; color: var(--text-secondary); line-height: 1.75;
+      margin-bottom: 12px;
+      padding: 14px 18px; background: var(--bg-card);
+      border-radius: var(--radius-md); border: 1px solid var(--border-color);
+    }
+    .prob-detail-count {
+      font-size: 0.75rem; color: var(--color-gold); font-weight: 600;
+      letter-spacing: 0.06em; margin-bottom: 24px;
+    }
+    .prob-positions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .prob-position-card {
+      background: var(--bg-card); border: 1px solid;
+      border-radius: var(--radius-lg); padding: 18px 20px;
+      transition: box-shadow var(--transition);
+    }
+    .prob-position-card:hover { box-shadow: var(--shadow-md); }
+    .prob-position-header {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .prob-position-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .prob-position-name {
+      background: none; border: none; cursor: pointer; font-family: var(--font-display);
+      font-size: 0.95rem; font-weight: 600; text-decoration: underline;
+    }
+    .prob-position-name:hover { opacity: 0.8; }
+    .prob-position-school {
+      font-size: 0.7rem; color: var(--text-secondary); margin-left: auto;
+    }
+    .prob-position-tesis {
+      font-weight: 600; color: var(--color-gold-light);
+      font-size: 0.88rem; margin-bottom: 8px;
+    }
+    .prob-position-arg {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7;
+    }
+
+    /* ===== COMPARADOR ===== */
+    .comp-picker {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    }
+    .comp-pill {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: transparent; color: var(--text-secondary);
+      cursor: pointer; transition: all var(--transition);
+      font-family: var(--font-body); font-size: 0.82rem;
+    }
+    .comp-pill:hover:not(:disabled) { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .comp-pill:disabled { opacity: 0.35; cursor: not-allowed; }
+    .comp-pill.selected { font-weight: 600; }
+    .comp-pill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .comp-hint {
+      font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 28px;
+    }
+    .comp-table-wrap {
+      overflow-x: auto; border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+    .comp-table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .comp-table th, .comp-table td {
+      padding: 13px 18px; text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .comp-th-dim {
+      background: var(--bg-secondary); color: var(--text-secondary);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; width: 180px; min-width: 140px;
+    }
+    .comp-th-phil {
+      background: var(--bg-card);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .comp-th-phil { vertical-align: top; }
+    .comp-th-name { font-family: var(--font-display); font-size: 1rem; display: block; }
+    .comp-th-school { font-size: 0.7rem; color: var(--text-secondary); display: block; }
+    .comp-td-label {
+      background: var(--bg-secondary); color: var(--text-secondary);
+      font-size: 0.78rem; font-weight: 600; vertical-align: top;
+    }
+    .comp-td-value {
+      background: var(--bg-card); color: var(--text-primary);
+      vertical-align: top; line-height: 1.5;
+    }
+    .comp-tr-even .comp-td-label { background: rgba(255,255,255,0.02); }
+    .comp-tr-even .comp-td-value { background: rgba(255,255,255,0.02); }
+
+    /* ===== RECEPCIÓN E INFLUENCIA ===== */
+    .recep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px; margin-top: 8px;
+    }
+    .recep-card {
+      background: var(--bg-card); border: 1px solid;
+      border-radius: var(--radius-lg); padding: 18px 20px;
+      transition: box-shadow var(--transition);
+    }
+    .recep-card:hover { box-shadow: var(--shadow-md); }
+    .recep-card-header {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .recep-phil-name {
+      background: none; border: none; cursor: pointer;
+      font-family: var(--font-display); font-size: 1rem;
+      font-weight: 700; text-decoration: underline;
+    }
+    .recep-phil-name:hover { opacity: 0.8; }
+    .recep-arrow { color: var(--color-gold); font-size: 1rem; }
+    .recep-receptor {
+      font-family: var(--font-display); font-size: 0.95rem;
+      color: var(--color-cream); font-weight: 600;
+    }
+    .recep-area {
+      margin-left: auto; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-secondary);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full); padding: 2px 8px;
+    }
+    .recep-conexion {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.7;
+    }
+    @media (max-width: 600px) {
+      .prob-grid { grid-template-columns: 1fr; }
+      .prob-positions-grid { grid-template-columns: 1fr; }
+      .recep-grid { grid-template-columns: 1fr; }
+      .comp-table { font-size: 0.78rem; }
+    }
+
+    /* ===== VOCABULARY SECTION ===== */
+    .vocab-term-card { border-color: rgba(192,98,47,0.18); }
+    .vocab-term-card:hover { border-color: rgba(192,98,47,0.4); }
+    .vocab-intro-note {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: rgba(192,98,47,0.07); border: 1px solid rgba(192,98,47,0.2);
+      border-radius: var(--radius-md); padding: 12px 16px;
+      font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6;
+    }
+    .vocab-intro-icon { color: var(--color-terra-light); flex-shrink: 0; font-size: 1rem; }
+    .vocab-context-note {
+      font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;
+      border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 10px;
+    }
+    .vocab-context-label { font-weight: 600; color: var(--color-terra-light); }
+    .vocab-aparece-en { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .vocab-aparece-badge {
+      padding: 2px 10px; border-radius: var(--radius-full);
+      font-size: 0.7rem; background: rgba(192,98,47,0.12);
+      border: 1px solid rgba(192,98,47,0.3); color: var(--color-terra-light);
+    }
+
+    /* ===== BIBLIOGRAPHY ===== */
+    .bib-filters {
+      display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
+    }
+    .bib-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .bib-filter-label {
+      font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+    }
+    .bib-filter-btn {
+      padding: 4px 12px; border-radius: var(--radius-full);
+      font-size: 0.78rem; background: transparent;
+      border: 1px solid var(--border-color); color: var(--text-secondary);
+      cursor: pointer; transition: all var(--transition); font-family: var(--font-body);
+    }
+    .bib-filter-btn:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .bib-filter-btn.active { border-color: var(--color-gold); color: var(--color-gold); background: rgba(184,150,62,0.1); }
+    .bib-section-label {
+      font-size: 0.75rem; color: var(--color-gold); letter-spacing: 0.12em;
+      text-transform: uppercase; font-weight: 600; margin-bottom: 16px;
+    }
+    .bib-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px; margin-bottom: 8px;
+    }
+    .bib-card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg); padding: 20px 22px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .bib-card:hover { border-color: var(--border-color-strong); box-shadow: var(--shadow-md); }
+    .bib-card-destacado { border-color: rgba(184,150,62,0.4); }
+    .bib-card-header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .bib-tipo-badge {
+      padding: 2px 9px; border-radius: var(--radius-full);
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .bib-idioma {
+      padding: 2px 7px; border-radius: var(--radius-sm);
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.06); color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .bib-destacado-badge {
+      font-size: 0.68rem; color: var(--color-gold); font-weight: 600; margin-left: auto;
+    }
+    .bib-card-title {
+      font-family: var(--font-display); font-size: 0.98rem;
+      color: var(--color-cream); font-style: italic; line-height: 1.35;
+    }
+    .bib-card-title-es {
+      font-size: 0.82rem; color: var(--text-secondary); font-style: italic;
+    }
+    .bib-card-meta {
+      font-size: 0.75rem; color: var(--color-gold-light); font-weight: 500;
+    }
+    .bib-card-desc {
+      font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; flex: 1;
+    }
+    .bib-card-phils { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .bib-phil-tag {
+      padding: 2px 9px; border-radius: var(--radius-full);
+      font-size: 0.7rem; background: transparent;
+      border: 1px solid; cursor: pointer; transition: all var(--transition);
+      font-family: var(--font-body);
+    }
+    .bib-phil-tag:hover { opacity: 0.8; }
+    .bib-card-link {
+      font-size: 0.78rem; color: var(--color-terra-light);
+      text-decoration: none; font-weight: 500; margin-top: 4px;
+      align-self: flex-start;
+    }
+    .bib-card-link:hover { color: var(--color-gold-light); text-decoration: underline; }
+    .bib-footer {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 28px; padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.78rem; color: var(--text-secondary);
+    }
+    .bib-reset-btn {
+      background: none; border: 1px solid var(--border-color);
+      border-radius: var(--radius-full); color: var(--text-secondary);
+      cursor: pointer; padding: 3px 12px; font-size: 0.75rem;
+      font-family: var(--font-body); transition: all var(--transition);
+    }
+    .bib-reset-btn:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    @media (max-width: 600px) {
+      .bib-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ORACLE CHATBOT ===== */
+    .oracle-wrap {
+      display: flex; flex-direction: column;
+      height: calc(100vh - 120px); max-height: 780px;
+    }
+    .oracle-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+    }
+    .oracle-reset-btn {
+      padding: 7px 18px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-family: var(--font-body); font-size: 0.8rem;
+      cursor: pointer; transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .oracle-reset-btn:hover { border-color: var(--border-color-strong); color: var(--text-primary); }
+    .oracle-messages {
+      flex: 1; overflow-y: auto;
+      padding: 4px 2px 16px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .oracle-message {
+      display: flex; gap: 12px; align-items: flex-end;
+    }
+    .oracle-message.user {
+      flex-direction: row-reverse;
+    }
+    .oracle-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-terra), var(--color-gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 1rem;
+      color: var(--color-cream); flex-shrink: 0;
+    }
+    .oracle-bubble {
+      max-width: 72%; padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      font-size: 0.88rem; line-height: 1.75;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .oracle-message.assistant .oracle-bubble {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+    .oracle-message.user .oracle-bubble {
+      background: var(--color-terra);
+      color: var(--color-cream);
+      border-bottom-right-radius: 4px;
+    }
+    .oracle-thinking {
+      display: flex; gap: 5px; align-items: center;
+      padding: 14px 18px;
+    }
+    .oracle-thinking .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--text-secondary);
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+    .oracle-thinking .dot:nth-child(2) { animation-delay: 0.2s; }
+    .oracle-thinking .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes dotPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+    .oracle-error {
+      background: rgba(192,98,47,0.12);
+      border: 1px solid rgba(192,98,47,0.3);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.83rem; color: var(--color-terra-light);
+      line-height: 1.6;
+    }
+    .oracle-input-row {
+      display: flex; gap: 10px; padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+    .oracle-input {
+      flex: 1; padding: 11px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      color: var(--text-primary); font-family: var(--font-body);
+      font-size: 0.9rem; transition: border-color var(--transition);
+    }
+    .oracle-input:focus { outline: none; border-color: var(--border-color-strong); }
+    .oracle-input::placeholder { color: var(--text-secondary); }
+    .oracle-input:disabled { opacity: 0.5; }
+    .oracle-send-btn {
+      padding: 11px 20px;
+      background: var(--color-terra);
+      border: none; border-radius: var(--radius-md);
+      color: var(--color-cream); font-size: 1.1rem;
+      cursor: pointer; transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .oracle-send-btn:hover:not(:disabled) { background: var(--color-terra-light); }
+    .oracle-send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .oracle-suggestions {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .oracle-suggestion {
+      padding: 5px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      font-size: 0.78rem; color: var(--text-secondary);
+      cursor: pointer; transition: all var(--transition);
+      text-align: left;
+    }
+    .oracle-suggestion:hover { color: var(--text-primary); border-color: var(--border-color-strong); }
   </style>
 </head>
 <body>
@@ -1069,17 +1725,23 @@ const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
 // ===== LOAD JSON DATA =====
 async function loadData() {
-  const [philRes, relRes, schoolsRes, glossaryRes] = await Promise.all([
+  const [philRes, relRes, schoolsRes, glossaryRes, vocabRes, bibRes, probRes] = await Promise.all([
     fetch('src/data/philosophers.json'),
     fetch('src/data/relationships.json'),
     fetch('src/data/schools.json'),
     fetch('src/data/glossary.json'),
+    fetch('src/data/vocabulary.json'),
+    fetch('src/data/bibliography.json'),
+    fetch('src/data/problems.json'),
   ]);
   return {
     philosophers: await philRes.json(),
     relationships: await relRes.json(),
     schools: await schoolsRes.json(),
     glossary: await glossaryRes.json(),
+    vocabulary: await vocabRes.json(),
+    bibliography: await bibRes.json(),
+    problems: await probRes.json(),
   };
 }
 
@@ -1115,72 +1777,128 @@ function highlight(text, query) {
 }
 
 // ===== NAVIGATION COMPONENT =====
-function Navigation({ view, setView, selectedPhil, setSelectedPhil, philosophers }) {
-  const navLinks = [
-    { id: 'home', icon: '⊙', label: 'Inicio' },
-    { id: 'graph', icon: '◎', label: 'Grafo de Relaciones' },
-    { id: 'timeline', icon: '≈', label: 'Línea de Tiempo' },
-    { id: 'quiz', icon: '◈', label: 'Quiz Socrático' },
-    { id: 'search', icon: '⊛', label: 'Búsqueda Conceptual' },
-    { id: 'schools', icon: '◉', label: 'Escuelas' },
-    { id: 'glossary', icon: '◐', label: 'Glosario' },
-  ];
+const NAV_LINKS = [
+  { id: 'home',        icon: '⊙', label: 'Inicio' },
+  { id: 'context',     icon: '※', label: 'Del Mito al Logos',       group: 'Contexto' },
+  { id: 'fuentes',     icon: '◑', label: 'El Problema de las Fuentes' },
+  { id: 'timeline',    icon: '≈', label: 'Línea de Tiempo',          group: 'Explorar' },
+  { id: 'map',         icon: '⊗', label: 'Mapa de Ciudades' },
+  { id: 'schools',     icon: '◉', label: 'Escuelas' },
+  { id: 'graph',       icon: '◎', label: 'Grafo de Relaciones' },
+  { id: 'problemas',   icon: '∴', label: 'Problemas Filosóficos',    group: 'Análisis' },
+  { id: 'comparador',  icon: '⊜', label: 'Comparador' },
+  { id: 'conceptos',   icon: '⊛', label: 'Conceptos y Glosario' },
+  { id: 'recepcion',   icon: '⊞', label: 'Recepción e Influencia',   group: 'Profundizar' },
+  { id: 'quiz',        icon: '◈', label: 'Quiz Socrático' },
+  { id: 'bibliography',icon: '⊡', label: 'Bibliografía' },
+  { id: 'oracle',      icon: '⊕', label: 'Oráculo' },
+];
 
+function NavContent({ view, setView, selectedPhil, setSelectedPhil, philosophers, onClose }) {
+  function navigate(id) {
+    setView(id); setSelectedPhil(null);
+    if (onClose) onClose();
+  }
+  function navigatePhil(p) {
+    setSelectedPhil(p); setView('philosopher');
+    if (onClose) onClose();
+  }
   return (
-    <nav className="nav" role="navigation" aria-label="Navegación principal">
+    <>
       <div className="nav-logo">
         <span className="nav-logo-symbol">α ρ χ</span>
         <div className="nav-logo-title">Arché</div>
         <div className="nav-logo-sub">Filosofía Presocrática</div>
       </div>
-
       <div className="nav-section">
-        {navLinks.map(link => (
-          <button
-            key={link.id}
-            className={`nav-link ${view === link.id && !selectedPhil ? 'active' : ''}`}
-            onClick={() => { setView(link.id); setSelectedPhil(null); }}
-            aria-current={view === link.id && !selectedPhil ? 'page' : undefined}
-          >
-            <span className="nav-link-icon" aria-hidden="true">{link.icon}</span>
-            {link.label}
-          </button>
+        {NAV_LINKS.map((link, i) => (
+          <React.Fragment key={link.id}>
+            {link.group && <div className="nav-group-label">{link.group}</div>}
+            <button
+              className={`nav-link ${view === link.id && !selectedPhil ? 'active' : ''}`}
+              onClick={() => navigate(link.id)}
+              aria-current={view === link.id && !selectedPhil ? 'page' : undefined}
+            >
+              <span className="nav-link-icon" aria-hidden="true">{link.icon}</span>
+              {link.label}
+            </button>
+          </React.Fragment>
         ))}
       </div>
-
       <div className="nav-philosophers">
         <div className="nav-phil-label">Filósofos</div>
         {philosophers.map(p => (
           <button
             key={p.id}
             className={`nav-phil-item ${selectedPhil?.id === p.id ? 'active' : ''}`}
-            onClick={() => { setSelectedPhil(p); setView('philosopher'); }}
+            onClick={() => navigatePhil(p)}
             title={`${p.nombre} — ${p.escuela}`}
           >
-            <span
-              className="nav-phil-dot"
-              style={{ background: getSchoolColor(p.escuela) }}
-              aria-hidden="true"
-            />
+            <span className="nav-phil-dot" style={{ background: getSchoolColor(p.escuela) }} aria-hidden="true" />
             <span className="nav-phil-name">{p.nombre.split(' ')[0]}</span>
             <span className="nav-phil-date">{p.floruit_ac} a.C.</span>
           </button>
         ))}
       </div>
-    </nav>
+    </>
+  );
+}
+
+function Navigation({ view, setView, selectedPhil, setSelectedPhil, philosophers }) {
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <nav className="nav" role="navigation" aria-label="Navegación principal">
+        <NavContent view={view} setView={setView} selectedPhil={selectedPhil} setSelectedPhil={setSelectedPhil} philosophers={philosophers} />
+      </nav>
+
+      {/* Mobile topbar */}
+      <div className="mobile-topbar">
+        <button className="hamburger-btn" onClick={() => setDrawerOpen(true)} aria-label="Abrir menú">
+          ☰
+        </button>
+        <span className="mobile-topbar-title">Arché</span>
+        <button
+          className="hamburger-btn"
+          onClick={() => { setView('home'); setSelectedPhil(null); }}
+          aria-label="Inicio"
+          title="Inicio"
+        >
+          ⊙
+        </button>
+      </div>
+
+      {/* Mobile drawer backdrop */}
+      <div className={`nav-backdrop ${drawerOpen ? 'open' : ''}`} onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+
+      {/* Mobile drawer */}
+      <nav className={`nav-drawer ${drawerOpen ? 'open' : ''}`} role="navigation" aria-label="Menú móvil">
+        <button className="nav-drawer-close" onClick={() => setDrawerOpen(false)} aria-label="Cerrar menú">✕</button>
+        <NavContent view={view} setView={setView} selectedPhil={selectedPhil} setSelectedPhil={setSelectedPhil} philosophers={philosophers} onClose={() => setDrawerOpen(false)} />
+      </nav>
+    </>
   );
 }
 
 // ===== HOME COMPONENT =====
 function Home({ setView, setSelectedPhil, philosophers }) {
   const schools = [...new Set(philosophers.map(p => p.escuela))];
+  const [selectedSchool, setSelectedSchool] = useState(null);
+
+  const visiblePhils = selectedSchool
+    ? philosophers.filter(p => p.escuela === selectedSchool)
+    : philosophers;
+
   const modules = [
     { id: 'graph', icon: '◎', title: 'Grafo de Relaciones', desc: 'Visualiza las conexiones intelectuales entre filósofos: influencias, respuestas y contradicciones en un grafo interactivo D3.', badge: 'D3.js Interactivo' },
     { id: 'timeline', icon: '≈', title: 'Línea de Tiempo', desc: 'Sitúa a cada pensador en su contexto histórico (650–370 a.C.), agrupado por escuela, con zoom y tooltips detallados.', badge: '650–370 a.C.' },
     { id: 'quiz', icon: '◈', title: 'Quiz Socrático', desc: '4 tipos de preguntas: identificación, comparativa, clasificación y completar fragmento. Con retroalimentación inmediata y modo Repaso.', badge: '4 tipos de pregunta' },
     { id: 'search', icon: '⊛', title: 'Buscador de Conceptos', desc: 'Encuentra fragmentos y testimonios por concepto (arché, logos, apeiron…), con resaltado de texto y filtros por escuela.', badge: 'Búsqueda semántica' },
-    { id: 'schools', icon: '◉', title: 'Escuelas Filosóficas', desc: 'Descubre el contexto histórico, la doctrina central y el legacy de cada escuela: Milesios, Eleáticos, Pitagóricos, Pluralistas y Atomistas.', badge: '5 escuelas' },
-    { id: 'glossary', icon: '◐', title: 'Glosario de Conceptos', desc: 'Explora los 15 términos filosóficos griegos fundamentales: ἀρχή, ἄπειρον, λόγος, νοῦς, ἄτομον y más.', badge: '15 términos griegos' },
+    { id: 'schools', icon: '◉', title: 'Escuelas Filosóficas', desc: 'Descubre el contexto histórico, la doctrina central y el legacy de cada escuela: Milesios, Eleáticos, Pitagóricos, Pluralistas, Atomistas y el Monismo Dinámico de Heráclito.', badge: '6 escuelas' },
+    { id: 'glossary', icon: '◐', title: 'Glosario de Conceptos', desc: 'Explora los 33 términos filosóficos griegos fundamentales: ἀρχή, ἄπειρον, λόγος, νοῦς, ἄτομον, πάντα ῥεῖ y más.', badge: '33 términos griegos' },
+    { id: 'oracle', icon: '⊕', title: 'Oráculo Presocrático', desc: 'Chatbot basado en más de 46 fuentes académicas del notebook. Pregunta lo que quieras sobre doctrinas, filósofos, fragmentos o contexto histórico.', badge: 'Powered by NotebookLM' },
   ];
 
   return (
@@ -1192,26 +1910,38 @@ function Home({ setView, setSelectedPhil, philosophers }) {
           Una aproximación universitaria a los fundamentos del pensamiento occidental
         </p>
         <div className="home-schools">
-          {schools.map(s => (
-            <button
-              key={s}
-              className="school-pill"
-              onClick={() => setView('home')}
-              title={`Ver filósofos de la escuela ${s}`}
-            >
-              <span className="school-pill-dot" style={{ background: getSchoolColor(s) }} />
-              {s}
-            </button>
-          ))}
+          {schools.map(s => {
+            const active = selectedSchool === s;
+            const color = getSchoolColor(s);
+            return (
+              <button
+                key={s}
+                className={`school-pill ${active ? 'active' : ''}`}
+                onClick={() => setSelectedSchool(active ? null : s)}
+                title={active ? 'Mostrar todos los filósofos' : `Filtrar por ${s}`}
+                style={active ? {
+                  background: `${color}22`,
+                  borderColor: color,
+                  color,
+                } : {}}
+              >
+                <span className="school-pill-dot" style={{ background: color }} />
+                {s}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <div style={{ marginBottom: 40 }}>
         <p className="section-desc" style={{ textAlign: 'center', marginBottom: 24 }}>
-          {philosophers.length} filósofos — 10 fuentes académicas primarias — Diels-Kranz · Guthrie · Copleston · McKirahan · Gredos
+          {selectedSchool
+            ? <>{visiblePhils.length} filósofo{visiblePhils.length !== 1 ? 's' : ''} de <strong style={{ color: getSchoolColor(selectedSchool) }}>{selectedSchool}</strong> — <button onClick={() => setSelectedSchool(null)} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 'inherit', textDecoration: 'underline', padding: 0 }}>Ver todos</button></>
+            : <>{philosophers.length} filósofos — 46+ fuentes académicas — Diels-Kranz · Guthrie · Copleston · McKirahan · Gredos</>
+          }
         </p>
         <div className="phil-grid">
-          {philosophers.map((p, i) => (
+          {visiblePhils.map((p, i) => (
             <button
               key={p.id}
               className="phil-grid-card"
@@ -1270,15 +2000,48 @@ function Home({ setView, setSelectedPhil, philosophers }) {
 }
 
 // ===== PHILOSOPHER CARD COMPONENT =====
-function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized, toggleMemorize }) {
+const HERMENEUTIC_NOTES = {
+  anaximandro: {
+    fragmento: 'DK 12 B 1 — «…y en donde hay generación para las cosas, en donde también se produce la destrucción según la necesidad; pues se dan mutuamente justicia y reparación por su injusticia, según el orden del tiempo.»',
+    debate: 'Este es probablemente el único fragmento genuino de Anaximandro en prosa filosófica, y el más comentado de toda la tradición presocrática. La palabra clave es díke (justicia): ¿describe un proceso físico de equilibrio entre opuestos, o proyecta una categoría moral sobre la naturaleza? Nietzsche lo tradujo como un proceso trágico de expiación. Heidegger dedicó un ensayo de 50 páginas a esta sola frase (1946). La interpretación dominante hoy (Kahn, McKirahan) es física: los elementos se «compensan» entre sí sin que ninguno domine de forma definitiva, asegurando el equilibrio dinámico del cosmos.',
+    transmision: 'El texto nos llega a través de Simplicio (s. VI d.C.), que cita a Teofrasto, que cita al propio Anaximandro. Son tres eslabones y casi 900 años de distancia entre el original y nuestra fuente más cercana.'
+  },
+  heraclito: {
+    fragmento: 'DK 22 B 1 — «Este Logos, siendo siempre, los hombres son incapaces de comprenderlo, tanto antes de escucharlo como una vez que lo han escuchado por primera vez.»',
+    debate: 'El Logos heraclíteo es intencionalmente ambiguo: puede referirse al discurso del propio Heráclito, a la razón universal, a la ley del cosmos, o a las tres cosas simultáneamente. Charles Kahn argumentó que Heráclito usa la ambigüedad sintáctica del griego de forma deliberada, construyendo frases que se pueden leer en dos niveles a la vez. Los fragmentos sobre el río plantean otro problema: DK 22 B 12, B 49a y B 91 difieren entre sí, y probablemente son reconstrucciones de memoria de autores distintos que intentan capturar una idea del original perdido.',
+    transmision: 'Los fragmentos de Heráclito están dispersos en más de una docena de autores: Platón, Aristóteles, los estoicos (que lo adoptaron como precursor), Plutarco, Clemente de Alejandría, Sexto Empírico. Ninguno tiene el texto completo; todos citan de segunda mano.'
+  },
+  parmenides: {
+    fragmento: 'DK 28 B 2 — «Vamos, yo te diré —y tú recibe el discurso una vez escuchado— cuáles son los únicos caminos de investigación que hay para pensar: el uno, que es y que no puede no ser…»',
+    debate: 'El poema de Parménides es el texto más difícil y más influyente de toda la filosofía presocrática. La distinción entre «el camino del es» y «el camino del no-es» parece simple pero genera problemas filosóficos que se debaten hoy: ¿qué significa exactamente «es»? ¿Existencia? ¿Predicación? ¿Verdad? La interpretación de G. E. L. Owen (1960) —que el ser de Parménides es lógico, no cosmológico— reorientó el campo para siempre. La «tercera vía» (la de la opinión mortal) sigue siendo enigmática: si la cosmología es imposible, ¿por qué Parménides ofrece una?',
+    transmision: 'El poema se conserva en fragmentos extensos gracias a Simplicio (s. VI d.C.), quien los copió porque ya en su época el texto era rarísimo. Sin Simplicio tendríamos quizás el 10% de lo que tenemos. El resto proviene de Platón (que debate con Parménides en el Parménides y el Sofista) y Sextus Empiricus.'
+  },
+  democrito: {
+    fragmento: 'DK 68 B 9 — «Por convención (nómoi) el dulce, por convención el amargo, por convención el caliente, por convención el frío, por convención el color. En realidad, átomos y vacío.»',
+    debate: 'Este fragmento anticipa uno de los debates más importantes de la epistemología moderna: ¿cuáles son las propiedades «reales» de los objetos y cuáles son proyecciones subjetivas? Galileo (1623), Locke (1690) y Newton harán exactamente la misma distinción entre cualidades primarias (extensión, masa, movimiento) y secundarias (color, sabor, olor). La pregunta abierta: ¿es Demócrito un realista científico (los átomos son reales) o ya un convencionalista que acepta que ninguna descripción es definitiva?',
+    transmision: 'Los fragmentos de Demócrito son los más abundantes de todos los presocráticos, pero casi todos provienen de la tradición gnomológica (colecciones de máximas morales) o de Aristóteles. Sus obras físicas —se conocen títulos de más de 50 libros— se han perdido completamente. Una ironía: el filósofo más prolífico de la Antigüedad es el que peor se conserva.'
+  },
+  anaxagoras: {
+    fragmento: 'DK 59 B 12 — «El Nous tiene poder sobre todas las cosas que tienen alma, tanto las mayores como las menores. Y el Nous tuvo poder sobre la rotación total, de manera que se inició el proceso de rotación.»',
+    debate: 'Anaxágoras introdujo por primera vez en la filosofía un principio inteligente separado de la materia. Sócrates —según el relato de Platón en el Fedón— quedó entusiasmado cuando oyó hablar del Nous como causa, esperando que explicara el cosmos teleológicamente (para qué sirve cada cosa). Pero Anaxágoras usa el Nous solo para arrancar el movimiento: luego todo es mecánico. Sócrates se sintió profundamente decepcionado. Este «fracaso» de Anaxágoras es, para Platón, la demostración de que se necesita su filosofía de las Ideas para explicar el cosmos con propósito.',
+    transmision: 'Anaxágoras escribió una sola obra en prosa. Platón menciona que se vendía en Atenas por un dracma. Hoy conservamos 37 fragmentos, principalmente transmitidos por Simplicio. Fue juzgado en Atenas por impiedad (afirmar que el Sol era una piedra incandescente) y tuvo que exiliarse.'
+  },
+};
+
+function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized, toggleMemorize, setView, setConceptQuery, bibliography }) {
   const [activeTab, setActiveTab] = useState('arche');
   const anecdotasCount = (philosopher.anecdotas || []).length;
+  const philBib = useMemo(() => {
+    if (!bibliography) return [];
+    return (bibliography.fuentes || []).filter(f => f.filosofos && f.filosofos.includes(philosopher.id));
+  }, [bibliography, philosopher.id]);
   const tabs = [
     { id: 'arche', label: 'Arché' },
     { id: 'fragmentos', label: `Fragmentos (${philosopher.fragmentos.length})` },
     { id: 'problema', label: 'Problema Central' },
     { id: 'relaciones', label: `Relaciones (${philosopher.relaciones.length})` },
     ...(anecdotasCount > 0 ? [{ id: 'anecdotas', label: `Anécdotas (${anecdotasCount})` }] : []),
+    ...(philBib.length > 0 ? [{ id: 'lecturas', label: `Lecturas (${philBib.length})` }] : []),
   ];
 
   const schoolColor = getSchoolColor(philosopher.escuela);
@@ -1322,7 +2085,14 @@ function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized
 
         <div className="phil-tags">
           {philosopher.conceptos_clave.map(c => (
-            <span key={c} className="phil-tag">{c}</span>
+            setView && setConceptQuery
+              ? <button
+                  key={c}
+                  className="phil-tag phil-tag-link"
+                  onClick={() => { setConceptQuery(c); setView('conceptos'); }}
+                  title={`Buscar "${c}" en Conceptos`}
+                >{c}</button>
+              : <span key={c} className="phil-tag">{c}</span>
           ))}
         </div>
       </div>
@@ -1350,6 +2120,22 @@ function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized
               <p className="arche-analogy-text">{philosopher.arche.analogia_moderna}</p>
             </div>
           </div>
+          {HERMENEUTIC_NOTES[philosopher.id] && (() => {
+            const note = HERMENEUTIC_NOTES[philosopher.id];
+            return (
+              <div className="hermeneutic-note">
+                <div className="hermeneutic-header">
+                  <span className="hermeneutic-icon">◑</span>
+                  <span className="hermeneutic-title">Nota hermenéutica</span>
+                </div>
+                <div className="hermeneutic-fragment">{note.fragmento}</div>
+                <div className="hermeneutic-label">Debate interpretativo</div>
+                <p className="hermeneutic-text">{note.debate}</p>
+                <div className="hermeneutic-label">Transmisión del texto</div>
+                <p className="hermeneutic-text">{note.transmision}</p>
+              </div>
+            );
+          })()}
         </div>
       )}
 
@@ -1433,6 +2219,33 @@ function PhilosopherCard({ philosopher, philosophers, setSelectedPhil, memorized
               <div className="anecdote-title">{a.titulo}</div>
               <p className="anecdote-text">{a.relato}</p>
               <div className="anecdote-source">Fuente: {a.fuente}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'lecturas' && (
+        <div className="anim-fade">
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: 24, fontStyle: 'italic' }}>
+            Fuentes académicas de referencia sobre {philosopher.nombre.split(' ')[0]}. Para explorar la bibliografía completa visita la sección <button onClick={() => setView('bibliography')} style={{ background: 'none', border: 'none', color: 'var(--color-terra-light)', cursor: 'pointer', fontSize: 'inherit', textDecoration: 'underline', padding: 0 }}>Bibliografía</button>.
+          </p>
+          {philBib.map(f => (
+            <div key={f.id} className="bib-card">
+              <div className="bib-card-header">
+                <span className={`bib-tipo-badge bib-tipo-${f.tipo}`}>{f.tipo.replace(/_/g, ' ')}</span>
+                {f.destacado && <span className="bib-destacado-badge">★ Referencia clave</span>}
+              </div>
+              <div className="bib-card-title">{f.titulo}</div>
+              {f.titulo_es && f.titulo_es !== f.titulo && (
+                <div className="bib-card-title-es">{f.titulo_es}</div>
+              )}
+              <div className="bib-card-meta">{f.autor} · {f.año} · {f.editorial}</div>
+              <p className="bib-card-desc">{f.descripcion}</p>
+              {f.url && (
+                <a href={f.url} target="_blank" rel="noopener noreferrer" className="bib-card-link">
+                  Acceder en línea →
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -2186,11 +2999,18 @@ function generateQuestions(philosophers) {
 }
 
 // ===== CONCEPT SEARCH COMPONENT =====
-function ConceptSearch({ philosophers, setSelectedPhil, setView }) {
-  const [query, setQuery] = useState('');
+function ConceptSearch({ philosophers, setSelectedPhil, setView, embedded, initialQuery, setConceptQuery }) {
+  const [query, setQuery] = useState(initialQuery || '');
   const [activeSchools, setActiveSchools] = useState(new Set());
   const [activeType, setActiveType] = useState('all');
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (initialQuery) {
+      setQuery(initialQuery);
+      setConceptQuery?.('');
+    }
+  }, [initialQuery]);
 
   const schools = [...new Set(philosophers.map(p => p.escuela))];
   const suggestions = ['arché', 'logos', 'ápeiron', 'Nous', 'fuego', 'agua', 'aire', 'número', 'Ser', 'vacío', 'átomo', 'mezcla', 'fragmentos', 'alma'];
@@ -2245,9 +3065,9 @@ function ConceptSearch({ philosophers, setSelectedPhil, setView }) {
   }
 
   return (
-    <div className="search-container anim-fade">
-      <h2 className="section-title">Búsqueda de Conceptos</h2>
-      <p className="section-desc">Busca en fragmentos griegos, traducciones, fuentes y conceptos de todos los filósofos presocráticos.</p>
+    <div className={`search-container ${embedded ? '' : 'anim-fade'}`}>
+      {!embedded && <><h2 className="section-title">Búsqueda de Conceptos</h2>
+      <p className="section-desc">Busca en fragmentos griegos, traducciones, fuentes y conceptos de todos los filósofos presocráticos.</p></>}
 
       <div className="search-bar-wrap">
         <span className="search-icon" aria-hidden="true">⊛</span>
@@ -2489,7 +3309,7 @@ function Schools({ schools, philosophers, setSelectedPhil, setView }) {
     <div className="anim-fade">
       <h2 className="section-title">Escuelas Filosóficas</h2>
       <p className="section-desc" style={{ marginBottom: 32 }}>
-        Las cinco grandes corrientes del pensamiento presocrático: de los jonios materialistas a los atomistas mecanicistas.
+        Las seis grandes corrientes del pensamiento presocrático: de los jonios materialistas a los atomistas mecanicistas.
       </p>
 
       <div className="schools-grid">
@@ -2530,7 +3350,7 @@ function Schools({ schools, philosophers, setSelectedPhil, setView }) {
 }
 
 // ===== GLOSSARY COMPONENT =====
-function Glossary({ glossary, philosophers, setSelectedPhil, setView }) {
+function Glossary({ glossary, philosophers, setSelectedPhil, setView, embedded }) {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(null);
   const terms = glossary?.terminos || [];
@@ -2553,11 +3373,11 @@ function Glossary({ glossary, philosophers, setSelectedPhil, setView }) {
   }
 
   return (
-    <div className="anim-fade">
-      <h2 className="section-title">Glosario de Conceptos</h2>
+    <div className={embedded ? '' : 'anim-fade'}>
+      {!embedded && <><h2 className="section-title">Glosario de Conceptos</h2>
       <p className="section-desc" style={{ marginBottom: 24 }}>
         Los términos filosóficos griegos fundamentales del pensamiento presocrático.
-      </p>
+      </p></>}
 
       <div className="glossary-search-wrap">
         <span className="glossary-search-icon" aria-hidden="true">◐</span>
@@ -2632,16 +3452,1033 @@ function Glossary({ glossary, philosophers, setSelectedPhil, setView }) {
   );
 }
 
+// ===== HISTORICAL CONTEXT COMPONENT =====
+function HistoricalContext() {
+  const sections = [
+    {
+      num: '01',
+      title: 'El mundo mítico de Hesíodo y Homero',
+      body: `Antes del siglo VI a.C., la mentalidad griega estaba dominada por el politeísmo y el polidemonismo, donde cada evento natural tenía una explicación personal. En los poemas de <strong>Homero</strong> y la <em>Teogonía</em> de <strong>Hesíodo</strong>, los fenómenos naturales —el trueno, la lluvia, la muerte— eran atribuidos a la voluntad caprichosa de dioses con pasiones humanas. Este mundo funcionaba mediante causas particulares para acontecimientos particulares: no se buscaban leyes generales, sino que se dependía del arbitrio de agentes divinos. Hesíodo realizó un esfuerzo monumental por sistematizar estos mitos mediante <strong>genealogías</strong>, intentando explicar el origen del universo a través de matrimonios y procreaciones entre potencias personificadas como Urano (Cielo) y Gea (Tierra). En este esquema, la naturaleza era concebida como un organismo vivo dotado de voluntad, y el mito proporcionaba una <em>aetiología</em> ligada a rituales sagrados, donde el orden del mundo no era una estructura inmanente sino el resultado de una distribución de competencias (<em>dasmós</em>) entre los dioses principales.`,
+    },
+    {
+      num: '02',
+      title: 'Las condiciones históricas que hicieron posible el salto filosófico',
+      body: `El surgimiento de la razón no fue un evento aislado, sino el resultado de profundas transformaciones sociales y técnicas en la <strong>polis</strong>. El crecimiento de la ciudad-estado independiente permitió la "publicidad" del saber: el filósofo ya no era un chamán con secretos ocultos, sino un maestro que divulgaba sus tesis a un cuerpo de discípulos y a la ciudad entera. La expansión comercial y la fundación de colonias pusieron a los griegos en contacto con las viejas culturas de <strong>Egipto y Mesopotamia</strong>: este contacto forzó una "reificación" del pensamiento, pues el sol, el mar y los astros eran objetos naturales comprensibles por extranjeros, a diferencia de los dioses locales. La introducción de la <strong>escritura alfabética</strong> y el uso de la <em>prosa</em> permitieron una sistematización analítica del conocimiento. Finalmente, la prosperidad económica generó el <em>ocio</em> (<strong>scholé</strong>), requisito previo fundamental que Aristóteles identifica como la madre de la investigación intelectual desinteresada.`,
+    },
+    {
+      num: '03',
+      title: 'Los primeros filósofos: radicalmente distintos de los poetas épicos',
+      body: `Los primeros pensadores, conocidos como <em>physici</em> o fisiólogos, se distinguieron radicalmente de los poetas al postular que la causa de la naturaleza debe buscarse <strong>dentro de la misma naturaleza</strong>. Mientras que Homero y Hesíodo recurrían a la revelación de las Musas para narrar eventos sobrenaturales, los milesios utilizaron la <strong>observación empírica</strong> y la <strong>generalización racional</strong>. Operaron una desmitificación al abandonar la personificación: la interacción entre cielo y tierra dejó de ser un abrazo sexual para convertirse en un proceso de separación de elementos físicos. Su gran innovación fue la búsqueda de la <strong>Arkhé</strong> (principio), un sustrato material único y permanente que persiste a través de todos los cambios —algo impensable para el pensamiento mítico—. Al afirmar que "todo es uno", saltaron por encima de los datos sensibles hacia una intuición metafísica de unidad universal gobernada por el <strong>Logos</strong> o ley inmanente.`,
+    },
+    {
+      num: '04',
+      title: 'Por qué Mileto fue la cuna de la filosofía',
+      body: `La filosofía europea nació en <strong>Mileto</strong> durante el siglo VI a.C. por ser esta ciudad el centro de una energía intelectual y una riqueza sin parangón en el mundo griego. Como puerto cosmopolita con conexiones desde el Mar Negro hasta Egipto, Mileto era la encrucijada donde confluían el Occidente y las corrientes del pensamiento oriental. Los milesios, hombres prácticos involucrados en la política y la técnica, desarrollaron un espíritu secular y materialista: su alto nivel de vida les convenció de que el éxito era fruto de la inventiva humana, relegando a los dioses a un segundo plano. A diferencia de los imperios teocráticos vecinos, en Mileto no existía una casta sacerdotal que impidiera la libertad de pensamiento. <strong>Tales, Anaximandro y Anaxímenes</strong> aprovecharon los datos astronómicos y matemáticos de Babilonia y Egipto, pero los transformaron mediante el don de la abstracción en una cosmología racional, algo que sus vecinos no pudieron hacer debido a su enfoque meramente utilitario.`,
+    },
+    {
+      num: '05',
+      title: 'El legado: cómo esta revolución cambió el pensamiento occidental',
+      body: `Esta revolución intelectual cambió para siempre el curso de Occidente al establecer que el universo es un <strong>Kosmos</strong>, una totalidad ordenada y racionalmente inteligible. El legado fundamental es la sustitución del capricho divino por la <strong>ley natural invariable</strong>, sentando las bases de la ciencia especulativa y el reduccionismo científico. Al exigir un <em>logon didonai</em> (dar razón), los griegos inauguraron la tradición de la crítica racional, donde ninguna idea se acepta sin pruebas y sin lógica deductiva. La distinción parmenídea entre la <strong>verdad</strong> (<em>Aletheia</em>), alcanzada por la razón, y la <strong>opinión</strong> (<em>Doxa</em>), basada en los sentidos engañosos, fundamentó la ontología y la epistemología modernas. Al despojar a la realidad de sus vestimentas antropomórficas, los presocráticos permitieron que la razón humana descubriera que la estructura del mundo es análoga a su propia capacidad de razonar. Esta hazaña —a veces llamada el <em>"milagro griego"</em>— constituye el núcleo irreducible de la identidad cultural y el pensamiento crítico de la civilización occidental.`,
+    },
+  ];
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Del Mito al Logos</h2>
+      <p className="section-desc" style={{ marginBottom: 32 }}>
+        La revolución intelectual del siglo VI–V a.C. que fundó el pensamiento occidental: cómo los griegos pasaron de explicar el mundo mediante dioses a explicarlo mediante razón.
+      </p>
+
+      <div className="context-hero">
+        <div style={{ fontSize: '0.75rem', color: 'var(--color-gold)', letterSpacing: '0.15em', textTransform: 'uppercase', marginBottom: 12 }}>El gran salto</div>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', color: 'var(--color-cream)', marginBottom: 16 }}>
+          De la voluntad de los dioses a la ley de la naturaleza
+        </h3>
+        <p style={{ fontSize: '0.95rem', color: 'var(--text-primary)', lineHeight: 1.8, maxWidth: 680 }}>
+          En pocas décadas del siglo VI a.C., en las costas de Jonia (actual Turquía), un puñado de hombres realizó el salto más audaz de la historia intelectual: por primera vez, alguien preguntó «¿de qué está hecho todo?» y buscó la respuesta no en los dioses, sino en la propia naturaleza.
+        </p>
+
+        <div className="context-timeline-strip" style={{ marginTop: 28 }}>
+          {[
+            { label: 'Mundo mítico', title: 'Homero / Hesíodo', date: 's. VIII–VII a.C.' },
+            { label: 'Transición', title: 'Tales de Mileto', date: '~585 a.C.' },
+            { label: 'Apogeo presocrático', title: 'Parménides / Demócrito', date: 's. V a.C.' },
+            { label: 'Síntesis', title: 'Platón / Aristóteles', date: 's. IV a.C.' },
+          ].map(e => (
+            <div key={e.title} className="context-era">
+              <div className="context-era-label">{e.label}</div>
+              <div className="context-era-title">{e.title}</div>
+              <div className="context-era-date">{e.date}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {sections.map(s => (
+        <div key={s.num} className="context-section">
+          <div className="context-section-num">§ {s.num}</div>
+          <h3 className="context-section-title">{s.title}</h3>
+          <div
+            className="context-section-body"
+            dangerouslySetInnerHTML={{ __html: s.body }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ===== INTERACTIVE MAP COMPONENT =====
+const PHILOSOPHER_LOCATIONS = [
+  { id: 'tales', nombre: 'Tales de Mileto', ciudad: 'Mileto', pais: 'Jonia (actual Turquía)', lat: 37.532, lng: 27.245, escuela: 'Milesios' },
+  { id: 'anaximandro', nombre: 'Anaximandro', ciudad: 'Mileto', pais: 'Jonia (actual Turquía)', lat: 37.536, lng: 27.248, escuela: 'Milesios' },
+  { id: 'anaximenes', nombre: 'Anaxímenes', ciudad: 'Mileto', pais: 'Jonia (actual Turquía)', lat: 37.529, lng: 27.250, escuela: 'Milesios' },
+  { id: 'heraclito', nombre: 'Heráclito', ciudad: 'Éfeso', pais: 'Jonia (actual Turquía)', lat: 37.950, lng: 27.364, escuela: 'Monismo dinámico' },
+  { id: 'jenofanes', nombre: 'Jenófanes', ciudad: 'Colofón → Elea', pais: 'Jonia → sur de Italia', lat: 38.00, lng: 26.80, escuela: 'Eleáticos' },
+  { id: 'parmenides', nombre: 'Parménides', ciudad: 'Elea (Velia)', pais: 'Magna Grecia (actual Italia)', lat: 40.046, lng: 15.155, escuela: 'Eleáticos' },
+  { id: 'zenon', nombre: 'Zenón de Elea', ciudad: 'Elea (Velia)', pais: 'Magna Grecia (actual Italia)', lat: 40.042, lng: 15.152, escuela: 'Eleáticos' },
+  { id: 'meliso', nombre: 'Meliso', ciudad: 'Samos', pais: 'Isla de Samos (Grecia)', lat: 37.756, lng: 26.976, escuela: 'Eleáticos' },
+  { id: 'pitagoras', nombre: 'Pitágoras', ciudad: 'Samos → Crotona', pais: 'Isla de Samos → Magna Grecia', lat: 39.081, lng: 17.130, escuela: 'Pitagóricos' },
+  { id: 'empedocles', nombre: 'Empédocles', ciudad: 'Acragas (Agrigento)', pais: 'Sicilia (actual Italia)', lat: 37.317, lng: 13.583, escuela: 'Pluralistas' },
+  { id: 'anaxagoras', nombre: 'Anaxágoras', ciudad: 'Clazomene → Atenas', pais: 'Jonia → Ática (Grecia)', lat: 37.971, lng: 23.726, escuela: 'Pluralistas' },
+  { id: 'leucipo', nombre: 'Leucipo', ciudad: 'Mileto / Abdera', pais: 'Jonia / Tracia', lat: 40.940, lng: 24.967, escuela: 'Atomistas' },
+  { id: 'democrito', nombre: 'Demócrito', ciudad: 'Abdera', pais: 'Tracia (actual Grecia)', lat: 40.943, lng: 24.970, escuela: 'Atomistas' },
+];
+
+function InteractiveMap({ philosophers, setSelectedPhil, setView }) {
+  const mapRef = React.useRef(null);
+  const leafletMap = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!mapRef.current || leafletMap.current) return;
+    if (typeof L === 'undefined') return;
+
+    leafletMap.current = L.map(mapRef.current, {
+      center: [38.5, 22.0], zoom: 5,
+      zoomControl: true,
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18,
+    }).addTo(leafletMap.current);
+
+    PHILOSOPHER_LOCATIONS.forEach(loc => {
+      const color = getSchoolColor(loc.escuela);
+      const markerHtml = `<div style="width:28px;height:28px;border-radius:50%;background:${color};border:3px solid white;box-shadow:0 2px 8px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;color:white;font-weight:bold;">${loc.nombre.split(' ')[0][0]}</div>`;
+      const icon = L.divIcon({ html: markerHtml, className: '', iconSize: [28, 28], iconAnchor: [14, 14] });
+      const marker = L.marker([loc.lat, loc.lng], { icon });
+      marker.addTo(leafletMap.current);
+      marker.bindPopup(`
+        <div style="font-family:system-ui;min-width:180px;">
+          <strong style="font-size:1rem;color:#1A2744;">${loc.nombre}</strong><br/>
+          <span style="color:#666;font-size:0.85rem;">📍 ${loc.ciudad}</span><br/>
+          <span style="color:#888;font-size:0.8rem;">${loc.pais}</span><br/>
+          <span style="color:#C0622F;font-size:0.8rem;font-weight:600;">${loc.escuela}</span>
+        </div>
+      `, { maxWidth: 220 });
+    });
+
+    return () => {
+      if (leafletMap.current) { leafletMap.current.remove(); leafletMap.current = null; }
+    };
+  }, []);
+
+  function flyTo(loc) {
+    if (leafletMap.current) {
+      leafletMap.current.flyTo([loc.lat, loc.lng], 8, { duration: 1.2 });
+    }
+  }
+
+  const schools = [...new Set(PHILOSOPHER_LOCATIONS.map(l => l.escuela))];
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Mapa de Ciudades</h2>
+      <p className="section-desc" style={{ marginBottom: 20 }}>
+        Ubicación de las ciudades de origen y actividad de los filósofos presocráticos. Haz clic en un marcador o en un filósofo para explorar.
+      </p>
+
+      <div className="map-legend">
+        {schools.map(s => (
+          <div key={s} className="map-legend-item">
+            <div className="map-legend-dot" style={{ background: getSchoolColor(s) }} />
+            <span>{s}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="map-container">
+        <div id="philosophers-map" ref={mapRef} />
+      </div>
+
+      <div className="map-phil-list">
+        {PHILOSOPHER_LOCATIONS.map(loc => {
+          const phil = philosophers.find(p => p.id === loc.id);
+          return (
+            <div
+              key={loc.id}
+              className="map-phil-card"
+              onClick={() => { flyTo(loc); if (phil) { setSelectedPhil(phil); setView('philosopher'); } }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                <div style={{ width: 10, height: 10, borderRadius: '50%', background: getSchoolColor(loc.escuela), flexShrink: 0 }} />
+                <div className="map-phil-card-name">{loc.nombre}</div>
+              </div>
+              <div className="map-phil-card-city">📍 {loc.ciudad}</div>
+              <div className="map-phil-card-modern">{loc.pais}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===== CONCEPTOS (merged Search + Glossary) =====
+// ===== FUENTES SECTION =====
+function FuentesSection() {
+  const sections = [
+    {
+      num: '01',
+      title: 'Un corpus de ruinas',
+      body: `De los presocráticos no conservamos ninguna obra completa. Lo que tenemos son <strong>fragmentos</strong> —citas literales insertadas en textos de otros autores— y <strong>testimonios</strong> —paráfrasis, resúmenes y descripciones de sus doctrinas escritos por terceros. De Tales no conservamos ni una sola frase con certeza de ser literal. Del poema de Parménides tenemos quizás la mitad. De Demócrito, que según los antiguos escribió más de 50 libros, solo conservamos fragmentos gnómicos (máximas morales) y resúmenes de Aristóteles. La excepción parcial es Heráclito, del que tenemos más de 100 fragmentos, pero ninguno con contexto claro. <strong>Todo lo que sabemos sobre los presocráticos es, en mayor o menor grado, reconstrucción.</strong>`,
+    },
+    {
+      num: '02',
+      title: 'La cadena de transmisión',
+      body: `El camino desde el original hasta nosotros tiene varios eslabones, cada uno introduciendo posibles errores y sesgos. Tomemos el ejemplo más famoso: el único fragmento en prosa de Anaximandro (DK 12 B 1) nos llega a través de <strong>Simplicio</strong> (s. VI d.C.), quien lo cita copiando a <strong>Teofrasto</strong> (s. IV-III a.C.), quien a su vez lo cita del propio Anaximandro. Entre el original y nuestra fuente más cercana median unos <strong>900 años</strong> y tres intermediarios. Para Parménides, las citas más extensas provienen también de Simplicio, que las copió porque ya en el siglo VI d.C. el texto era rarísimo. Sin él tendríamos quizás el 10% de lo que tenemos del poema. La imagen que los manuscritos medievales nos transmiten de los presocráticos es, en realidad, la imagen que los comentaristas tardoantiguos tenían de ellos.`,
+    },
+    {
+      num: '03',
+      title: 'El filtro aristotélico: el primer historiador de la filosofía (y el primero en tener razones para distorsionarla)',
+      body: `<strong>Aristóteles</strong> (384-322 a.C.) es nuestra fuente directa más rica y más problemática. En la <em>Metafísica</em> (Libro I), la <em>Física</em>, el <em>De Anima</em> y otros textos, Aristóteles reseña sistemáticamente las doctrinas de sus predecesores. Pero lo hace con un sesgo metodológico crucial: <strong>lee a los presocráticos como si hubieran estado intentando, torpemente, descubrir sus propias cuatro causas</strong>. Cuando Tales dice que el agua es el principio, Aristóteles lo convierte en un teórico de la causa material. Cuando Anaxágoras introduce el Nous, Aristóteles lo celebra como el primer pensador que distinguió la causa eficiente, pero se lamenta de que no lo desarrollara hasta sus consecuencias teleológicas. Esta lectura retrospectiva —anacrónicamente aristotélica— ha condicionado la interpretación de los presocráticos durante veinte siglos. Los grandes estudiosos modernos (Harold Cherniss, 1935; Geoffrey Kirk, 1962) dedicaron obras enteras a «liberar» a los presocráticos de la distorsión aristotélica.`,
+    },
+    {
+      num: '04',
+      title: 'Los grandes doxógrafos',
+      body: `El término <em>doxografía</em> (escritura de opiniones) designa el género literario antiguo que recopilaba las doctrinas de los filósofos. El iniciador fue <strong>Teofrasto</strong> (371-287 a.C.), discípulo de Aristóteles, cuya obra <em>Sobre las opiniones de los físicos</em> se ha perdido casi en su totalidad, pero fue la fuente de toda la tradición posterior. A través de ella nos llegaron autores como <strong>Aecio</strong> (s. I-II d.C.), compilador de un influyente manual de doctrinas físicas; <strong>Diógenes Laercio</strong> (s. III d.C.), cuyas <em>Vidas y opiniones de los filósofos ilustres</em> mezclan anécdotas biográficas con resúmenes doctrinales de valor desigual; <strong>Hipólito de Roma</strong> (s. III d.C.), que resume doctrinas filosóficas para refutar su influencia en herejías cristianas; y <strong>Simplicio de Cilicia</strong> (s. VI d.C.), comentarista de Aristóteles que copió fragmentos extensos precisamente porque ya eran rarísimos en su época. Sin Simplicio perderíamos la mayor parte de lo que tenemos de Parménides, Anaxágoras y otros.`,
+    },
+    {
+      num: '05',
+      title: 'El sistema Diels-Kranz: cómo leer las referencias',
+      body: `En 1903, el filólogo alemán <strong>Hermann Diels</strong> publicó <em>Die Fragmente der Vorsokratiker</em> (Los fragmentos de los presocráticos), la primera recopilación crítica y sistemática de todos los fragmentos y testimonios. Revisada por <strong>Walther Kranz</strong> (6ª edición, 1952), esta obra estableció el sistema de referencia estándar que se usa en todo el mundo. Cada filósofo tiene un número (Tales = 11, Anaximandro = 12, Heráclito = 22, Parménides = 28…). Cada entrada tiene dos secciones: <strong>«A»</strong> para los <em>testimonia</em> —lo que otros autores dicen sobre ese filósofo— y <strong>«B»</strong> para los <em>fragmenta</em> —citas que se consideran literales o casi literales del original. Así, «DK 22 B 1» significa: Diels-Kranz, filósofo 22 (Heráclito), sección B (fragmento), número 1. Cuando en este proyecto se cita «DK 12 B 1», se hace referencia a la edición canónica Diels-Kranz, sigla 12 (Anaximandro), fragmento B 1.`,
+    },
+    {
+      num: '06',
+      title: 'Qué podemos saber (y qué no)',
+      body: `Todo esto tiene consecuencias epistemológicas concretas. <strong>Lo que sabemos con alta confianza:</strong> los grandes proyectos de cada pensador (Tales propone el agua, Parménides el Ser uno e inmóvil, los atomistas los átomos y el vacío), porque están atestiguados por múltiples fuentes independientes. <strong>Lo que sabemos con confianza moderada:</strong> los argumentos específicos que apoyan esos proyectos, cuando los fragmentos son suficientemente claros. <strong>Lo que es especulativo:</strong> los detalles técnicos, las conexiones exactas entre doctrinas, la cronología precisa de influencias. <strong>Lo que no sabemos:</strong> el contexto completo de casi ningún fragmento, si los argumentos que los doxógrafos atribuyen a los presocráticos son suyos o reconstrucciones posteriores. Leer a los presocráticos exige una constante <em>hermenéutica de la sospecha</em>: preguntar siempre quién habla, cuándo, y con qué propósito.`,
+    },
+  ];
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">El Problema de las Fuentes</h2>
+      <p className="section-desc" style={{ marginBottom: 32 }}>
+        Todo lo que sabemos sobre los presocráticos nos llega filtrado por siglos de intermediarios. Comprender cómo funciona esa transmisión es indispensable para leer correctamente cualquier fragmento.
+      </p>
+      <div className="fuentes-alert">
+        <span className="fuentes-alert-icon">◑</span>
+        <span>De los 13 filósofos de esta aplicación, <strong>ninguno</strong> conserva su obra completa. Lo que lees como «fragmento» es siempre una cita dentro de otra obra, escrita por alguien con sus propios propósitos.</span>
+      </div>
+      {sections.map(s => (
+        <div key={s.num} className="context-section">
+          <div className="context-section-num">{s.num}</div>
+          <div className="context-section-body">
+            <h3 className="context-section-title">{s.title}</h3>
+            <div className="context-section-text" dangerouslySetInnerHTML={{ __html: s.body }} />
+          </div>
+        </div>
+      ))}
+      <div className="fuentes-chain">
+        <div className="fuentes-chain-title">Cadena de transmisión típica</div>
+        <div className="fuentes-chain-steps">
+          {[
+            { label: 'Original', sub: 'Obra del filósofo (s. VI-V a.C.)', color: '#4A90D9' },
+            { label: 'Aristóteles', sub: 'Resumen crítico (s. IV a.C.)', color: '#27AE60' },
+            { label: 'Teofrasto', sub: 'Doxografía (s. IV-III a.C.)', color: '#E67E22' },
+            { label: 'Aecio / Simplicio', sub: 'Compilación (s. I-VI d.C.)', color: '#9B59B6' },
+            { label: 'Diels-Kranz', sub: 'Edición crítica (1903)', color: '#C0622F' },
+          ].map((step, i, arr) => (
+            <React.Fragment key={step.label}>
+              <div className="fuentes-chain-step">
+                <div className="fuentes-chain-dot" style={{ background: step.color }} />
+                <div className="fuentes-chain-step-label" style={{ color: step.color }}>{step.label}</div>
+                <div className="fuentes-chain-step-sub">{step.sub}</div>
+              </div>
+              {i < arr.length - 1 && <div className="fuentes-chain-arrow">↓</div>}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== PROBLEMAS FILOSÓFICOS COMPONENT =====
+function ProblemasFilosoficos({ problems, philosophers, setSelectedPhil, setView }) {
+  const [selectedProblem, setSelectedProblem] = useState(null);
+  const problemas = problems?.problemas || [];
+
+  function goToPhil(philId) {
+    const p = philosophers.find(ph => ph.id === philId);
+    if (p) { setSelectedPhil(p); setView('philosopher'); }
+  }
+
+  if (selectedProblem) {
+    const phil_count = selectedProblem.posiciones.length;
+    return (
+      <div className="anim-fade">
+        <button className="prob-back-btn" onClick={() => setSelectedProblem(null)}>
+          ← Volver a los problemas
+        </button>
+        <div className="prob-detail-header">
+          <div className="prob-detail-num">{selectedProblem.numero}</div>
+          <div>
+            <h2 className="prob-detail-title">{selectedProblem.titulo}</h2>
+            <p className="prob-detail-question">{selectedProblem.pregunta}</p>
+          </div>
+        </div>
+        <p className="prob-detail-desc">{selectedProblem.descripcion}</p>
+        <div className="prob-detail-count">{phil_count} filósofo{phil_count !== 1 ? 's' : ''} abordan este problema</div>
+        <div className="prob-positions-grid">
+          {selectedProblem.posiciones.map(pos => {
+            const phil = philosophers.find(p => p.id === pos.filosofo);
+            const color = phil ? getSchoolColor(phil.escuela) : '#888';
+            return (
+              <div key={pos.filosofo} className="prob-position-card" style={{ borderColor: `${color}44` }}>
+                <div className="prob-position-header">
+                  <span className="prob-position-dot" style={{ background: color }} />
+                  <button
+                    className="prob-position-name"
+                    style={{ color }}
+                    onClick={() => goToPhil(pos.filosofo)}
+                  >
+                    {phil?.nombre || pos.filosofo}
+                  </button>
+                  {phil && (
+                    <span className="prob-position-school">{phil.escuela} · {phil.floruit_ac} a.C.</span>
+                  )}
+                </div>
+                <div className="prob-position-tesis">{pos.tesis}</div>
+                <p className="prob-position-arg">{pos.argumento}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Problemas Filosóficos</h2>
+      <p className="section-desc" style={{ marginBottom: 32 }}>
+        Los grandes debates que vertebran el pensamiento presocrático, vistos transversalmente: no por filósofo, sino por pregunta. Selecciona un problema para ver cómo cada pensador lo abordó.
+      </p>
+      <div className="prob-grid">
+        {problemas.map(p => (
+          <button
+            key={p.id}
+            className="prob-card"
+            onClick={() => setSelectedProblem(p)}
+          >
+            <div className="prob-card-num">{p.numero}</div>
+            <div className="prob-card-icon">{p.icono}</div>
+            <div className="prob-card-title">{p.titulo}</div>
+            <p className="prob-card-question">{p.pregunta}</p>
+            <div className="prob-card-count">{p.posiciones.length} posiciones</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ===== COMPARADOR COMPONENT =====
+function Comparador({ philosophers, problems }) {
+  const [selected, setSelected] = useState([]);
+
+  function toggle(philId) {
+    setSelected(prev => {
+      if (prev.includes(philId)) return prev.filter(id => id !== philId);
+      if (prev.length >= 3) return prev;
+      return [...prev, philId];
+    });
+  }
+
+  function getPosition(philId, problemId) {
+    if (!problems) return null;
+    const prob = problems.problemas.find(p => p.id === problemId);
+    if (!prob) return null;
+    return prob.posiciones.find(pos => pos.filosofo === philId) || null;
+  }
+
+  const DIMENSIONS = [
+    { id: 'arche', label: 'Arché', extract: (p) => p.arche?.principio || '—' },
+    { id: 'escuela', label: 'Escuela · Época', extract: (p) => `${p.escuela} · fl. ${p.floruit_ac} a.C.` },
+    { id: 'lugar', label: 'Lugar', extract: (p) => p.lugar || '—' },
+    { id: 'movimiento', label: 'Posición sobre el cambio', extract: (p) => { const pos = getPosition(p.id, 'movimiento'); return pos ? pos.tesis : '—'; } },
+    { id: 'alma', label: 'Posición sobre el alma', extract: (p) => { const pos = getPosition(p.id, 'alma'); return pos ? pos.tesis : '—'; } },
+    { id: 'conocimiento', label: 'Posición sobre el conocimiento', extract: (p) => { const pos = getPosition(p.id, 'conocimiento'); return pos ? pos.tesis : '—'; } },
+    { id: 'concepto', label: 'Concepto clave', extract: (p) => p.conceptos_clave?.[0] || '—' },
+  ];
+
+  const selectedPhils = philosophers.filter(p => selected.includes(p.id));
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Comparador de Filósofos</h2>
+      <p className="section-desc" style={{ marginBottom: 24 }}>
+        Selecciona hasta 3 filósofos para comparar sus posiciones en las grandes dimensiones del pensamiento presocrático.
+      </p>
+
+      <div className="comp-picker">
+        {philosophers.map(p => {
+          const isSelected = selected.includes(p.id);
+          const color = getSchoolColor(p.escuela);
+          return (
+            <button
+              key={p.id}
+              className={`comp-pill ${isSelected ? 'selected' : ''}`}
+              onClick={() => toggle(p.id)}
+              style={isSelected ? { borderColor: color, background: `${color}18`, color } : {}}
+              disabled={!isSelected && selected.length >= 3}
+            >
+              <span className="comp-pill-dot" style={{ background: isSelected ? color : '#888' }} />
+              {p.nombre.split(' ')[0]}
+            </button>
+          );
+        })}
+      </div>
+      <p className="comp-hint">{selected.length === 0 ? 'Selecciona entre 1 y 3 filósofos' : `${selected.length}/3 seleccionado${selected.length !== 1 ? 's' : ''}`}</p>
+
+      {selectedPhils.length > 0 && (
+        <div className="comp-table-wrap">
+          <table className="comp-table">
+            <thead>
+              <tr>
+                <th className="comp-th-dim">Dimensión</th>
+                {selectedPhils.map(p => (
+                  <th key={p.id} className="comp-th-phil">
+                    <span className="comp-th-name" style={{ color: getSchoolColor(p.escuela) }}>{p.nombre}</span>
+                    <span className="comp-th-school">{p.escuela}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {DIMENSIONS.map((dim, i) => (
+                <tr key={dim.id} className={i % 2 === 0 ? 'comp-tr-even' : ''}>
+                  <td className="comp-td-label">{dim.label}</td>
+                  {selectedPhils.map(p => (
+                    <td key={p.id} className="comp-td-value">{dim.extract(p)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ===== RECEPCIÓN E INFLUENCIA COMPONENT =====
+function RecepcionInfluencia({ philosophers, setSelectedPhil, setView }) {
+  const influences = [
+    {
+      filosofo: 'heraclito',
+      receptor: 'Hegel',
+      conexion: 'La dialéctica hegeliana —tesis, antítesis, síntesis— es directamente heredera de la lógica de los opuestos heraclítea. Hegel lo reconoció explícitamente: «No hay proposición de Heráclito que yo no haya incorporado a mi Lógica.»',
+      area: 'Filosofía'
+    },
+    {
+      filosofo: 'leucipo',
+      receptor: 'Dalton · Bohr',
+      conexion: 'John Dalton formuló en 1803 la teoría atómica moderna: la materia está compuesta de partículas indivisibles que se combinan en proporciones fijas. Niels Bohr desarrolló el modelo atómico cuántico. Ambos retoman la intuición de Leucipo y Demócrito, aunque con fundamento experimental que los griegos nunca tuvieron.',
+      area: 'Física'
+    },
+    {
+      filosofo: 'democrito',
+      receptor: 'Epicuro · Lucrecio',
+      conexion: 'Epicuro (341-270 a.C.) adoptó el atomismo de Demócrito como base de su filosofía, añadiendo el clinamen (desviación espontánea de los átomos) para salvar el libre albedrío. Lucrecio lo popularizó en latín con el poema De rerum natura, que influyó enormemente en el pensamiento científico del Renacimiento.',
+      area: 'Filosofía'
+    },
+    {
+      filosofo: 'pitagoras',
+      receptor: 'Copérnico · Kepler · Galileo',
+      conexion: 'Los pitagóricos fueron los primeros en proponer que la Tierra se mueve alrededor de un centro. Copérnico citó esta tradición como precedente. Kepler buscó explícitamente las «harmonías» matemáticas del cosmos, y Galileo proclamó que «el libro de la naturaleza está escrito en lenguaje matemático» —la tesis central del pitagorismo.',
+      area: 'Astronomía y física'
+    },
+    {
+      filosofo: 'parmenides',
+      receptor: 'Platón · Filosofía analítica',
+      conexion: 'El Parménides y el Sofista de Platón son diálogos que intentan responder directamente al reto eleático. La distinción aletheia/doxa inspiró la teoría platónica de las Ideas. En el siglo XX, la lógica del Ser de Parménides influyó en Russell, Frege y el primer Wittgenstein, que buscaron un lenguaje perfecto donde solo se pudiera decir lo que «es».',
+      area: 'Filosofía'
+    },
+    {
+      filosofo: 'anaxagoras',
+      receptor: 'Platón · Aristóteles',
+      conexion: 'La decepción de Sócrates con Anaxágoras (narrada en el Fedón) fue el punto de partida de la filosofía de las Ideas: Platón intentó hacer lo que Anaxágoras no hizo —explicar el cosmos mediante causas finales inteligentes, no mecánicas. Aristóteles también criticó al Nous de Anaxágoras por ser un «deus ex machina» sin contenido teleológico real.',
+      area: 'Filosofía'
+    },
+    {
+      filosofo: 'empedocles',
+      receptor: 'Biología · Medicina',
+      conexion: 'La teoría de los cuatro elementos (tierra, agua, fuego, aire) fue adoptada por la medicina hipocrática y reformulada por Galeno como los cuatro humores (sangre, flema, bilis amarilla, bilis negra). Esta medicina elemental dominó el pensamiento médico occidental hasta el siglo XVII. El biólogo evolutivo Stephen Jay Gould señaló conexiones entre el Amor/Discordia de Empédocles y la teoría de selección natural.',
+      area: 'Medicina y biología'
+    },
+    {
+      filosofo: 'jenofanes',
+      receptor: 'Filosofía de la religión',
+      conexion: 'La crítica de Jenófanes al antropomorfismo divino es el primer argumento filosófico contra las religiones populares. David Hume, en los Diálogos sobre la religión natural (1779), retoma exactamente el mismo argumento: proyectamos características humanas sobre lo divino. La teología negativa medieval y el agnosticismo moderno son deudores de esta intuición jenofánica.',
+      area: 'Teología y filosofía'
+    },
+  ];
+
+  const sections = [
+    {
+      num: '01',
+      title: 'La recepción platónica: la primera historia crítica',
+      body: `Platón (428-348 a.C.) es la primera fuente filosófica mayor sobre los presocráticos, y su relación con ellos es profundamente ambivalente. En el <em>Timeo</em> elabora una cosmología que dialoga con Anaxágoras y los pitagóricos. En el <em>Fedón</em>, Sócrates narra su «segunda navegación» filosófica: su frustración con los <em>physikoi</em>, que explicaban el mundo mediante causas materiales sin buscar el propósito del cosmos, fue lo que lo llevó a postular las Ideas como causas formales. En el <em>Parménides</em> y el <em>Sofista</em>, Platón toma directamente los argumentos eleáticos como punto de partida. Platón necesitaba a los presocráticos como interlocutores, pero también los usaba como contrapuntos negativos de su propio sistema. Esta doble función —inspiración y adversario— hace de su testimonio una fuente valiosa pero nunca neutral.`,
+    },
+    {
+      num: '02',
+      title: 'Aristóteles como historiador: el primero en tener razones para distorsionar',
+      body: `<strong>Aristóteles</strong> inauguró la historia de la filosofía en el libro I de su <em>Metafísica</em>, donde describe a sus predecesores como exploradores que fueron descubriendo —sin saberlo y de forma incompleta— sus propias cuatro causas. Esta lectura retrospectiva ha condicionado la recepción de los presocráticos durante dos milenios. El primer filólogo en señalarlo explícitamente fue <strong>Harold Cherniss</strong> en <em>Aristotle's Criticism of Presocratic Philosophy</em> (1935): Aristóteles, cuando no entiende a un presocrático, fuerza su doctrina en sus propias categorías, y cuando lo entiende, lo critica por no haberlas descubierto. Sin embargo, Aristóteles también es irremplazable: conservó doctrinas que de otro modo se habrían perdido del todo, y su crítica rigurosa —aunque sesgada— es filosóficamente más rica que la compilación acrítica de los doxógrafos posteriores.`,
+    },
+    {
+      num: '03',
+      title: 'El helenismo: herencias directas en estoicos y epicúreos',
+      body: `Las dos grandes escuelas helenísticas son herederas directas de los presocráticos. Los <strong>estoicos</strong> adoptaron el fuego heraclíteo como principio cósmico (el <em>pyr technikon</em>, fuego artístico o razón ígnea), reelaboraron el Logos heraclíteo como principio racional inmanente al cosmos, y tomaron el concepto de ciclos cósmicos (ekpyrosis: conflagración universal). Los <strong>epicúreos</strong> adoptaron el atomismo de Leucipo y Demócrito como base de su física, añadiendo el <em>clinamen</em> (desviación espontánea) para fundamentar el libre albedrío sin recurrir a la providencia divina. <strong>Lucrecio</strong> (s. I a.C.) popularizó el atomismo en latín con el <em>De rerum natura</em>, obra que rescatada en 1417 por el humanista Poggio Bracciolini influyó directamente en el pensamiento científico del siglo XVII.`,
+    },
+    {
+      num: '04',
+      title: 'La modernidad: cuando la ciencia redescubrió a los presocráticos',
+      body: `El Renacimiento y la Revolución Científica del siglo XVII están sembrados de resonancias presocráticas. <strong>Copérnico</strong> citó la tradición pitagórica (la Tierra que se mueve alrededor de un centro de fuego) como precedente de su heliocentrismo. <strong>Galileo</strong> proclamó que el libro de la naturaleza está escrito en lenguaje matemático, eco directo del pitagorismo. <strong>John Dalton</strong> (1803) formuló la teoría atómica moderna sin conocer en detalle a Leucipo, pero retomando la misma intuición fundamental. <strong>Hegel</strong> reconoció explícitamente su deuda con Heráclito: «No hay proposición de Heráclito que yo no haya incorporado a mi Lógica». <strong>Friedrich Nietzsche</strong>, en su temprana <em>Filosofía en la época trágica de los griegos</em> (1873), vio en los presocráticos la expresión más pura del espíritu filosófico antes de que Sócrates lo corrompiera con el optimismo racional.`,
+    },
+    {
+      num: '05',
+      title: 'El siglo XX y la actualidad: los presocráticos en el pensamiento contemporáneo',
+      body: `La investigación académica sobre los presocráticos alcanzó su madurez en el siglo XX. La publicación de los <em>Fragmente der Vorsokratiker</em> de Diels-Kranz (1903) proporcionó la base textual. <strong>Karl Popper</strong>, en <em>Conjeturas y refutaciones</em> (1963), vio en los milesios el origen del pensamiento crítico: la tradición de que una generación critica y supera a la anterior es, para Popper, el origen de la ciencia. <strong>Martin Heidegger</strong> dedicó décadas a los presocráticos (especialmente a Heráclito y Parménides), sosteniéndolo que el «olvido del Ser» comenzó con Platón y que los presocráticos tenían un acceso más genuino a la pregunta ontológica fundamental. <strong>Giorgio Colli</strong> arguyó que los presocráticos no son proto-científicos sino pensadores religiosos y simbólicos que Platón racionalizó. Hoy, el debate sobre si los presocráticos son padres de la ciencia o de la metafísica, proto-materialistas o pensadores del símbolo, continúa activo en los departamentos de filosofía del mundo entero.`,
+    },
+  ];
+
+  function goToPhil(philId) {
+    const p = philosophers.find(ph => ph.id === philId);
+    if (p) { setSelectedPhil(p); setView('philosopher'); }
+  }
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Recepción e Influencia</h2>
+      <p className="section-desc" style={{ marginBottom: 32 }}>
+        Los presocráticos no terminaron en el siglo V a.C. Sus ideas atravesaron veinte siglos de filosofía, ciencia y cultura. Este es el mapa de esa continuidad.
+      </p>
+
+      {sections.map(s => (
+        <div key={s.num} className="context-section">
+          <div className="context-section-num">{s.num}</div>
+          <div className="context-section-body">
+            <h3 className="context-section-title">{s.title}</h3>
+            <div className="context-section-text" dangerouslySetInnerHTML={{ __html: s.body }} />
+          </div>
+        </div>
+      ))}
+
+      <div style={{ marginTop: 40 }}>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', color: 'var(--color-gold-light)', marginBottom: 8 }}>
+          Conexiones directas filósofo → receptor
+        </h3>
+        <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: 24 }}>
+          Las influencias más documentadas, de los presocráticos a pensadores y tradiciones posteriores.
+        </p>
+        <div className="recep-grid">
+          {influences.map((inf, i) => {
+            const phil = philosophers.find(p => p.id === inf.filosofo);
+            const color = phil ? getSchoolColor(phil.escuela) : '#888';
+            return (
+              <div key={i} className="recep-card" style={{ borderColor: `${color}33` }}>
+                <div className="recep-card-header">
+                  <button
+                    className="recep-phil-name"
+                    style={{ color }}
+                    onClick={() => goToPhil(inf.filosofo)}
+                  >
+                    {phil?.nombre.split(' ')[0] || inf.filosofo}
+                  </button>
+                  <span className="recep-arrow">→</span>
+                  <span className="recep-receptor">{inf.receptor}</span>
+                  <span className="recep-area">{inf.area}</span>
+                </div>
+                <p className="recep-conexion">{inf.conexion}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ===== VOCABULARY SECTION COMPONENT =====
+function VocabularySection({ vocabulary, embedded }) {
+  const [query, setQuery] = useState('');
+  const [expanded, setExpanded] = useState(null);
+  const terms = vocabulary?.terminos || [];
+
+  const filtered = useMemo(() => {
+    if (!query.trim()) return terms;
+    const q = query.toLowerCase();
+    return terms.filter(t =>
+      t.termino.toLowerCase().includes(q) ||
+      t.griego.includes(q) ||
+      t.transliteracion.toLowerCase().includes(q) ||
+      t.definicion.toLowerCase().includes(q) ||
+      t.significado_literal.toLowerCase().includes(q) ||
+      (t.contexto && t.contexto.toLowerCase().includes(q))
+    );
+  }, [query, terms]);
+
+  const APARECE_EN_LABELS = { context: 'Del Mito al Logos', philosopher: 'Fichas de filósofos', bibliography: 'Bibliografía' };
+
+  return (
+    <div className={embedded ? '' : 'anim-fade'}>
+      {!embedded && (
+        <>
+          <h2 className="section-title">Vocabulario Griego</h2>
+          <p className="section-desc" style={{ marginBottom: 24 }}>
+            Términos filológicos y culturales griegos que aparecen en los textos presocráticos.
+          </p>
+        </>
+      )}
+
+      <div className="glossary-search-wrap">
+        <span className="glossary-search-icon" aria-hidden="true">α</span>
+        <input
+          className="glossary-search-input"
+          type="search"
+          placeholder="Buscar: muthos, logos, polis, scholé, nomos…"
+          value={query}
+          onChange={e => { setQuery(e.target.value); setExpanded(null); }}
+          aria-label="Buscar en el vocabulario griego"
+        />
+      </div>
+
+      {filtered.length === 0 && (
+        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12, opacity: 0.4 }}>α</div>
+          <div style={{ fontFamily: 'var(--font-display)' }}>No se encontraron términos para «{query}»</div>
+        </div>
+      )}
+
+      <div className="vocab-intro-note">
+        <span className="vocab-intro-icon">※</span>
+        <span>Estos términos no son conceptos filosóficos en sentido técnico, sino palabras del griego cultural que aparecen repetidamente en los textos de los presocráticos y sus intérpretes modernos.</span>
+      </div>
+
+      <div className="glossary-grid">
+        {filtered.map(t => {
+          const isExpanded = expanded === t.id;
+          return (
+            <div
+              key={t.id}
+              className={`glossary-term-card vocab-term-card ${isExpanded ? 'expanded' : ''}`}
+              onClick={() => setExpanded(isExpanded ? null : t.id)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={e => e.key === 'Enter' && setExpanded(isExpanded ? null : t.id)}
+            >
+              <div className="glossary-greek">{t.griego}</div>
+              <div className="glossary-term-name">{t.termino}</div>
+              <div className="glossary-transliter">{t.transliteracion}</div>
+              <div className="glossary-literal">«{t.significado_literal}»</div>
+
+              {isExpanded && (
+                <div className="anim-fade">
+                  <p className="glossary-definition">{t.definicion}</p>
+                  {t.contexto && (
+                    <div className="vocab-context-note">
+                      <span className="vocab-context-label">Contexto en Arché:</span> {t.contexto}
+                    </div>
+                  )}
+                  {t.aparece_en && t.aparece_en.length > 0 && (
+                    <div className="vocab-aparece-en">
+                      {t.aparece_en.map(s => (
+                        <span key={s} className="vocab-aparece-badge">{APARECE_EN_LABELS[s] || s}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {!isExpanded && (
+                <div style={{ marginTop: 8, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+                  Clic para ver definición completa →
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// ===== BIBLIOGRAPHY COMPONENT =====
+function Bibliography({ bibliography, philosophers, setSelectedPhil, setView }) {
+  const [filterTipo, setFilterTipo] = useState('all');
+  const [filterPhil, setFilterPhil] = useState('all');
+  const fuentes = bibliography?.fuentes || [];
+
+  const tipos = useMemo(() => {
+    const set = new Set(fuentes.map(f => f.tipo));
+    return ['all', ...Array.from(set)];
+  }, [fuentes]);
+
+  const TIPO_LABELS = {
+    edicion_critica: 'Edición crítica',
+    comentario: 'Comentario',
+    fuente_primaria: 'Fuente primaria',
+    enciclopedia: 'Enciclopedia',
+    traduccion: 'Traducción',
+  };
+
+  const TIPO_COLORS = {
+    edicion_critica: '#4A90D9',
+    comentario: '#27AE60',
+    fuente_primaria: '#E67E22',
+    enciclopedia: '#9B59B6',
+    traduccion: '#E74C3C',
+  };
+
+  const philsInBib = useMemo(() => {
+    const ids = new Set(fuentes.flatMap(f => f.filosofos || []));
+    return philosophers.filter(p => ids.has(p.id));
+  }, [fuentes, philosophers]);
+
+  const filtered = useMemo(() => {
+    return fuentes.filter(f => {
+      const tipoOk = filterTipo === 'all' || f.tipo === filterTipo;
+      const philOk = filterPhil === 'all' || (f.filosofos && f.filosofos.includes(filterPhil));
+      return tipoOk && philOk;
+    });
+  }, [fuentes, filterTipo, filterPhil]);
+
+  const highlighted = filtered.filter(f => f.destacado);
+  const rest = filtered.filter(f => !f.destacado);
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Bibliografía</h2>
+      <p className="section-desc" style={{ marginBottom: 28 }}>
+        Fuentes académicas que fundamentan el contenido de Arché. Las mismas obras utilizadas como base de conocimiento del Oráculo filosófico.
+      </p>
+
+      <div className="bib-filters">
+        <div className="bib-filter-group">
+          <span className="bib-filter-label">Tipo:</span>
+          {tipos.map(t => (
+            <button
+              key={t}
+              className={`bib-filter-btn ${filterTipo === t ? 'active' : ''}`}
+              onClick={() => setFilterTipo(t)}
+              style={filterTipo === t && t !== 'all' ? { borderColor: TIPO_COLORS[t], color: TIPO_COLORS[t], background: `${TIPO_COLORS[t]}18` } : {}}
+            >
+              {t === 'all' ? 'Todas' : TIPO_LABELS[t] || t}
+            </button>
+          ))}
+        </div>
+        <div className="bib-filter-group">
+          <span className="bib-filter-label">Filósofo:</span>
+          <button
+            className={`bib-filter-btn ${filterPhil === 'all' ? 'active' : ''}`}
+            onClick={() => setFilterPhil('all')}
+          >
+            Todos
+          </button>
+          {philsInBib.map(p => (
+            <button
+              key={p.id}
+              className={`bib-filter-btn ${filterPhil === p.id ? 'active' : ''}`}
+              onClick={() => setFilterPhil(p.id)}
+              style={filterPhil === p.id ? { borderColor: getSchoolColor(p.escuela), color: getSchoolColor(p.escuela), background: `${getSchoolColor(p.escuela)}18` } : {}}
+            >
+              {p.nombre.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {filtered.length === 0 && (
+        <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-secondary)' }}>
+          <div style={{ fontSize: '2.5rem', marginBottom: 12, opacity: 0.4 }}>⊞</div>
+          <div style={{ fontFamily: 'var(--font-display)' }}>No hay fuentes con esos filtros</div>
+        </div>
+      )}
+
+      {highlighted.length > 0 && (
+        <div style={{ marginBottom: 32 }}>
+          <div className="bib-section-label">★ Referencias clave</div>
+          <div className="bib-grid">
+            {highlighted.map(f => <BibCard key={f.id} f={f} TIPO_LABELS={TIPO_LABELS} TIPO_COLORS={TIPO_COLORS} philosophers={philosophers} setSelectedPhil={setSelectedPhil} setView={setView} />)}
+          </div>
+        </div>
+      )}
+
+      {rest.length > 0 && (
+        <div>
+          {highlighted.length > 0 && <div className="bib-section-label">Otras fuentes</div>}
+          <div className="bib-grid">
+            {rest.map(f => <BibCard key={f.id} f={f} TIPO_LABELS={TIPO_LABELS} TIPO_COLORS={TIPO_COLORS} philosophers={philosophers} setSelectedPhil={setSelectedPhil} setView={setView} />)}
+          </div>
+        </div>
+      )}
+
+      <div className="bib-footer">
+        <span>Total: {filtered.length} fuente{filtered.length !== 1 ? 's' : ''}</span>
+        {(filterTipo !== 'all' || filterPhil !== 'all') && (
+          <button onClick={() => { setFilterTipo('all'); setFilterPhil('all'); }} className="bib-reset-btn">
+            Limpiar filtros
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BibCard({ f, TIPO_LABELS, TIPO_COLORS, philosophers, setSelectedPhil, setView }) {
+  const philsForCard = useMemo(() => {
+    if (!f.filosofos || f.filosofos.length === 0) return [];
+    return f.filosofos.map(id => philosophers.find(p => p.id === id)).filter(Boolean);
+  }, [f.filosofos, philosophers]);
+
+  return (
+    <div className={`bib-card ${f.destacado ? 'bib-card-destacado' : ''}`}>
+      <div className="bib-card-header">
+        <span className="bib-tipo-badge" style={{ background: `${TIPO_COLORS[f.tipo]}22`, color: TIPO_COLORS[f.tipo], borderColor: `${TIPO_COLORS[f.tipo]}55` }}>
+          {TIPO_LABELS[f.tipo] || f.tipo}
+        </span>
+        <span className="bib-idioma">{f.idioma === 'es' ? 'ES' : f.idioma === 'en' ? 'EN' : f.idioma?.toUpperCase()}</span>
+        {f.destacado && <span className="bib-destacado-badge">★ Referencia clave</span>}
+      </div>
+      <div className="bib-card-title">{f.titulo}</div>
+      {f.titulo_es && f.titulo_es !== f.titulo && (
+        <div className="bib-card-title-es">{f.titulo_es}</div>
+      )}
+      <div className="bib-card-meta">{f.autor} · {f.año}{f.editorial ? ` · ${f.editorial}` : ''}</div>
+      <p className="bib-card-desc">{f.descripcion}</p>
+      {philsForCard.length > 0 && (
+        <div className="bib-card-phils">
+          {philsForCard.map(p => (
+            <button
+              key={p.id}
+              className="bib-phil-tag"
+              onClick={() => { setSelectedPhil(p); setView('philosopher'); }}
+              style={{ borderColor: `${getSchoolColor(p.escuela)}55`, color: getSchoolColor(p.escuela) }}
+            >
+              {p.nombre.split(' ')[0]}
+            </button>
+          ))}
+        </div>
+      )}
+      {f.url && (
+        <a href={f.url} target="_blank" rel="noopener noreferrer" className="bib-card-link">
+          Acceder en línea →
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Conceptos({ philosophers, glossary, vocabulary, setSelectedPhil, setView, initialQuery, setConceptQuery }) {
+  const [tab, setTab] = React.useState('search');
+
+  return (
+    <div className="anim-fade">
+      <h2 className="section-title">Conceptos y Glosario</h2>
+      <p className="section-desc" style={{ marginBottom: 24 }}>
+        Busca en fragmentos y doctrinas, explora el glosario filosófico o el vocabulario filológico griego.
+      </p>
+      <div className="conceptos-tabs">
+        <button className={`conceptos-tab ${tab === 'search' ? 'active' : ''}`} onClick={() => setTab('search')}>
+          ⊛ Búsqueda en fragmentos
+        </button>
+        <button className={`conceptos-tab ${tab === 'glossary' ? 'active' : ''}`} onClick={() => setTab('glossary')}>
+          ◐ Glosario filosófico
+        </button>
+        <button className={`conceptos-tab ${tab === 'vocabulary' ? 'active' : ''}`} onClick={() => setTab('vocabulary')}>
+          α Vocabulario griego
+        </button>
+      </div>
+      {tab === 'search' && <ConceptSearch philosophers={philosophers} setSelectedPhil={setSelectedPhil} setView={setView} embedded initialQuery={initialQuery} setConceptQuery={setConceptQuery} />}
+      {tab === 'glossary' && <Glossary glossary={glossary} philosophers={philosophers} setSelectedPhil={setSelectedPhil} setView={setView} embedded />}
+      {tab === 'vocabulary' && <VocabularySection vocabulary={vocabulary} embedded />}
+    </div>
+  );
+}
+
+// ===== ORACLE CHATBOT COMPONENT =====
+const ORACLE_SUGGESTIONS = [
+  '¿Cuál es la diferencia entre el Logos de Heráclito y el Nous de Anaxágoras?',
+  '¿Por qué Parménides niega el movimiento?',
+  '¿Qué tienen en común los atomistas con la física moderna?',
+  '¿Qué es el ápeiron de Anaximandro?',
+  '¿Cómo explica Empédocles el amor y la discordia?',
+  '¿Por qué Pitágoras prohibía comer habas?',
+];
+
+const ORACLE_INTRO = `Soy el Oráculo de Arché. Puedo responder cualquier pregunta sobre los filósofos presocráticos basándome en más de 46 fuentes académicas: Diels-Kranz, Guthrie, Burkert, Kahn, Mourelatos, McKirahan, Graham, Platón, Aristóteles, Diógenes Laercio y los artículos de la Stanford Encyclopedia of Philosophy, entre otras.
+
+Pregúntame sobre doctrinas, fragmentos, relaciones entre escuelas, contexto histórico o curiosidades. ¿Qué quieres saber?`;
+
+function Oracle() {
+  const [messages, setMessages] = useState([{ role: 'assistant', text: ORACLE_INTRO }]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [showSuggestions, setShowSuggestions] = useState(true);
+  const bottomRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
+
+  async function send(question) {
+    question = (question || input).trim();
+    if (!question || loading) return;
+    setInput('');
+    setError(null);
+    setShowSuggestions(false);
+    setMessages(prev => [...prev, { role: 'user', text: question }]);
+    setLoading(true);
+    inputRef.current?.focus();
+
+    try {
+      const res = await fetch('http://localhost:8081/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json();
+
+      if (data.error === 'session_expired') {
+        setError('La sesión de NotebookLM ha expirado. Abre una terminal y ejecuta: notebooklm login');
+      } else if (data.error === 'timeout') {
+        setError('NotebookLM tardó demasiado. Intenta de nuevo en unos segundos.');
+      } else if (data.error === 'notebooklm_not_found') {
+        setError('No se encuentra el comando notebooklm. Asegúrate de haberlo instalado: pip install notebooklm-py');
+      } else if (data.error) {
+        setError(data.error);
+      } else {
+        setMessages(prev => [...prev, { role: 'assistant', text: data.answer }]);
+      }
+    } catch {
+      setError('No se puede conectar con el chatbot. Asegúrate de que chatbot_server.py está corriendo (python chatbot_server.py).');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function reset() {
+    try { await fetch('http://localhost:8081/reset', { method: 'POST' }); } catch {}
+    setMessages([{ role: 'assistant', text: ORACLE_INTRO }]);
+    setError(null);
+    setShowSuggestions(true);
+    inputRef.current?.focus();
+  }
+
+  return (
+    <div className="anim-fade oracle-wrap">
+      <div className="oracle-header">
+        <div>
+          <h2 className="section-title" style={{ marginBottom: 4 }}>Oráculo Presocrático</h2>
+          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+            Powered by NotebookLM · 46+ fuentes académicas
+          </p>
+        </div>
+        <button className="oracle-reset-btn" onClick={reset}>↺ Nueva conversación</button>
+      </div>
+
+      <div className="oracle-messages">
+        {messages.map((m, i) => (
+          <div key={i} className={`oracle-message ${m.role}`}>
+            {m.role === 'assistant' && <div className="oracle-avatar">α</div>}
+            <div className="oracle-bubble">{m.text}</div>
+          </div>
+        ))}
+
+        {showSuggestions && messages.length === 1 && (
+          <div style={{ paddingLeft: 46 }}>
+            <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginBottom: 8 }}>
+              Preguntas sugeridas:
+            </div>
+            <div className="oracle-suggestions">
+              {ORACLE_SUGGESTIONS.map(s => (
+                <button key={s} className="oracle-suggestion" onClick={() => send(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {loading && (
+          <div className="oracle-message assistant">
+            <div className="oracle-avatar">α</div>
+            <div className="oracle-bubble oracle-thinking">
+              <span className="dot" /><span className="dot" /><span className="dot" />
+            </div>
+          </div>
+        )}
+
+        {error && (
+          <div className="oracle-error">⚠ {error}</div>
+        )}
+
+        <div ref={bottomRef} />
+      </div>
+
+      <div className="oracle-input-row">
+        <input
+          ref={inputRef}
+          className="oracle-input"
+          value={input}
+          onChange={e => setInput(e.target.value)}
+          onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
+          placeholder="Escribe tu pregunta sobre los presocráticos…"
+          disabled={loading}
+          autoFocus
+        />
+        <button
+          className="oracle-send-btn"
+          onClick={() => send()}
+          disabled={loading || !input.trim()}
+          aria-label="Enviar"
+        >
+          →
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // ===== APP ROOT =====
 function App() {
   const [philosophers, setPhilosophers] = useState([]);
   const [relationships, setRelationships] = useState(null);
   const [schools, setSchools] = useState(null);
   const [glossary, setGlossary] = useState(null);
+  const [vocabulary, setVocabulary] = useState(null);
+  const [bibliography, setBibliography] = useState(null);
+  const [problems, setProblems] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [view, setView] = useState('home');
   const [selectedPhil, setSelectedPhil] = useState(null);
+  const [conceptQuery, setConceptQuery] = useState('');
   const [memorized, setMemorized] = useState(() => {
     try { return new Set(JSON.parse(localStorage.getItem('arche_memorized') || '[]')); }
     catch { return new Set(); }
@@ -2649,11 +4486,14 @@ function App() {
 
   useEffect(() => {
     loadData()
-      .then(({ philosophers: ph, relationships: rel, schools: sc, glossary: gl }) => {
+      .then(({ philosophers: ph, relationships: rel, schools: sc, glossary: gl, vocabulary: voc, bibliography: bib, problems: prob }) => {
         setPhilosophers(ph.filosofos);
         setRelationships(rel);
         setSchools(sc);
         setGlossary(gl);
+        setVocabulary(voc);
+        setBibliography(bib);
+        setProblems(prob);
         setLoading(false);
       })
       .catch(err => {
@@ -2711,8 +4551,21 @@ function App() {
               setSelectedPhil={handleSetSelectedPhil}
               memorized={memorized}
               toggleMemorize={toggleMemorize}
+              setView={setView}
+              setConceptQuery={setConceptQuery}
+              bibliography={bibliography}
             />
           : <Home setView={setView} setSelectedPhil={handleSetSelectedPhil} philosophers={philosophers} />;
+      case 'context':
+        return <HistoricalContext />;
+      case 'fuentes':
+        return <FuentesSection />;
+      case 'problemas':
+        return <ProblemasFilosoficos problems={problems} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'comparador':
+        return <Comparador philosophers={philosophers} problems={problems} />;
+      case 'recepcion':
+        return <RecepcionInfluencia philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
       case 'graph':
         return relationships
           ? <RelationshipGraph
@@ -2724,14 +4577,22 @@ function App() {
           : <div className="loading">Cargando grafo…</div>;
       case 'timeline':
         return <Timeline philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
-      case 'quiz':
-        return <Quiz philosophers={philosophers} />;
-      case 'search':
-        return <ConceptSearch philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'map':
+        return <InteractiveMap philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
       case 'schools':
         return <Schools schools={schools} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+      case 'conceptos':
+        return <Conceptos philosophers={philosophers} glossary={glossary} vocabulary={vocabulary} setSelectedPhil={handleSetSelectedPhil} setView={setView} initialQuery={conceptQuery} setConceptQuery={setConceptQuery} />;
+      case 'search':
+        return <Conceptos philosophers={philosophers} glossary={glossary} vocabulary={vocabulary} setSelectedPhil={handleSetSelectedPhil} setView={setView} initialQuery={conceptQuery} setConceptQuery={setConceptQuery} />;
       case 'glossary':
-        return <Glossary glossary={glossary} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
+        return <Conceptos philosophers={philosophers} glossary={glossary} vocabulary={vocabulary} setSelectedPhil={handleSetSelectedPhil} setView={setView} initialQuery={conceptQuery} setConceptQuery={setConceptQuery} />;
+      case 'quiz':
+        return <Quiz philosophers={philosophers} />;
+      case 'oracle':
+        return <Oracle />;
+      case 'bibliography':
+        return <Bibliography bibliography={bibliography} philosophers={philosophers} setSelectedPhil={handleSetSelectedPhil} setView={setView} />;
       default:
         return null;
     }
